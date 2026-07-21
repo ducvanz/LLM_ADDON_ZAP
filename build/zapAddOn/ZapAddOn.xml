@@ -1,0 +1,28 @@
+<zapaddon>
+    <name>LLM OpenAPI Scan Importer</name>
+    <version>0.0.1</version>
+    <status>alpha</status>
+    <description>Imports OpenAPI definitions using a fully custom LLM prompt and feeds the generated HTTP request sequences into ZAP for scanning. Fully isolated: ships its own </description>
+    <author>hehe</author>
+    <changes>&lt;h3>Added&lt;/h3>
+&lt;ul>
+&lt;li>Initial version: import an OpenAPI file, analyze it with a fully custom LLM prompt, manually
+parse the returned JSON into HTTP request sequences, and feed them into ZAP's History /
+Sites Tree for scanning. Fully isolated from the official &lt;code>llm&lt;/code> add-on (no shared code or
+dependency).&lt;/li>
+&lt;/ul>
+</changes>
+    <repo>https://github.com/zaproxy/zap-extensions/</repo>
+    <dependencies>
+        <addons>
+            <addon>
+                <id>commonlib</id>
+                <version>&gt;=1.30.0</version>
+            </addon>
+        </addons>
+    </dependencies>
+    <extensions>
+        <extension>org.zaproxy.addon.llmscan.ExtensionLlmScan</extension>
+    </extensions>
+    <not-before-version>2.17.0</not-before-version>
+</zapaddon>

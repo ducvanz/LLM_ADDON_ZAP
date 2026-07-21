@@ -1,0 +1,128 @@
+/*
+ * Zed Attack Proxy (ZAP) and its related class files.
+ *
+ * ZAP is an HTTP/HTTPS proxy for assessing web application security.
+ *
+ * Copyright 2026 The ZAP Development Team
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package org.zaproxy.addon.llmscan.llm;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.time.Duration;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
+/**
+ * Minimal client for any provider exposing an OpenAI-compatible "/chat/completions" endpoint
+ * (OpenAI itself, Azure OpenAI, or self-hosted servers such as Ollama, LM Studio, vLLM,
+ * text-generation-webui, etc).
+ *
+ * <p>Deliberately dependency-light: only {@code java.net.http} and Jackson are used, so this add-on
+ * carries no vendor SDK and stays fully isolated from the official ZAP "llm" add-on. Swapping
+ * providers is a configuration change (endpoint/model/key), not a code change.
+ */
+public final class OpenAiCompatibleClient implements LlmClient {
+
+    private static final Logger LOGGER = LogManager.getLogger(OpenAiCompatibleClient.class);
+
+    private final ObjectMapper mapper = new ObjectMapper();
+
+    @Override
+    public String complete(LlmRequest req) throws LlmException {
+        try {
+            ObjectNode body = mapper.createObjectNode();
+            body.put("model", req.getModel());
+            body.put("temperature", req.getTemperature());
+            body.put("max_tokens", req.getMaxOutputTokens());
+
+            ArrayNode messages = mapper.createArrayNode();
+            if (req.getSystemPrompt() != null && !req.getSystemPrompt().isBlank()) {
+                ObjectNode sys = mapper.createObjectNode();
+                sys.put("role", "system");
+                sys.put("content", req.getSystemPrompt());
+                messages.add(sys);
+            }
+            ObjectNode user = mapper.createObjectNode();
+            user.put("role", "user");
+            user.put("content", req.getUserPrompt());
+            messages.add(user);
+            body.set("messages", messages);
+
+            HttpClient client =
+                    HttpClient.newBuilder()
+                            .connectTimeout(Duration.ofSeconds(req.getTimeoutSeconds()))
+                            .build();
+
+            HttpRequest.Builder builder =
+                    HttpRequest.newBuilder()
+                            .uri(URI.create(req.getEndpoint()))
+                            .timeout(Duration.ofSeconds(req.getTimeoutSeconds()))
+                            .header("Content-Type", "application/json")
+                            .POST(
+                                    HttpRequest.BodyPublishers.ofString(
+                                            mapper.writeValueAsString(body)));
+
+            if (req.getApiKey() != null && !req.getApiKey().isBlank()) {
+                builder.header("Authorization", "Bearer " + req.getApiKey());
+            }
+
+            HttpResponse<String> resp =
+                    client.send(builder.build(), HttpResponse.BodyHandlers.ofString());
+
+            LOGGER.info("LLM response status: {}", resp.statusCode());
+
+            if (resp.statusCode() / 100 != 2) {
+                LOGGER.warn(
+                        "LLM endpoint returned non-2xx status {}: {}",
+                        resp.statusCode(),
+                        truncate(resp.body()));
+                throw new LlmException(
+                        "LLM endpoint returned HTTP "
+                                + resp.statusCode()
+                                + ": "
+                                + truncate(resp.body()));
+            }
+
+            JsonNode json = mapper.readTree(resp.body());
+            JsonNode choices = json.path("choices");
+            if (!choices.isArray() || choices.isEmpty()) {
+                LOGGER.warn("LLM response has no 'choices': {}", truncate(resp.body()));
+                throw new LlmException(
+                        "Unexpected response shape, no 'choices': " + truncate(resp.body()));
+            }
+            String content = choices.get(0).path("message").path("content").asText();
+            LOGGER.info("LLM response content length: {} chars", content.length());
+            LOGGER.debug("LLM response content: {}", truncate(content));
+            return content;
+
+        } catch (LlmException e) {
+            throw e;
+        } catch (Exception e) {
+            LOGGER.error("Failed to call LLM endpoint: {}", e.getMessage(), e);
+            throw new LlmException("Failed to call LLM endpoint: " + e.getMessage(), e);
+        }
+    }
+
+    private String truncate(String s) {
+        return s == null ? "" : (s.length() > 500 ? s.substring(0, 500) + "..." : s);
+    }
+}

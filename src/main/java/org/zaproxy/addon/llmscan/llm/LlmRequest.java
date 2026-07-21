@@ -1,0 +1,135 @@
+/*
+ * Zed Attack Proxy (ZAP) and its related class files.
+ *
+ * ZAP is an HTTP/HTTPS proxy for assessing web application security.
+ *
+ * Copyright 2026 The ZAP Development Team
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package org.zaproxy.addon.llmscan.llm;
+
+/** Immutable, provider-agnostic request sent to an {@link LlmClient}. */
+public final class LlmRequest {
+
+    private final String endpoint;
+    private final String apiKey;
+    private final String model;
+    private final String systemPrompt;
+    private final String userPrompt;
+    private final double temperature;
+    private final int timeoutSeconds;
+    private final int maxOutputTokens;
+
+    private LlmRequest(Builder b) {
+        this.endpoint = b.endpoint;
+        this.apiKey = b.apiKey;
+        this.model = b.model;
+        this.systemPrompt = b.systemPrompt;
+        this.userPrompt = b.userPrompt;
+        this.temperature = b.temperature;
+        this.timeoutSeconds = b.timeoutSeconds;
+        this.maxOutputTokens = b.maxOutputTokens;
+    }
+
+    public String getEndpoint() {
+        return endpoint;
+    }
+
+    public String getApiKey() {
+        return apiKey;
+    }
+
+    public String getModel() {
+        return model;
+    }
+
+    public String getSystemPrompt() {
+        return systemPrompt;
+    }
+
+    public String getUserPrompt() {
+        return userPrompt;
+    }
+
+    public double getTemperature() {
+        return temperature;
+    }
+
+    public int getTimeoutSeconds() {
+        return timeoutSeconds;
+    }
+
+    public int getMaxOutputTokens() {
+        return maxOutputTokens;
+    }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    public static final class Builder {
+        private String endpoint;
+        private String apiKey;
+        private String model;
+        private String systemPrompt = "";
+        private String userPrompt;
+        private double temperature = 0.0;
+        private int timeoutSeconds = 90;
+        private int maxOutputTokens = 4096;
+
+        public Builder endpoint(String v) {
+            this.endpoint = v;
+            return this;
+        }
+
+        public Builder apiKey(String v) {
+            this.apiKey = v;
+            return this;
+        }
+
+        public Builder model(String v) {
+            this.model = v;
+            return this;
+        }
+
+        public Builder systemPrompt(String v) {
+            this.systemPrompt = v;
+            return this;
+        }
+
+        public Builder userPrompt(String v) {
+            this.userPrompt = v;
+            return this;
+        }
+
+        public Builder temperature(double v) {
+            this.temperature = v;
+            return this;
+        }
+
+        public Builder timeoutSeconds(int v) {
+            this.timeoutSeconds = v;
+            return this;
+        }
+
+        public Builder maxOutputTokens(int v) {
+            this.maxOutputTokens = v;
+            return this;
+        }
+
+        public LlmRequest build() {
+            return new LlmRequest(this);
+        }
+    }
+}
