@@ -19,10 +19,13 @@
  */
 package org.zaproxy.addon.llmscan.convert;
 
+<<<<<<< HEAD
 import java.nio.charset.StandardCharsets;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.parosproxy.paros.control.Control;
@@ -31,11 +34,15 @@ import org.parosproxy.paros.extension.history.ExtensionHistory;
 import org.parosproxy.paros.model.HistoryReference;
 import org.parosproxy.paros.model.Model;
 import org.parosproxy.paros.model.Session;
+<<<<<<< HEAD
 import org.parosproxy.paros.network.HttpHeaderField;
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
 import org.parosproxy.paros.network.HttpMalformedHeaderException;
 import org.parosproxy.paros.network.HttpMessage;
 import org.parosproxy.paros.network.HttpSender;
 import org.parosproxy.paros.view.View;
+<<<<<<< HEAD
 import org.zaproxy.addon.llmscan.PromptTemplates.VulnerabilityType;
 import org.zaproxy.addon.llmscan.alert.BolaAlert;
 import org.zaproxy.addon.llmscan.alert.MassAssignmentAlert;
@@ -43,6 +50,8 @@ import org.zaproxy.addon.llmscan.confirm.LlmVerifier;
 import org.zaproxy.addon.llmscan.confirm.MatchReport;
 import org.zaproxy.addon.llmscan.confirm.ResponseMatcher;
 import org.zaproxy.addon.llmscan.llm.LlmClient;
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
 import org.zaproxy.addon.llmscan.parser.model.HttpRequestSpec;
 import org.zaproxy.addon.llmscan.parser.model.RequestSequence;
 
@@ -51,6 +60,7 @@ import org.zaproxy.addon.llmscan.parser.model.RequestSequence;
  * available to Active Scan, the Requester, Fuzzer, etc - exactly like manually browsed traffic
  * would.
  *
+<<<<<<< HEAD
  * <p>Version mới: xác nhận lỗ hổng bằng LLM lần 2. Mỗi verification request mang chuỗi {@code
  * matching} mô tả cách match (do LLM lần 1 sinh ra, ví dụ "Kiểm tra tài khoản test1@gmail.com có
  * trạng thái admin=true"). Sau khi nhận response thực tế, hệ thống gọi LLM lần 2 với (matching +
@@ -59,6 +69,11 @@ import org.zaproxy.addon.llmscan.parser.model.RequestSequence;
  *
  * <p>Legacy manual matching (map field -&gt; expected) vẫn được giữ làm fallback khi request không
  * có chuỗi matching, để tương thích ngược.
+=======
+ * <p>Every request is sent via {@link HttpSender} to actually transmit it to the target server and
+ * receive a response, then added to History / Sites Tree. Every request is tagged with its sequence
+ * name so consecutive/related requests stay identifiable and groupable after import.
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
  */
 public final class HistoryImporter {
 
@@ -67,14 +82,20 @@ public final class HistoryImporter {
     private HistoryImporter() {}
 
     /**
+<<<<<<< HEAD
      * Imports a request sequence by executing each request sequentially, with a fresh cache per
      * sequence. Response data from earlier requests is available to later requests via {@code
      * {key}} placeholders.
+=======
+     * Imports a request sequence by actually sending each request to the target server, then adding
+     * the request+response to ZAP History and Sites Tree.
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
      *
      * @param sequence the sequence of requests to import
      * @return the number of requests successfully imported
      */
     public static int importSequence(RequestSequence sequence) {
+<<<<<<< HEAD
         return importSequenceWithCache(sequence, new RequestCache());
     }
 
@@ -141,6 +162,8 @@ public final class HistoryImporter {
             VulnerabilityType vulnType,
             LlmClient verifyClient,
             int verifyTimeoutSeconds) {
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
         int imported = 0;
         Session session = Model.getSingleton().getSession();
         ExtensionHistory extHistory =
@@ -148,13 +171,22 @@ public final class HistoryImporter {
 
         HttpSender sender = null;
         try {
+<<<<<<< HEAD
             sender = new HttpSender(HttpSender.MANUAL_REQUEST_INITIATOR);
+=======
+            sender =
+                    new HttpSender(
+                            Model.getSingleton().getOptionsParam().getConnectionParam(),
+                            true,
+                            HttpSender.MANUAL_REQUEST_INITIATOR);
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
         } catch (Exception e) {
             LOGGER.warn("Could not create HttpSender, requests will be added without response", e);
             output(
                     "[llmscan] Warning: Could not create HttpSender - requests will have no response");
         }
 
+<<<<<<< HEAD
         int step = 0;
         for (HttpRequestSpec spec : sequence.getRequests()) {
             step++;
@@ -196,11 +228,16 @@ public final class HistoryImporter {
                                 + " "
                                 + spec.getUrl());
 
+=======
+        for (HttpRequestSpec spec : sequence.getRequests()) {
+            try {
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
                 HttpMessage msg = HttpMessageFactory.toHttpMessage(spec);
 
                 if (sender != null) {
                     try {
                         sender.sendAndReceive(msg, false);
+<<<<<<< HEAD
                         String responseBody = readResponseBody(msg);
                         if (responseBody != null && !responseBody.isBlank()) {
                             cache.extractFromResponse(responseBody, spec.getExtract());
@@ -221,6 +258,8 @@ public final class HistoryImporter {
                                     spec.getMethod(),
                                     spec.getUrl());
                         }
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
                     } catch (Exception e) {
                         LOGGER.warn(
                                 "Failed to send {} {}: {}",
@@ -237,6 +276,7 @@ public final class HistoryImporter {
                     }
                 }
 
+<<<<<<< HEAD
                 // Snapshot response NGAY sau send để verify dùng đúng body UI thấy.
                 String snapBody = readResponseBody(msg);
                 int snapStatus = readStatusCode(msg);
@@ -261,6 +301,8 @@ public final class HistoryImporter {
                                 verifyClient,
                                 verifyTimeoutSeconds);
 
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
                 HistoryReference ref =
                         new HistoryReference(session, HistoryReference.TYPE_ZAP_USER, msg);
 
@@ -273,8 +315,11 @@ public final class HistoryImporter {
                 }
                 session.getSiteTree().addPath(ref, msg);
 
+<<<<<<< HEAD
                 raiseConfirmedAlert(msg, ref, report, vulnType);
 
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
                 imported++;
             } catch (HttpMalformedHeaderException | DatabaseException e) {
                 LOGGER.warn("Skipping request that ZAP could not accept: {}", spec, e);
@@ -284,6 +329,7 @@ public final class HistoryImporter {
         return imported;
     }
 
+<<<<<<< HEAD
     /**
      * Đánh giá xác nhận: ưu tiên flow LLM 2 bước (chuỗi matching), fallback legacy manual khi không
      * có matching.
@@ -565,6 +611,8 @@ public final class HistoryImporter {
         return 0;
     }
 
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
     private static void output(String message) {
         try {
             if (View.getSingleton() != null && View.getSingleton().getOutputPanel() != null) {

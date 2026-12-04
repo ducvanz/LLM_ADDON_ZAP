@@ -109,6 +109,7 @@ public final class OpenAiCompatibleClient implements LlmClient {
                 throw new LlmException(
                         "Unexpected response shape, no 'choices': " + truncate(resp.body()));
             }
+<<<<<<< HEAD
             JsonNode message = choices.get(0).path("message");
             String finishReason = choices.get(0).path("finish_reason").asText("");
             String content = extractContent(message);
@@ -123,6 +124,9 @@ public final class OpenAiCompatibleClient implements LlmClient {
                                 + "') rawBody="
                                 + truncate(resp.body()));
             }
+=======
+            String content = choices.get(0).path("message").path("content").asText();
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
             LOGGER.info("LLM response content length: {} chars", content.length());
             LOGGER.debug("LLM response content: {}", truncate(content));
             return content;
@@ -138,6 +142,7 @@ public final class OpenAiCompatibleClient implements LlmClient {
     private String truncate(String s) {
         return s == null ? "" : (s.length() > 500 ? s.substring(0, 500) + "..." : s);
     }
+<<<<<<< HEAD
 
     /**
      * Trích content message theo nhiều dạng provider (string / null / array content-blocks /
@@ -167,4 +172,6 @@ public final class OpenAiCompatibleClient implements LlmClient {
         }
         return "";
     }
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
 }

@@ -85,8 +85,13 @@ public final class LlmRequest {
         private String systemPrompt = "";
         private String userPrompt;
         private double temperature = 0.0;
+<<<<<<< HEAD
         private int timeoutSeconds = 9000;
         private int maxOutputTokens = 16000;
+=======
+        private int timeoutSeconds = 90;
+        private int maxOutputTokens = 4096;
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
 
         public Builder endpoint(String v) {
             this.endpoint = v;

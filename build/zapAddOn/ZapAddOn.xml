@@ -10,6 +10,7 @@
 parse the returned JSON into HTTP request sequences, and feed them into ZAP's History /
 Sites Tree for scanning. Fully isolated from the official &lt;code>llm&lt;/code> add-on (no shared code or
 dependency).&lt;/li>
+<<<<<<< HEAD
 &lt;li>Vulnerability confirmation: the LLM declares a &lt;code>match&lt;/code> map (plus optional &lt;code>match_status&lt;/code> and
 &lt;code>match_headers&lt;/code>) per request; after executing a sequence the add-on evaluates every criterion
 against the actual response body/status/headers and sets a confirmation flag. Report creation
@@ -24,6 +25,8 @@ and preventing values from being extracted into the request cache.&lt;/li>
 Output panel on every request that declares confirmation criteria, so the flag that confirms the
 vulnerability is clearly visible in the logs. Removed verbose dumps (whole spec / request cache)
 and fixed the LLM response size log that previously printed the entire response body.&lt;/li>
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
 &lt;/ul>
 </changes>
     <repo>https://github.com/zaproxy/zap-extensions/</repo>
@@ -39,4 +42,8 @@ and fixed the LLM response size log that previously printed the entire response 
         <extension>org.zaproxy.addon.llmscan.ExtensionLlmScan</extension>
     </extensions>
     <not-before-version>2.17.0</not-before-version>
+<<<<<<< HEAD
 </zapaddon>
+=======
+</zapaddon>
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411

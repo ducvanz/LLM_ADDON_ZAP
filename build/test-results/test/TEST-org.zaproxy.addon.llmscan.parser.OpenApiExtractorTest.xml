@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <?xml version="1.0" encoding="UTF-8"?>
 <testsuite name="org.zaproxy.addon.llmscan.parser.OpenApiExtractorTest" tests="24" skipped="0" failures="0" errors="0" timestamp="2026-09-18T02:51:22.186Z" hostname="VANMD-D1-U" time="0.042">
   <properties/>
@@ -28,3 +29,24 @@
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
+=======
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.zaproxy.addon.llmscan.parser.OpenApiExtractorTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-07-16T07:54:56.338Z" hostname="DESKTOP-2SNJ73R" time="0.082">
+  <properties/>
+  <testcase name="shouldUseDefaultTypeValuesWhenNoExample()" classname="org.zaproxy.addon.llmscan.parser.OpenApiExtractorTest" time="0.013"/>
+  <testcase name="shouldHandleNestedObjectProperties()" classname="org.zaproxy.addon.llmscan.parser.OpenApiExtractorTest" time="0.006"/>
+  <testcase name="shouldExtractEnumFirstValue()" classname="org.zaproxy.addon.llmscan.parser.OpenApiExtractorTest" time="0.003"/>
+  <testcase name="shouldExtractPostEndpointWithBody()" classname="org.zaproxy.addon.llmscan.parser.OpenApiExtractorTest" time="0.006"/>
+  <testcase name="shouldUseDefaultValueWhenProvided()" classname="org.zaproxy.addon.llmscan.parser.OpenApiExtractorTest" time="0.006"/>
+  <testcase name="shouldResolveRefAndExtract()" classname="org.zaproxy.addon.llmscan.parser.OpenApiExtractorTest" time="0.005"/>
+  <testcase name="shouldReturnCompactJsonString()" classname="org.zaproxy.addon.llmscan.parser.OpenApiExtractorTest" time="0.007"/>
+  <testcase name="shouldUseResponseFieldsForParameterlessGet()" classname="org.zaproxy.addon.llmscan.parser.OpenApiExtractorTest" time="0.004"/>
+  <testcase name="shouldExtractCommonParameters()" classname="org.zaproxy.addon.llmscan.parser.OpenApiExtractorTest" time="0.004"/>
+  <testcase name="shouldHandleMultipleMethodsOnSamePath()" classname="org.zaproxy.addon.llmscan.parser.OpenApiExtractorTest" time="0.004"/>
+  <testcase name="shouldExtractArraySchema()" classname="org.zaproxy.addon.llmscan.parser.OpenApiExtractorTest" time="0.003"/>
+  <testcase name="shouldHandleEmptyOrInvalidSpec()" classname="org.zaproxy.addon.llmscan.parser.OpenApiExtractorTest" time="0.003"/>
+  <testcase name="shouldExtractSimpleGetEndpoint()" classname="org.zaproxy.addon.llmscan.parser.OpenApiExtractorTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411

@@ -84,7 +84,11 @@ public class ExtensionLlmScan extends ExtensionAdaptor {
 
     @Override
     public String getAuthor() {
+<<<<<<< HEAD
         return "Duc Van";
+=======
+        return "Your Name / Your Org";
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
     }
 
     @Override

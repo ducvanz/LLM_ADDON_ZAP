@@ -20,13 +20,19 @@
 package org.zaproxy.addon.llmscan;
 
 /**
+<<<<<<< HEAD
  * Default prompts and vulnerability-specific prompt sets. Prompts are hardcoded per vulnerability
  * type - the user no longer edits them in the import dialog.
+=======
+ * Default prompts. The user-facing prompt is always fully editable in the import dialog / API call
+ * - these constants are only the starting point / fallback.
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
  */
 public final class PromptTemplates {
 
     private PromptTemplates() {}
 
+<<<<<<< HEAD
     /** Vulnerability type selection for the import dialog. */
     public enum VulnerabilityType {
         BOLA("BOLA (Broken Object Level Authorization)"),
@@ -52,6 +58,8 @@ public final class PromptTemplates {
     // Legacy prompts (kept for API / backward-compat)
     // ------------------------------------------------------------------
 
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
     public static final String DEFAULT_SYSTEM_PROMPT =
             "You are an API security testing assistant. You will be given the full content of "
                     + "an OpenAPI/Swagger definition. Your job is to produce concrete, "
@@ -60,6 +68,7 @@ public final class PromptTemplates {
                     + "delete of the same resource) wherever the spec implies an order or a "
                     + "dependency between endpoints (e.g. one endpoint's response id is used "
                     + "as another's path parameter).\n\n"
+<<<<<<< HEAD
                     + "IMPORTANT - Sequential execution with cache & variable extraction:\n"
                     + "Requests within each sequence are executed in order. After each request "
                     + "is sent, the system extracts the fields listed in the 'extract' map from the response "
@@ -77,6 +86,8 @@ public final class PromptTemplates {
                     + "    -> cache: alice_token = \"abc123\"\n"
                     + "  Request 2 uses {{alice_token}} in its URL, headers, or body\n"
                     + "    -> resolved to: abc123\n\n"
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
                     + "Respond with ONLY valid JSON, no prose, no markdown fences, matching "
                     + "EXACTLY this schema:\n"
                     + "{\n"
@@ -89,8 +100,11 @@ public final class PromptTemplates {
                     + "          \"url\": \"absolute URL including scheme and host\",\n"
                     + "          \"headers\": {\"Header-Name\": \"value\"},\n"
                     + "          \"body\": \"string request body or null\",\n"
+<<<<<<< HEAD
                     + "          \"extract\": {\"cache_alias\": \"response_json_key_or_path\"},\n"
                     + "          \"match\": {\"matching\": \"<mo ta cach xac nhan lo hong>\"} or {},\n"
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
                     + "          \"note\": \"short human-readable purpose of this request\"\n"
                     + "        }\n"
                     + "      ]\n"
@@ -104,6 +118,7 @@ public final class PromptTemplates {
                     + "- Use realistic but clearly fake example values for path/query "
                     + "parameters and bodies (never invent real credentials or personal "
                     + "data).\n"
+<<<<<<< HEAD
                     + "- The 'extract' field defines what gets saved to cache for subsequent requests. "
                     + "Set it to {} if nothing needs to be extracted from this request's response. "
                     + "Otherwise, map unique cache alias names to JSON field paths "
@@ -113,10 +128,13 @@ public final class PromptTemplates {
                     + "- When a later request depends on a value returned by an earlier request, "
                     + "use {{variable_name}} placeholders with double curly braces matching the cache alias "
                     + "defined in the prior request's extract in the URL, headers, or body.\n"
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
                     + "- If two endpoints must be called in order, put them in the same "
                     + "sequence in that order.\n"
                     + "- If an endpoint stands alone, put it in its own single-request "
                     + "sequence.\n"
+<<<<<<< HEAD
                     + "- Do not include any explanation text before or after the JSON.\n"
                     + "MATCH - vulnerability confirmation (version moi, LLM verify 2 buoc):\n"
                     + "- Moi request PHAI co truong \"match\". Setup request (register/login/lay token) de "
@@ -132,10 +150,14 @@ public final class PromptTemplates {
                     + "tot; chi nhung kich ban chac chan moi dien matching.\n"
                     + "- Khong dung match_status / match_headers rieng le nua; neu can kiem tra status/header "
                     + "thi ghi thang vao chuoi matching (vi du \"... va HTTP status phai la 200\").\n";
+=======
+                    + "- Do not include any explanation text before or after the JSON.";
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
 
     public static final String EXTRACTED_SYSTEM_PROMPT =
             "You are an API security testing assistant. You will be given a compact JSON array "
                     + "listing the API endpoints extracted from an OpenAPI specification. Each "
+<<<<<<< HEAD
                     + "entry has 'method' and 'path', plus any of:\n"
                     + "- 'params': array of {name, in, type, required?, description?} for "
                     + "path/query/header parameters\n"
@@ -168,6 +190,14 @@ public final class PromptTemplates {
                     + "    -> cache: alice_token = \"xyz\"\n"
                     + "  Request 2 uses {{alice_token}} in its URL, headers, or body\n"
                     + "    -> resolved to: xyz\n\n"
+=======
+                    + "entry has a 'path', 'method', and a 'parameters' map (parameter name -> "
+                    + "example value).\n\n"
+                    + "Your job is to produce concrete, ready-to-send HTTP requests that exercise "
+                    + "these endpoints, grouped into realistic sequences (e.g. create -> read -> "
+                    + "update -> delete of the same resource) wherever the endpoints imply an "
+                    + "order or dependency.\n\n"
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
                     + "Respond with ONLY valid JSON, no prose, no markdown fences, matching "
                     + "EXACTLY this schema:\n"
                     + "{\n"
@@ -180,8 +210,11 @@ public final class PromptTemplates {
                     + "          \"url\": \"absolute URL including scheme and host\",\n"
                     + "          \"headers\": {\"Header-Name\": \"value\"},\n"
                     + "          \"body\": \"string request body or null\",\n"
+<<<<<<< HEAD
                     + "          \"extract\": {\"cache_alias\": \"response_json_key_or_path\"},\n"
                     + "          \"match\": {\"matching\": \"<mo ta cach xac nhan lo hong>\"} or {},\n"
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
                     + "          \"note\": \"short human-readable purpose of this request\"\n"
                     + "        }\n"
                     + "      ]\n"
@@ -192,6 +225,7 @@ public final class PromptTemplates {
                     + "- Every request MUST have a fully-qualified, absolute 'url' with scheme "
                     + "and host. Use \"https://TARGET\" as a placeholder host if none is "
                     + "provided.\n"
+<<<<<<< HEAD
                     + "- For path parameters, substitute them directly into the URL path.\n"
                     + "- For query parameters, append them as query string.\n"
                     + "- For body parameters, construct a JSON body from the provided fields.\n"
@@ -205,10 +239,19 @@ public final class PromptTemplates {
                     + "use {{variable_name}} placeholders with double curly braces matching the "
                     + "cache alias defined in the prior request's extract in the URL, headers, "
                     + "or body.\n"
+=======
+                    + "- Use the example parameter values from the input as a starting point, "
+                    + "adjusting them as needed for realistic test data.\n"
+                    + "- For path parameters, substitute them directly into the URL path.\n"
+                    + "- For query parameters, append them as query string.\n"
+                    + "- For body parameters, construct a JSON body from the provided values.\n"
+                    + "- For header parameters, include them in the headers map.\n"
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
                     + "- If two endpoints must be called in order, put them in the same "
                     + "sequence in that order.\n"
                     + "- If an endpoint stands alone, put it in its own single-request "
                     + "sequence.\n"
+<<<<<<< HEAD
                     + "- Do not include any explanation text before or after the JSON.\n"
                     + "MATCH - vulnerability confirmation (version moi, LLM verify 2 buoc):\n"
                     + "- Moi request PHAI co truong \"match\". Setup request (register/login/lay token) de "
@@ -224,6 +267,9 @@ public final class PromptTemplates {
                     + "tot; chi nhung kich ban chac chan moi dien matching.\n"
                     + "- Khong dung match_status / match_headers rieng le nua; neu can kiem tra status/header "
                     + "thi ghi thang vao chuoi matching (vi du \"... va HTTP status phai la 200\").\n";
+=======
+                    + "- Do not include any explanation text before or after the JSON.";
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
 
     public static final String DEFAULT_USER_PROMPT_TEMPLATE =
             "Here is the OpenAPI definition:\n\n{spec}\n\nProduce the JSON now.";
@@ -256,6 +302,7 @@ public final class PromptTemplates {
         }
         return t + "\n\n" + extractedApis;
     }
+<<<<<<< HEAD
 
     // ------------------------------------------------------------------
     // Vulnerability-specific system prompts
@@ -539,4 +586,6 @@ public final class PromptTemplates {
         result = result.replace("{extracted_apis}", extractedApis);
         return result;
     }
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
 }

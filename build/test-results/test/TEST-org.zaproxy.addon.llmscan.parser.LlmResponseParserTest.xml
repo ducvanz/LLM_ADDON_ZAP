@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <?xml version="1.0" encoding="UTF-8"?>
 <testsuite name="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-09-18T02:51:22.131Z" hostname="VANMD-D1-U" time="0.051">
   <properties/>
@@ -20,3 +21,16 @@
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
+=======
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-07-16T07:54:55.865Z" hostname="DESKTOP-2SNJ73R" time="0.46">
+  <properties/>
+  <testcase name="shouldRejectRequestsWithoutAbsoluteUrl()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.427"/>
+  <testcase name="shouldAcceptBareArrayShape()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.004"/>
+  <testcase name="shouldRejectUnsupportedScheme()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.007"/>
+  <testcase name="shouldHandleGarbageGracefully()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.006"/>
+  <testcase name="shouldParseFencedJsonWithSequences()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.011"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411

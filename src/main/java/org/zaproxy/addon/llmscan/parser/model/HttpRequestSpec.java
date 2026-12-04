@@ -20,12 +20,17 @@
 package org.zaproxy.addon.llmscan.parser.model;
 
 import java.net.URI;
+<<<<<<< HEAD
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+=======
+import java.util.LinkedHashMap;
+import java.util.Map;
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
 
 /**
  * Plain data holder for a single HTTP request as described by the LLM's JSON output.
@@ -35,14 +40,18 @@ import java.util.regex.Pattern;
  */
 public final class HttpRequestSpec {
 
+<<<<<<< HEAD
     private static final Pattern PLACEHOLDER =
             Pattern.compile("\\{\\{([a-zA-Z_][a-zA-Z0-9_.-]*)\\}\\}");
 
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
     private String method = "GET";
     private String url;
     private Map<String, String> headers = new LinkedHashMap<>();
     private String body;
     private String note;
+<<<<<<< HEAD
     private Map<String, String> extract = new LinkedHashMap<>();
 
     /**
@@ -57,6 +66,8 @@ public final class HttpRequestSpec {
 
     private Integer matchStatus;
     private Map<String, String> matchHeaders = new LinkedHashMap<>();
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
 
     public String getMethod() {
         return method;
@@ -98,6 +109,7 @@ public final class HttpRequestSpec {
         this.note = note;
     }
 
+<<<<<<< HEAD
     public Map<String, String> getExtract() {
         return extract;
     }
@@ -166,13 +178,18 @@ public final class HttpRequestSpec {
                 || (matchHeaders != null && !matchHeaders.isEmpty());
     }
 
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
     /**
      * Basic sanity check performed before this spec is trusted / converted into a ZAP HttpMessage.
      * The LLM output is never trusted blindly - every request must pass this before it is allowed
      * anywhere near ZAP's History / Sites Tree.
+<<<<<<< HEAD
      *
      * <p>URLs containing {@code {{placeholder}}} are allowed to pass validation since placeholders
      * will be resolved later via {@link #resolvePlaceholders(Map)} before the request is sent.
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
      */
     public boolean isValid() {
         if (url == null || url.isBlank()) {
@@ -182,6 +199,7 @@ public final class HttpRequestSpec {
                 || !method.matches("GET|POST|PUT|DELETE|PATCH|HEAD|OPTIONS|TRACE|CONNECT")) {
             return false;
         }
+<<<<<<< HEAD
 
         // If URL contains placeholders ({{key}}), skip strict URI validation
         // because URI.create() fails on curly braces. Placeholders will be resolved before sending.
@@ -193,6 +211,8 @@ public final class HttpRequestSpec {
                     || lowerUrl.startsWith("{{");
         }
 
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
         try {
             URI uri = URI.create(url);
             return uri.getScheme() != null
@@ -204,6 +224,7 @@ public final class HttpRequestSpec {
         }
     }
 
+<<<<<<< HEAD
     private static boolean containsPlaceholder(String input) {
         return input != null && PLACEHOLDER.matcher(input).find();
     }
@@ -278,6 +299,8 @@ public final class HttpRequestSpec {
         return result;
     }
 
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
     @Override
     public String toString() {
         return method + " " + url;

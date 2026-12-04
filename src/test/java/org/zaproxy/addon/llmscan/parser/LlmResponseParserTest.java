@@ -21,12 +21,17 @@ package org.zaproxy.addon.llmscan.parser;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+<<<<<<< HEAD
 import java.util.LinkedHashMap;
 import org.junit.jupiter.api.Test;
 import org.zaproxy.addon.llmscan.convert.RequestCache;
 import org.zaproxy.addon.llmscan.parser.model.HttpRequestSpec;
 import org.zaproxy.addon.llmscan.parser.model.ImportResult;
 import org.zaproxy.addon.llmscan.parser.model.RequestSequence;
+=======
+import org.junit.jupiter.api.Test;
+import org.zaproxy.addon.llmscan.parser.model.ImportResult;
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
 
 class LlmResponseParserTest {
 
@@ -85,6 +90,7 @@ class LlmResponseParserTest {
 
         assertThat(result.totalRequestCount()).isZero();
     }
+<<<<<<< HEAD
 
     @Test
     void shouldParseExtractField() {
@@ -355,4 +361,6 @@ class LlmResponseParserTest {
         assertThat(me.getHeaders().get("Authorization")).isEqualTo("Bearer tok-abc-123");
         assertThat(me.getUnresolvedPlaceholders()).isEmpty();
     }
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
 }

@@ -6,6 +6,7 @@
   parse the returned JSON into HTTP request sequences, and feed them into ZAP's History /
   Sites Tree for scanning. Fully isolated from the official `llm` add-on (no shared code or
   dependency).
+<<<<<<< HEAD
 - Vulnerability confirmation: the LLM declares a `match` map (plus optional `match_status` and
   `match_headers`) per request; after executing a sequence the add-on evaluates every criterion
   against the actual response body/status/headers and sets a confirmation flag. Report creation
@@ -20,3 +21,5 @@
   vulnerability is clearly visible in the logs. Removed verbose dumps (whole spec / request cache)
   and fixed the LLM response size log that previously printed the entire response body.
 
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
