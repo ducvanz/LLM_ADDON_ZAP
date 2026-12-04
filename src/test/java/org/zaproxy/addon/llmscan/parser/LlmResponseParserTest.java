@@ -21,12 +21,23 @@ package org.zaproxy.addon.llmscan.parser;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
 import java.util.LinkedHashMap;
 import org.junit.jupiter.api.Test;
 import org.zaproxy.addon.llmscan.convert.RequestCache;
 import org.zaproxy.addon.llmscan.parser.model.HttpRequestSpec;
 import org.zaproxy.addon.llmscan.parser.model.ImportResult;
 import org.zaproxy.addon.llmscan.parser.model.RequestSequence;
+<<<<<<< HEAD
+=======
+=======
+import org.junit.jupiter.api.Test;
+import org.zaproxy.addon.llmscan.parser.model.ImportResult;
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
 
 class LlmResponseParserTest {
 
@@ -85,6 +96,10 @@ class LlmResponseParserTest {
 
         assertThat(result.totalRequestCount()).isZero();
     }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
 
     @Test
     void shouldParseExtractField() {
@@ -355,4 +370,9 @@ class LlmResponseParserTest {
         assertThat(me.getHeaders().get("Authorization")).isEqualTo("Bearer tok-abc-123");
         assertThat(me.getUnresolvedPlaceholders()).isEmpty();
     }
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
 }

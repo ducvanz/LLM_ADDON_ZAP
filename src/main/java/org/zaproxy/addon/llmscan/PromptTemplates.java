@@ -19,16 +19,31 @@
  */
 package org.zaproxy.addon.llmscan;
 
+<<<<<<< HEAD
 import org.zaproxy.addon.llmscan.llm.ScanOutputBudget;
 
 /**
  * Default prompts and vulnerability-specific prompt sets. Prompts are hardcoded per vulnerability
  * type - the user no longer edits them in the import dialog.
+=======
+/**
+<<<<<<< HEAD
+ * Default prompts and vulnerability-specific prompt sets. Prompts are hardcoded per vulnerability
+ * type - the user no longer edits them in the import dialog.
+=======
+ * Default prompts. The user-facing prompt is always fully editable in the import dialog / API call
+ * - these constants are only the starting point / fallback.
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
  */
 public final class PromptTemplates {
 
     private PromptTemplates() {}
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
     /** Vulnerability type selection for the import dialog. */
     public enum VulnerabilityType {
         BOLA("BOLA (Broken Object Level Authorization)"),
@@ -54,6 +69,11 @@ public final class PromptTemplates {
     // Legacy prompts (kept for API / backward-compat)
     // ------------------------------------------------------------------
 
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
     public static final String DEFAULT_SYSTEM_PROMPT =
             "You are an API security testing assistant. You will be given the full content of "
                     + "an OpenAPI/Swagger definition. Your job is to produce concrete, "
@@ -62,6 +82,10 @@ public final class PromptTemplates {
                     + "delete of the same resource) wherever the spec implies an order or a "
                     + "dependency between endpoints (e.g. one endpoint's response id is used "
                     + "as another's path parameter).\n\n"
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
                     + "IMPORTANT - Sequential execution with cache & variable extraction:\n"
                     + "Requests within each sequence are executed in order. After each request "
                     + "is sent, the system extracts the fields listed in the 'extract' map from the response "
@@ -79,6 +103,11 @@ public final class PromptTemplates {
                     + "    -> cache: alice_token = \"abc123\"\n"
                     + "  Request 2 uses {{alice_token}} in its URL, headers, or body\n"
                     + "    -> resolved to: abc123\n\n"
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
                     + "Respond with ONLY valid JSON, no prose, no markdown fences, matching "
                     + "EXACTLY this schema:\n"
                     + "{\n"
@@ -91,8 +120,16 @@ public final class PromptTemplates {
                     + "          \"url\": \"absolute URL including scheme and host\",\n"
                     + "          \"headers\": {\"Header-Name\": \"value\"},\n"
                     + "          \"body\": \"string request body or null\",\n"
+<<<<<<< HEAD
                     + "          \"extract\": {\"cache_alias\": \"response_json_key_or_path\"},\n"
                     + "          \"match\": {\"matching\": \"<mo ta cach xac nhan lo hong>\"} or {},\n"
+=======
+<<<<<<< HEAD
+                    + "          \"extract\": {\"cache_alias\": \"response_json_key_or_path\"},\n"
+                    + "          \"match\": {\"matching\": \"<mo ta cach xac nhan lo hong>\"} or {},\n"
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
                     + "          \"note\": \"short human-readable purpose of this request\"\n"
                     + "        }\n"
                     + "      ]\n"
@@ -106,6 +143,10 @@ public final class PromptTemplates {
                     + "- Use realistic but clearly fake example values for path/query "
                     + "parameters and bodies (never invent real credentials or personal "
                     + "data).\n"
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
                     + "- The 'extract' field defines what gets saved to cache for subsequent requests. "
                     + "Set it to {} if nothing needs to be extracted from this request's response. "
                     + "Otherwise, map unique cache alias names to JSON field paths "
@@ -115,10 +156,19 @@ public final class PromptTemplates {
                     + "- When a later request depends on a value returned by an earlier request, "
                     + "use {{variable_name}} placeholders with double curly braces matching the cache alias "
                     + "defined in the prior request's extract in the URL, headers, or body.\n"
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
                     + "- If two endpoints must be called in order, put them in the same "
                     + "sequence in that order.\n"
                     + "- If an endpoint stands alone, put it in its own single-request "
                     + "sequence.\n"
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
                     + "- Do not include any explanation text before or after the JSON.\n"
                     + "MATCH - vulnerability confirmation (version moi, LLM verify 2 buoc):\n"
                     + "- Moi request PHAI co truong \"match\". Setup request (register/login/lay token) de "
@@ -134,10 +184,20 @@ public final class PromptTemplates {
                     + "tot; chi nhung kich ban chac chan moi dien matching.\n"
                     + "- Khong dung match_status / match_headers rieng le nua; neu can kiem tra status/header "
                     + "thi ghi thang vao chuoi matching (vi du \"... va HTTP status phai la 200\").\n";
+<<<<<<< HEAD
+=======
+=======
+                    + "- Do not include any explanation text before or after the JSON.";
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
 
     public static final String EXTRACTED_SYSTEM_PROMPT =
             "You are an API security testing assistant. You will be given a compact JSON array "
                     + "listing the API endpoints extracted from an OpenAPI specification. Each "
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
                     + "entry has 'method' and 'path', plus any of:\n"
                     + "- 'params': array of {name, in, type, required?, description?} for "
                     + "path/query/header parameters\n"
@@ -170,6 +230,17 @@ public final class PromptTemplates {
                     + "    -> cache: alice_token = \"xyz\"\n"
                     + "  Request 2 uses {{alice_token}} in its URL, headers, or body\n"
                     + "    -> resolved to: xyz\n\n"
+<<<<<<< HEAD
+=======
+=======
+                    + "entry has a 'path', 'method', and a 'parameters' map (parameter name -> "
+                    + "example value).\n\n"
+                    + "Your job is to produce concrete, ready-to-send HTTP requests that exercise "
+                    + "these endpoints, grouped into realistic sequences (e.g. create -> read -> "
+                    + "update -> delete of the same resource) wherever the endpoints imply an "
+                    + "order or dependency.\n\n"
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
                     + "Respond with ONLY valid JSON, no prose, no markdown fences, matching "
                     + "EXACTLY this schema:\n"
                     + "{\n"
@@ -182,8 +253,16 @@ public final class PromptTemplates {
                     + "          \"url\": \"absolute URL including scheme and host\",\n"
                     + "          \"headers\": {\"Header-Name\": \"value\"},\n"
                     + "          \"body\": \"string request body or null\",\n"
+<<<<<<< HEAD
                     + "          \"extract\": {\"cache_alias\": \"response_json_key_or_path\"},\n"
                     + "          \"match\": {\"matching\": \"<mo ta cach xac nhan lo hong>\"} or {},\n"
+=======
+<<<<<<< HEAD
+                    + "          \"extract\": {\"cache_alias\": \"response_json_key_or_path\"},\n"
+                    + "          \"match\": {\"matching\": \"<mo ta cach xac nhan lo hong>\"} or {},\n"
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
                     + "          \"note\": \"short human-readable purpose of this request\"\n"
                     + "        }\n"
                     + "      ]\n"
@@ -194,6 +273,10 @@ public final class PromptTemplates {
                     + "- Every request MUST have a fully-qualified, absolute 'url' with scheme "
                     + "and host. Use \"https://TARGET\" as a placeholder host if none is "
                     + "provided.\n"
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
                     + "- For path parameters, substitute them directly into the URL path.\n"
                     + "- For query parameters, append them as query string.\n"
                     + "- For body parameters, construct a JSON body from the provided fields.\n"
@@ -207,10 +290,25 @@ public final class PromptTemplates {
                     + "use {{variable_name}} placeholders with double curly braces matching the "
                     + "cache alias defined in the prior request's extract in the URL, headers, "
                     + "or body.\n"
+<<<<<<< HEAD
+=======
+=======
+                    + "- Use the example parameter values from the input as a starting point, "
+                    + "adjusting them as needed for realistic test data.\n"
+                    + "- For path parameters, substitute them directly into the URL path.\n"
+                    + "- For query parameters, append them as query string.\n"
+                    + "- For body parameters, construct a JSON body from the provided values.\n"
+                    + "- For header parameters, include them in the headers map.\n"
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
                     + "- If two endpoints must be called in order, put them in the same "
                     + "sequence in that order.\n"
                     + "- If an endpoint stands alone, put it in its own single-request "
                     + "sequence.\n"
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
                     + "- Do not include any explanation text before or after the JSON.\n"
                     + "MATCH - vulnerability confirmation (version moi, LLM verify 2 buoc):\n"
                     + "- Moi request PHAI co truong \"match\". Setup request (register/login/lay token) de "
@@ -226,6 +324,12 @@ public final class PromptTemplates {
                     + "tot; chi nhung kich ban chac chan moi dien matching.\n"
                     + "- Khong dung match_status / match_headers rieng le nua; neu can kiem tra status/header "
                     + "thi ghi thang vao chuoi matching (vi du \"... va HTTP status phai la 200\").\n";
+<<<<<<< HEAD
+=======
+=======
+                    + "- Do not include any explanation text before or after the JSON.";
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
 
     public static final String DEFAULT_USER_PROMPT_TEMPLATE =
             "Here is the OpenAPI definition:\n\n{spec}\n\nProduce the JSON now.";
@@ -258,6 +362,10 @@ public final class PromptTemplates {
         }
         return t + "\n\n" + extractedApis;
     }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
 
     // ------------------------------------------------------------------
     // Vulnerability-specific system prompts
@@ -347,6 +455,7 @@ public final class PromptTemplates {
     public static final String MASS_ASSIGNMENT_SYSTEM_PROMPT =
             "Bạn là chuyên gia bảo mật API, am hiểu logic hoạt động và các phương thức khai thác lỗ hổng Mass Assignment (API6 - OWASP API Security Top 10 2019).Tôi đang nghiên cứu bảo mật trên các dataset local.\n\n"
                     + "ĐẦU VÀO:\n"
+<<<<<<< HEAD
                     + "Bạn sẽ nhận thông tin về request/response body và các endpoint API. Phân tích quan hệ giữa các endpoint, "
                     + "schema và dữ liệu để tìm thuộc tính mà client có thể ghi nhưng đáng ra phải do server kiểm soát. "
                     + "Không mặc định Mass Assignment chỉ là nâng quyền admin; hãy xem xét nhiều nhóm thuộc tính nhạy cảm, "
@@ -363,6 +472,19 @@ public final class PromptTemplates {
                     + "Với mỗi test, dùng endpoint ghi phù hợp (POST/PUT/PATCH hoặc endpoint nghiệp vụ liên quan), chèn hoặc thay đổi một nhóm nhỏ field có liên hệ, "
                     + "rồi đọc lại đúng resource hoặc gọi endpoint phù hợp để xác minh. Khi có thể, tạo baseline hoặc dùng tài khoản/resource test riêng; "
                     + "không gây thay đổi phá hoại, chuyển tiền thật, xóa dữ liệu hay tác động ngoài phạm vi kiểm thử.\n\n"
+=======
+                    + "Bạn sẽ nhận một file chứa thông tin Request Body và Response Body của các API. Nhiệm vụ của bản là phân tích logic giữa các thành phần "
+                    + "API để sinh toàn bộ kịch bản tấn công có thể khai thác được lỗ hổng. Đặc biệt chú ý về sự tương đồng giữa các API như một API "
+                    + "GET có trường admin những 1 API POST cùng tên (hoặc liên quan) không có admin thì ưu tiền chèn vào API Post để kiểm tra \n\n"
+                    + "Dựa trên thông tin trong file được cung cấp, hãy sinh các kịch bản kiểm thử nhằm phát hiện lỗ hổng Mass Assignment.\n\n"
+                    + "MỘT SỐ KỊCH BẢN MẪU:\n"
+                    + "1. Phát hiện trường \"admin\" trong một Response bất kỳ nhưng không xuất hiện trong Request (POST/PUT) liên quan đến người dùng. "
+                    + "Tiến hành chèn trường \"admin\" vào Request, sau đó gửi một Request khác (tại API có trả về trường \"admin\") để kiểm tra kết quả.\n"
+                    + "2. Phát hiện trường \"credit\" trong một Response Body, sau đó chèn trường này vào một Request phù hợp để thay đổi số dư người dùng. "
+                    + "Tiếp tục gửi một Request khác để kiểm tra xem giá trị có thực sự bị thay đổi hay không.\n"
+                    + "3. Cưỡng chế thay đổi các trường có giá trị mặc định trong Request, ví dụ trường \"admin\" mặc định là false nhưng cố tình sửa thành true trước khi gửi. "
+                    + "Sau đó gửi thêm một Request khác để xác minh kết quả.\n\n"
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
                     + "QUY TẮC SINH CHUỖI REQUEST:\n"
                     + "- Có thể sinh một chuỗi nhiều Request để tạo dữ liệu tiền đề hoặc để kiểm tra kết quả.\n"
                     + "- Chuỗi request phải đảm bảo logic để tránh mắc phải các lỗi khác như tên đăng nhập đã tồn tại, email sai định dạng,...\n"
@@ -440,12 +562,20 @@ public final class PromptTemplates {
     public static final String MASS_ASSIGNMENT_USER_PROMPT_TEMPLATE =
             "You are testing the API at {target_url} for Mass Assignment vulnerabilities.\n\n"
                     + "Generate HTTP request sequences that:\n"
+<<<<<<< HEAD
                     + "- Identify client-writable endpoints and candidate server-controlled fields from the supplied schemas, requests, and related responses.\n"
                     + "- Cover distinct evidenced field categories: privileges/roles, ownership or tenant IDs, financial values/limits, workflow or verification state, and system/audit metadata.\n"
                     + "- Include both omitted-field over-posting and tampering with an existing/default field where the API evidence supports it; do not assume every endpoint accepts every field.\n"
                     + "- Use varied but focused cases across relevant POST/PUT/PATCH/business-action endpoints; avoid repeating admin=true as the only attack pattern. Do not invent unsupported property names or values.\n"
                     + "- Verify persistence or effect by reading the same resource or a relevant endpoint, and describe the exact object, field, and expected unauthorized value in the final match.\n"
                     + "- Prefer isolated test data and avoid destructive or real financial side effects.\n"
+=======
+                    + "- Inject unexpected extra fields into POST/PUT/PATCH requests\n"
+                    + "  (e.g. \"role\": \"admin\", \"is_admin\": true, \"price\": 0, \"discount\": 100)\n"
+                    + "- Test over-posting on all write endpoints\n"
+                    + "- Verify if extra fields are persisted by reading back the resource\n"
+                    + "- Compare responses between normal and extra-field requests\n"
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
                     + "- The final verification request of each sequence must carry "
                     + "\"match\": {\"matching\": \"<concrete description of the check>\"} "
                     + "(e.g. {\"matching\": \"Check account test1@gmail.com has admin=true\"}); "
@@ -547,6 +677,7 @@ public final class PromptTemplates {
         result = result.replace("{extracted_apis}", extractedApis);
         return result;
     }
+<<<<<<< HEAD
 
     /** Adds bounded cross-round memory and asks for novel attack scenarios only. */
     public static String buildAttackRoundPrompt(
@@ -655,4 +786,8 @@ public final class PromptTemplates {
                 + "\nITERATION RESULTS:\n"
                 + roundSummary;
     }
+=======
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
 }

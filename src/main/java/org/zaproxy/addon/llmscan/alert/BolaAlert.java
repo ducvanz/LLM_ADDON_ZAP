@@ -61,6 +61,7 @@ public final class BolaAlert {
      */
     public static void raise(
             HttpMessage message, HistoryReference historyRef, String evidence, String otherInfo) {
+<<<<<<< HEAD
         raise(message, historyRef, evidence, otherInfo, "");
     }
 
@@ -71,6 +72,8 @@ public final class BolaAlert {
             String evidence,
             String otherInfo,
             String scenarioDetails) {
+=======
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
         ExtensionAlert extAlert =
                 Control.getSingleton().getExtensionLoader().getExtension(ExtensionAlert.class);
         if (extAlert == null) {
@@ -84,7 +87,10 @@ public final class BolaAlert {
                             .setHistoryRef(historyRef)
                             .setEvidence(evidence)
                             .setOtherInfo(otherInfo)
+<<<<<<< HEAD
                             .setDescription(withScenarioDetails(scenarioDetails))
+=======
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
                             .build();
             extAlert.alertFound(alert, null);
             LOGGER.warn(
@@ -97,6 +103,7 @@ public final class BolaAlert {
         }
     }
 
+<<<<<<< HEAD
     private static String withScenarioDetails(String scenarioDetails) {
         String description = Constant.messages.getString("llmscan.alert.bola.desc");
         return scenarioDetails == null || scenarioDetails.isBlank()
@@ -104,6 +111,8 @@ public final class BolaAlert {
                 : description + "\n\nConfirmed scenario:\n" + scenarioDetails;
     }
 
+=======
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
     /**
      * Returns an example alert (no message/history reference attached) used to describe the alert
      * in documentation and tests.
@@ -129,7 +138,11 @@ public final class BolaAlert {
                 .setSource(Alert.Source.TOOL)
                 .setTags(
                         CommonAlertTag.mergeTags(
+<<<<<<< HEAD
                                 Map.of("llmscan:matching", "true"),
+=======
+                                Map.of(),
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
                                 CommonAlertTag.API_2023_API1_BROKEN_OBJECT_LEVEL_AUTHZ,
                                 CommonAlertTag.OWASP_2021_A01_BROKEN_AC,
                                 CommonAlertTag.OWASP_2025_A01_BROKEN_AC));

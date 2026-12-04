@@ -19,6 +19,10 @@
  */
 package org.zaproxy.addon.llmscan;
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
 import java.util.ArrayList;
 import java.util.List;
 import org.parosproxy.paros.common.AbstractParam;
@@ -28,10 +32,36 @@ public final class LlmScanParam extends AbstractParam {
 
     private static final String BASE_KEY = "llmscan";
     // Legacy single-API keys (0.0.1 cũ) - giữ để migrate.
+<<<<<<< HEAD
+=======
+=======
+import org.parosproxy.paros.common.AbstractParam;
+
+/**
+ * Persisted configuration for this add-on. Stored separately from (and not shared with) the
+ * official "llm" add-on's own options - keeping the two add-ons fully independent.
+ *
+ * <p>Users must configure the endpoint, model and API key through the ZAP Options panel before
+ * using this add-on.
+ *
+ * <p>SECURITY NOTE: the API key is currently stored as plain config, matching the simplest possible
+ * add-on options pattern. Before shipping this beyond local/lab use, wire it into ZAP's existing
+ * encrypted-credential storage (see the "network"/authentication add-ons for the pattern) instead
+ * of a plain string.
+ */
+public final class LlmScanParam extends AbstractParam {
+
+    private static final String BASE_KEY = "llmscan";
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
     private static final String ENDPOINT_KEY = BASE_KEY + ".endpoint";
     private static final String MODEL_KEY = BASE_KEY + ".model";
     private static final String API_KEY_KEY = BASE_KEY + ".apikey";
     private static final String TIMEOUT_KEY = BASE_KEY + ".timeout";
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
     // Multi-API keys mới: số lượng tùy ý do người dùng nhập.
     private static final String APIS_COUNT_KEY = BASE_KEY + ".apis.count";
     private static final String APIS_PREFIX = BASE_KEY + ".apis.";
@@ -164,6 +194,62 @@ public final class LlmScanParam extends AbstractParam {
         if (apiConfigs.isEmpty()) {
             apiConfigs.add(new LlmApiConfig());
         }
+<<<<<<< HEAD
+=======
+=======
+    private static final String PROMPT_KEY = BASE_KEY + ".userprompttemplate";
+
+    private String endpoint = "";
+    private String model = "";
+    private String apiKey = "";
+    private int timeoutSeconds = 90;
+    private String userPromptTemplate = PromptTemplates.DEFAULT_USER_PROMPT_TEMPLATE;
+
+    @Override
+    protected void parse() {
+        endpoint = getString(ENDPOINT_KEY, endpoint);
+        model = getString(MODEL_KEY, model);
+        apiKey = getString(API_KEY_KEY, apiKey);
+        timeoutSeconds = getInt(TIMEOUT_KEY, timeoutSeconds);
+        userPromptTemplate = getString(PROMPT_KEY, userPromptTemplate);
+    }
+
+    public boolean isConfigured() {
+        return endpoint != null
+                && !endpoint.isBlank()
+                && model != null
+                && !model.isBlank()
+                && apiKey != null
+                && !apiKey.isBlank();
+    }
+
+    public String getEndpoint() {
+        return endpoint;
+    }
+
+    public void setEndpoint(String v) {
+        endpoint = v;
+        getConfig().setProperty(ENDPOINT_KEY, v);
+    }
+
+    public String getModel() {
+        return model;
+    }
+
+    public void setModel(String v) {
+        model = v;
+        getConfig().setProperty(MODEL_KEY, v);
+    }
+
+    public String getApiKey() {
+        return apiKey;
+    }
+
+    public void setApiKey(String v) {
+        apiKey = v;
+        getConfig().setProperty(API_KEY_KEY, v);
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
     }
 
     public int getTimeoutSeconds() {
@@ -174,4 +260,19 @@ public final class LlmScanParam extends AbstractParam {
         timeoutSeconds = v;
         getConfig().setProperty(TIMEOUT_KEY, v);
     }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+
+    public String getUserPromptTemplate() {
+        return userPromptTemplate;
+    }
+
+    public void setUserPromptTemplate(String v) {
+        userPromptTemplate = v;
+        getConfig().setProperty(PROMPT_KEY, v);
+    }
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
 }

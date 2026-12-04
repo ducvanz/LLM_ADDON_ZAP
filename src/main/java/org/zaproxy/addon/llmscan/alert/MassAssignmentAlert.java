@@ -61,6 +61,7 @@ public final class MassAssignmentAlert {
      */
     public static void raise(
             HttpMessage message, HistoryReference historyRef, String evidence, String otherInfo) {
+<<<<<<< HEAD
         raise(message, historyRef, evidence, otherInfo, "");
     }
 
@@ -71,6 +72,8 @@ public final class MassAssignmentAlert {
             String evidence,
             String otherInfo,
             String scenarioDetails) {
+=======
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
         ExtensionAlert extAlert =
                 Control.getSingleton().getExtensionLoader().getExtension(ExtensionAlert.class);
         if (extAlert == null) {
@@ -84,7 +87,10 @@ public final class MassAssignmentAlert {
                             .setHistoryRef(historyRef)
                             .setEvidence(evidence)
                             .setOtherInfo(otherInfo)
+<<<<<<< HEAD
                             .setDescription(withScenarioDetails(scenarioDetails))
+=======
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
                             .build();
             extAlert.alertFound(alert, null);
             LOGGER.warn(
@@ -97,6 +103,7 @@ public final class MassAssignmentAlert {
         }
     }
 
+<<<<<<< HEAD
     private static String withScenarioDetails(String scenarioDetails) {
         String description = Constant.messages.getString("llmscan.alert.massassignment.desc");
         return scenarioDetails == null || scenarioDetails.isBlank()
@@ -104,6 +111,8 @@ public final class MassAssignmentAlert {
                 : description + "\n\nConfirmed scenario:\n" + scenarioDetails;
     }
 
+=======
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
     /**
      * Returns an example alert (no message/history reference attached) used to describe the alert
      * in documentation and tests.
@@ -130,8 +139,11 @@ public final class MassAssignmentAlert {
                 .setTags(
                         CommonAlertTag.mergeTags(
                                 Map.of(
+<<<<<<< HEAD
                                         "llmscan:matching",
                                         "true",
+=======
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
                                         "API_2019_API6",
                                         "https://owasp.org/www-project-api-security/"),
                                 CommonAlertTag.API_2023_API3_BROKEN_OBJECT_PROPERTY_LEVEL_AUTHZ,

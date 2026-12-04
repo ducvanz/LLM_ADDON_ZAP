@@ -149,7 +149,15 @@ public final class LlmResponseParser {
             HttpRequestSpec spec = new HttpRequestSpec();
             spec.setMethod(reqNode.path("method").asText("GET"));
             spec.setUrl(reqNode.hasNonNull("url") ? reqNode.get("url").asText() : null);
+<<<<<<< HEAD
             spec.setBody(bodyAsString(reqNode.get("body")));
+=======
+<<<<<<< HEAD
+            spec.setBody(bodyAsString(reqNode.get("body")));
+=======
+            spec.setBody(reqNode.hasNonNull("body") ? reqNode.get("body").asText() : null);
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
             spec.setNote(reqNode.hasNonNull("note") ? reqNode.get("note").asText() : null);
 
             Map<String, String> headers = new LinkedHashMap<>();
@@ -163,6 +171,10 @@ public final class LlmResponseParser {
             }
             spec.setHeaders(headers);
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
             Map<String, String> extract = new LinkedHashMap<>();
             JsonNode extractNode = reqNode.path("extract");
             if (extractNode.isObject()) {
@@ -210,6 +222,11 @@ public final class LlmResponseParser {
             spec.setMatchStatus(parseMatchStatus(reqNode.path("match_status")));
             spec.setMatchHeaders(parseMatchHeaders(reqNode.path("match_headers")));
 
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
             if (spec.isValid()) {
                 seq.getRequests().add(spec);
             } else {
@@ -224,6 +241,10 @@ public final class LlmResponseParser {
     }
 
     /**
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
      * Parses the new {@code match} description form: {@code {"matching": "<mô tả>"}} hoặc plain
      * string. Trả về {@code null} nếu không có mô tả (ví dụ {@code {}} hoặc legacy map thuần).
      */
@@ -305,6 +326,11 @@ public final class LlmResponseParser {
     }
 
     /**
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
      * Strips markdown fences / surrounding prose so a lenient JSON parse is more likely to succeed.
      */
     private String extractJson(String raw) {

@@ -22,7 +22,10 @@ package org.zaproxy.addon.llmscan.llm;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
+<<<<<<< HEAD
 import java.util.concurrent.atomic.AtomicIntegerArray;
+=======
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -43,8 +46,11 @@ public final class RotatingLlmClient implements LlmClient {
     private final List<LlmApiConfig> configs;
     private final AtomicInteger cursor = new AtomicInteger(0);
     private final AtomicInteger totalCalls = new AtomicInteger(0);
+<<<<<<< HEAD
     private final AtomicIntegerArray successfulCalls;
     private final AtomicIntegerArray failedCalls;
+=======
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
     private volatile int lastUsedIndex = -1;
     private final LlmClient delegate;
 
@@ -67,8 +73,11 @@ public final class RotatingLlmClient implements LlmClient {
                     "Không có API config nào complete (endpoint/model/key).");
         }
         this.configs = List.copyOf(usable);
+<<<<<<< HEAD
         this.successfulCalls = new AtomicIntegerArray(usable.size());
         this.failedCalls = new AtomicIntegerArray(usable.size());
+=======
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
         this.delegate = delegate == null ? new OpenAiCompatibleClient() : delegate;
     }
 
@@ -88,6 +97,7 @@ public final class RotatingLlmClient implements LlmClient {
         return totalCalls.get();
     }
 
+<<<<<<< HEAD
     /** Per-entry attempt/result counts, suitable for scan summary logging. */
     public List<String> getCallStats() {
         List<String> stats = new ArrayList<>();
@@ -117,6 +127,8 @@ public final class RotatingLlmClient implements LlmClient {
         return calls / configs.size() + (index < calls % configs.size() ? 1 : 0);
     }
 
+=======
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
     /** Index 0-based của API vừa dùng gần nhất, -1 nếu chưa gọi lần nào. */
     public int getLastUsedIndex() {
         return lastUsedIndex;
@@ -146,11 +158,16 @@ public final class RotatingLlmClient implements LlmClient {
                         .maxOutputTokens(request.getMaxOutputTokens())
                         .build();
         try {
+<<<<<<< HEAD
             String response = delegate.complete(routed);
             successfulCalls.incrementAndGet(idx);
             return response;
         } catch (LlmException e) {
             failedCalls.incrementAndGet(idx);
+=======
+            return delegate.complete(routed);
+        } catch (LlmException e) {
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
             // Gắn thông tin API đã dùng để dễ trace trong Output tab.
             throw new LlmException(
                     "[API "

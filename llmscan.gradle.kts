@@ -21,9 +21,12 @@ zapAddOn {
                 register("commonlib") {
                     version.set(">=1.30.0")
                 }
+<<<<<<< HEAD
                 register("reports") {
                     version.set(">=0.0.0")
                 }
+=======
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
             }
         }
     }
@@ -31,7 +34,10 @@ zapAddOn {
 
 dependencies {
     zapAddOn("commonlib")
+<<<<<<< HEAD
     zapAddOn("reports")
+=======
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
 
     // Only dependency beyond the JDK's own java.net.http client: JSON handling.
     implementation("com.fasterxml.jackson.core:jackson-databind:2.17.1")
