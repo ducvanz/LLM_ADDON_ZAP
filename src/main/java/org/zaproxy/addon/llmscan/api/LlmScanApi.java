@@ -21,18 +21,38 @@ package org.zaproxy.addon.llmscan.api;
 
 import java.io.File;
 import java.nio.file.Files;
+<<<<<<< HEAD
 import java.util.ArrayList;
 import java.util.List;
+=======
+<<<<<<< HEAD
+import java.util.ArrayList;
+import java.util.List;
+=======
+<<<<<<< HEAD
+import java.util.ArrayList;
+import java.util.List;
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
 import net.sf.json.JSONObject;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.parosproxy.paros.view.View;
 import org.zaproxy.addon.llmscan.ExtensionLlmScan;
 import org.zaproxy.addon.llmscan.PromptTemplates;
+<<<<<<< HEAD
 import org.zaproxy.addon.llmscan.PromptTemplates.VulnerabilityType;
 import org.zaproxy.addon.llmscan.ScanMonitorFrame;
 import org.zaproxy.addon.llmscan.confirm.MatchReport;
 import org.zaproxy.addon.llmscan.convert.BaselineProbe;
+=======
+<<<<<<< HEAD
+import org.zaproxy.addon.llmscan.PromptTemplates.VulnerabilityType;
+import org.zaproxy.addon.llmscan.ScanMonitorFrame;
+import org.zaproxy.addon.llmscan.confirm.MatchReport;
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
 import org.zaproxy.addon.llmscan.convert.HistoryImporter;
 import org.zaproxy.addon.llmscan.convert.RequestCache;
 import org.zaproxy.addon.llmscan.llm.LlmClient;
@@ -40,6 +60,22 @@ import org.zaproxy.addon.llmscan.llm.LlmClientFactory;
 import org.zaproxy.addon.llmscan.llm.LlmRequest;
 import org.zaproxy.addon.llmscan.llm.ScanOutputBudget;
 import org.zaproxy.addon.llmscan.parser.ContextBudgetReducer;
+<<<<<<< HEAD
+=======
+=======
+<<<<<<< HEAD
+import org.zaproxy.addon.llmscan.PromptTemplates.VulnerabilityType;
+import org.zaproxy.addon.llmscan.confirm.MatchReport;
+import org.zaproxy.addon.llmscan.convert.HistoryImporter;
+import org.zaproxy.addon.llmscan.convert.RequestCache;
+=======
+import org.zaproxy.addon.llmscan.convert.HistoryImporter;
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+import org.zaproxy.addon.llmscan.llm.LlmClient;
+import org.zaproxy.addon.llmscan.llm.LlmClientFactory;
+import org.zaproxy.addon.llmscan.llm.LlmRequest;
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
 import org.zaproxy.addon.llmscan.parser.LlmResponseParser;
 import org.zaproxy.addon.llmscan.parser.OpenApiExtractor;
 import org.zaproxy.addon.llmscan.parser.model.ImportResult;
@@ -61,8 +97,22 @@ public class LlmScanApi extends ApiImplementor {
     private static final String PREFIX = "llmscan";
     private static final String ACTION_IMPORT_FILE = "importFile";
     private static final String PARAM_FILE = "file";
+<<<<<<< HEAD
     private static final String PARAM_TARGET_URL = "targetUrl";
     private static final String PARAM_VULNERABILITY = "vulnerability";
+=======
+<<<<<<< HEAD
+    private static final String PARAM_TARGET_URL = "targetUrl";
+    private static final String PARAM_VULNERABILITY = "vulnerability";
+=======
+<<<<<<< HEAD
+    private static final String PARAM_TARGET_URL = "targetUrl";
+    private static final String PARAM_VULNERABILITY = "vulnerability";
+=======
+    private static final String PARAM_PROMPT = "prompt";
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
 
     private final ExtensionLlmScan extension;
 
@@ -71,8 +121,23 @@ public class LlmScanApi extends ApiImplementor {
         addApiAction(
                 new ApiAction(
                         ACTION_IMPORT_FILE,
+<<<<<<< HEAD
                         new String[] {PARAM_FILE, PARAM_TARGET_URL},
                         new String[] {PARAM_VULNERABILITY}));
+=======
+<<<<<<< HEAD
+                        new String[] {PARAM_FILE, PARAM_TARGET_URL},
+                        new String[] {PARAM_VULNERABILITY}));
+=======
+<<<<<<< HEAD
+                        new String[] {PARAM_FILE, PARAM_TARGET_URL},
+                        new String[] {PARAM_VULNERABILITY}));
+=======
+                        new String[] {PARAM_FILE},
+                        new String[] {PARAM_PROMPT}));
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
     }
 
     @Override
@@ -84,15 +149,25 @@ public class LlmScanApi extends ApiImplementor {
         try {
             if (View.getSingleton() != null && View.getSingleton().getOutputPanel() != null) {
                 View.getSingleton().getOutputPanel().append(message + "\n");
+<<<<<<< HEAD
             } else {
                 // Daemon / headless ZAP has no Output panel: keep the progress in zap.log.
                 LOGGER.info(message);
+=======
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
             }
         } catch (Exception e) {
             LOGGER.debug("Could not write to Output panel: {}", e.getMessage());
         }
     }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
     private static int llmCallCount(LlmClient client) {
         try {
             if (client instanceof org.zaproxy.addon.llmscan.llm.RotatingLlmClient rotating) {
@@ -104,13 +179,31 @@ public class LlmScanApi extends ApiImplementor {
         return -1;
     }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
     @Override
     public ApiResponse handleApiAction(String name, JSONObject params) throws ApiException {
         if (!ACTION_IMPORT_FILE.equals(name)) {
             return super.handleApiAction(name, params);
         }
+<<<<<<< HEAD
         long startTime = System.currentTimeMillis();
         ScanMonitorFrame[] monitorHolder = new ScanMonitorFrame[1];
+=======
+<<<<<<< HEAD
+        long startTime = System.currentTimeMillis();
+        ScanMonitorFrame[] monitorHolder = new ScanMonitorFrame[1];
+=======
+<<<<<<< HEAD
+        long startTime = System.currentTimeMillis();
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
         try {
             File file = new File(params.getString(PARAM_FILE));
             String targetUrl = params.getString(PARAM_TARGET_URL);
@@ -134,11 +227,28 @@ public class LlmScanApi extends ApiImplementor {
                             + targetUrl
                             + " | vulnerability: "
                             + vulnType);
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+        try {
+            File file = new File(params.getString(PARAM_FILE));
+            LOGGER.info("API importFile action received for: {}", file.getAbsolutePath());
+            output("[llmscan] API importFile: " + file.getAbsolutePath());
+            String prompt = params.optString(PARAM_PROMPT, null);
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
             String specContent = Files.readString(file.toPath());
             LOGGER.info("OpenAPI spec size: {} chars", specContent.length());
             output("[llmscan] OpenAPI spec size: " + specContent.length() + " chars");
 
             OpenApiExtractor extractor = new OpenApiExtractor();
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
             ContextBudgetReducer.Result extraction =
                     extractor.extractForContext(
                             specContent, ContextBudgetReducer.DEFAULT_BUDGET_TOKENS);
@@ -153,11 +263,28 @@ public class LlmScanApi extends ApiImplementor {
                             + extraction.getEstimatedTokens()
                             + " | chars="
                             + extractedApis.length());
+<<<<<<< HEAD
+=======
+=======
+            String extractedApis = extractor.extract(specContent);
+            LOGGER.info("Extracted API endpoints: {} chars", extractedApis.length());
+            output("[llmscan] Extracted API endpoints: " + extractedApis.length() + " chars");
+
+<<<<<<< HEAD
+            String systemPrompt = PromptTemplates.getSystemPromptForVulnerability(vulnType);
+            String userPrompt =
+                    PromptTemplates.buildVulnerabilityPrompt(vulnType, extractedApis, targetUrl);
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
 
             java.util.List<org.zaproxy.addon.llmscan.llm.LlmApiConfig> apis =
                     extension.getParam().getUsableApiConfigs();
             output("[llmscan] Số API LLM cấu hình: " + apis.size() + " (xoay vòng round-robin)");
             LlmClient client = LlmClientFactory.createRotating(apis);
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
             ScanMonitorFrame monitor = new ScanMonitorFrame("llmscan live state");
             monitorHolder[0] = monitor;
 
@@ -165,6 +292,7 @@ public class LlmScanApi extends ApiImplementor {
             ImportResult result = new ImportResult();
             List<String> observations = new ArrayList<>();
             int probeRequestsSent = 0;
+<<<<<<< HEAD
             int[] repairBudget = {ScanOutputBudget.BASELINE_REPAIR_CALLS};
 
             BaselineProbe probe =
@@ -324,6 +452,138 @@ public class LlmScanApi extends ApiImplementor {
                             "Baseline reconnaissance failed; continuing with attack round",
                             baselineError);
                 }
+=======
+            try {
+                output("[llmscan] Round 1/4: generating non-attack baseline requests...");
+                String probeRaw =
+                        client.complete(
+                                LlmRequest.builder()
+                                        .systemPrompt(
+                                                "You create safe, ordinary API reconnaissance requests. "
+                                                        + "Never include attack payloads.")
+                                        .userPrompt(
+                                                PromptTemplates.buildReconnaissancePrompt(
+                                                        extractedApis, targetUrl))
+                                        .timeoutSeconds(extension.getParam().getTimeoutSeconds())
+                                        .temperature(0.0)
+                                        .maxOutputTokens(ScanOutputBudget.ATTACK_MAX_OUTPUT_TOKENS)
+                                        .build());
+                ImportResult probes = new LlmResponseParser().parse(probeRaw);
+                result.getSequences().addAll(probes.getSequences());
+                output(
+                        "[llmscan] Baseline plan parsed: scenarios="
+                                + probes.getSequences().size()
+                                + ", requests="
+                                + probes.totalRequestCount()
+                                + ", rejected="
+                                + probes.getRejected().size());
+                for (RequestSequence sequence : probes.getSequences()) {
+                    RequestSequence currentSequence = sequence;
+                    String cacheSequenceName = currentSequence.getName();
+                    List<String> repairEvidence = new ArrayList<>();
+                    for (int attempt = 0; attempt <= 2; attempt++) {
+                        List<String> attemptObservations = new ArrayList<>();
+                        probeRequestsSent +=
+                                HistoryImporter.importSequenceWithCache(
+                                        currentSequence,
+                                        new RequestCache(
+                                                entries ->
+                                                        monitor.updateCache(
+                                                                cacheSequenceName, entries)),
+                                        null,
+                                        vulnType,
+                                        null,
+                                        extension.getParam().getTimeoutSeconds(),
+                                        attemptObservations,
+                                        true);
+                        observations.addAll(attemptObservations);
+                        repairEvidence.addAll(attemptObservations);
+                        boolean failed =
+                                attemptObservations.stream()
+                                        .anyMatch(item -> item.contains("probeFailure="));
+                        if (!failed || attempt == 2) {
+                            if (failed) {
+                                output(
+                                        "[llmscan] Baseline sequence "
+                                                + currentSequence.getName()
+                                                + " still failed after 2 repair attempts.");
+                            }
+                            break;
+                        }
+                        output(
+                                "[llmscan] Baseline request failed; asking LLM to repair sequence "
+                                        + currentSequence.getName()
+                                        + " (attempt "
+                                        + (attempt + 1)
+                                        + "/2)...");
+                        boolean repairCreated = false;
+                        for (int repairCall = 1; repairCall <= 2; repairCall++) {
+                            String repairRaw =
+                                    client.complete(
+                                            LlmRequest.builder()
+                                                    .systemPrompt(
+                                                            "Repair ordinary API reconnaissance requests "
+                                                                    + "from actual HTTP failures. Never create attack requests.")
+                                                    .userPrompt(
+                                                            PromptTemplates
+                                                                    .buildReconnaissanceRepairPrompt(
+                                                                            extractedApis,
+                                                                            targetUrl,
+                                                                            currentSequence
+                                                                                    .getName(),
+                                                                            String.join(
+                                                                                    "\n\n",
+                                                                                    repairEvidence)))
+                                                    .timeoutSeconds(
+                                                            extension
+                                                                    .getParam()
+                                                                    .getTimeoutSeconds())
+                                                    .temperature(0.0)
+                                                    .maxOutputTokens(
+                                                            ScanOutputBudget
+                                                                    .ATTACK_MAX_OUTPUT_TOKENS)
+                                                    .build());
+                            ImportResult repaired = new LlmResponseParser().parse(repairRaw);
+                            if (repaired.getSequences().isEmpty()) {
+                                String rejection =
+                                        repaired.getRejected().stream()
+                                                .limit(3)
+                                                .reduce((left, right) -> left + "; " + right)
+                                                .orElse(
+                                                        "response did not contain a valid sequence");
+                                output(
+                                        "[llmscan] Baseline repair response rejected ("
+                                                + repairRaw.length()
+                                                + " chars): "
+                                                + rejection);
+                                repairEvidence.add(
+                                        "Previous repair response was rejected by the JSON parser: "
+                                                + rejection
+                                                + ". Return valid JSON matching the required sequence schema.");
+                                continue;
+                            }
+                            currentSequence = repaired.getSequences().get(0);
+                            result.getSequences().add(currentSequence);
+                            repairCreated = true;
+                            break;
+                        }
+                        if (!repairCreated) {
+                            output(
+                                    "[llmscan] Baseline repair returned no valid sequence; "
+                                            + "moving on.");
+                            break;
+                        }
+                    }
+                }
+            } catch (Exception baselineError) {
+                output(
+                        "[llmscan] Round 1 stopped after an error; continuing to Round 2: "
+                                + baselineError.getMessage());
+                LOGGER.warn(
+                        "Baseline reconnaissance failed; continuing with attack round",
+                        baselineError);
+            }
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
             String baselineObservations = String.join("\n\n", observations);
             observations.stream()
                     .filter(item -> item.contains("probeFailure="))
@@ -331,8 +591,11 @@ public class LlmScanApi extends ApiImplementor {
             if (baselineObservations.length() > 12000) {
                 baselineObservations = baselineObservations.substring(0, 12000);
             }
+<<<<<<< HEAD
             baselineObservations =
                     probe.describeSeededCache() + probe.describeKnowledge() + baselineObservations;
+=======
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
             output(
                     "[llmscan] Baseline observations captured: "
                             + observations.size()
@@ -386,7 +649,11 @@ public class LlmScanApi extends ApiImplementor {
                                     + raw.length()
                                     + " chars):\n"
                                     + raw);
+<<<<<<< HEAD
                     ImportResult iteration = new LlmResponseParser().parse(raw, targetUrl);
+=======
+                    ImportResult iteration = new LlmResponseParser().parse(raw);
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
                     output(
                             "[llmscan] Iteration "
                                     + round
@@ -396,7 +663,11 @@ public class LlmScanApi extends ApiImplementor {
                                     + iteration.totalRequestCount()
                                     + ", rejected="
                                     + iteration.getRejected().size());
+<<<<<<< HEAD
                     if (!iteration.getRejected().isEmpty()) {
+=======
+                    if (iteration.getSequences().isEmpty()) {
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
                         iteration.getRejected().stream()
                                 .limit(3)
                                 .forEach(reason -> output("[llmscan] Parse rejection: " + reason));
@@ -418,19 +689,29 @@ public class LlmScanApi extends ApiImplementor {
                     int priorConfirmations = confirmations.size();
                     for (RequestSequence seq : iteration.getSequences()) {
                         requestsThisRound +=
+<<<<<<< HEAD
                                 HistoryImporter.runSequence(
                                         seq,
                                         probe.newCache(
+=======
+                                HistoryImporter.importSequenceWithCache(
+                                        seq,
+                                        new RequestCache(
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
                                                 entries ->
                                                         monitor.updateCache(
                                                                 seq.getName(), entries)),
                                         confirmations,
                                         vulnType,
                                         client,
+<<<<<<< HEAD
                                         extension.getParam().getTimeoutSeconds(),
                                         null,
                                         false,
                                         probe.knowledge());
+=======
+                                        extension.getParam().getTimeoutSeconds());
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
                     }
                     imported += requestsThisRound;
                     String roundFacts =
@@ -448,6 +729,7 @@ public class LlmScanApi extends ApiImplementor {
                                             .stream()
                                             .filter(MatchReport::isConfirmed)
                                             .count()
+<<<<<<< HEAD
                                     + ", confirmedScenarios="
                                     + confirmations
                                             .subList(priorConfirmations, confirmations.size())
@@ -456,12 +738,36 @@ public class LlmScanApi extends ApiImplementor {
                                             .map(MatchReport::getSequenceName)
                                             .distinct()
                                             .toList()
+=======
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
                                     + ", scenarioNames="
                                     + iteration.getSequences().stream()
                                             .map(RequestSequence::getName)
                                             .limit(20)
                                             .toList();
+<<<<<<< HEAD
                     memo = PromptTemplates.updateMemo(memo, roundFacts);
+=======
+                    try {
+                        memo =
+                                client.complete(
+                                        LlmRequest.builder()
+                                                .systemPrompt(PromptTemplates.MEMO_SYSTEM_PROMPT)
+                                                .userPrompt(
+                                                        PromptTemplates.buildMemoPrompt(
+                                                                memo, roundFacts))
+                                                .timeoutSeconds(
+                                                        extension.getParam().getTimeoutSeconds())
+                                                .temperature(0.0)
+                                                .maxOutputTokens(256)
+                                                .build());
+                        if (memo.length() > 1600) memo = memo.substring(0, 1600);
+                    } catch (Exception memoError) {
+                        output(
+                                "[llmscan] Memo update failed; retaining previous memo: "
+                                        + memoError.getMessage());
+                    }
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
                     monitor.updateMemo(
                             "Shared memo:\n"
                                     + memo
@@ -476,6 +782,43 @@ public class LlmScanApi extends ApiImplementor {
                                     + attackError.getMessage());
                     LOGGER.warn("Attack iteration {} failed; continuing scan", round, attackError);
                 }
+<<<<<<< HEAD
+=======
+=======
+
+            // endpoint/model/key do RotatingLlmClient điền theo vòng; giữ prompt + timeout.
+            LlmRequest request =
+                    LlmRequest.builder()
+                            .systemPrompt(systemPrompt)
+                            .userPrompt(userPrompt)
+                            .timeoutSeconds(extension.getParam().getTimeoutSeconds())
+                            .temperature(0.0)
+                            .build();
+
+            output("[llmscan] Calling LLM (lần 1 - sinh kịch bản, xoay vòng API)...");
+            String raw = client.complete(request);
+            LOGGER.info("LLM response received ({} chars), parsing...", raw.length());
+            output("[llmscan] LLM response received (" + raw.length() + " chars), parsing...");
+            // In TOÀN BỘ kết quả LLM lần 1 ra Output tab.
+            output("[llmscan] ===== LLM raw response (lần 1 - sinh kịch bản) - BEGIN =====");
+            output(raw);
+            output("[llmscan] ===== LLM raw response (lần 1 - sinh kịch bản) - END =====");
+            ImportResult result = new LlmResponseParser().parse(raw);
+
+            int imported = 0;
+            RequestCache cache = new RequestCache();
+            List<MatchReport> confirmations = new ArrayList<>();
+            for (RequestSequence seq : result.getSequences()) {
+                imported +=
+                        HistoryImporter.importSequenceWithCache(
+                                seq,
+                                cache,
+                                confirmations,
+                                vulnType,
+                                client,
+                                extension.getParam().getTimeoutSeconds());
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
             }
             boolean vulnerabilityConfirmed =
                     confirmations.stream().anyMatch(MatchReport::isConfirmed);
@@ -484,10 +827,19 @@ public class LlmScanApi extends ApiImplementor {
             int apiCount = extension.getParam().getUsableApiConfigs().size();
             int llmCalls = llmCallCount(client);
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
             if (client instanceof org.zaproxy.addon.llmscan.llm.RotatingLlmClient rotating) {
                 rotating.getCallStats().forEach(stat -> output("[llmscan] LLM routing: " + stat));
             }
 
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
             output("[llmscan] ===== SUMMARY - BEGIN =====");
             output(
                     "[llmscan] summary: apis="
@@ -512,6 +864,51 @@ public class LlmScanApi extends ApiImplementor {
                     result.getSequences().size(),
                     result.getRejected().size(),
                     vulnerabilityConfirmed);
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+            String userPrompt = PromptTemplates.buildExtractedPrompt(prompt, extractedApis);
+
+            LlmRequest request =
+                    LlmRequest.builder()
+                            .endpoint(extension.getParam().getEndpoint())
+                            .apiKey(extension.getParam().getApiKey())
+                            .model(extension.getParam().getModel())
+                            .systemPrompt(PromptTemplates.EXTRACTED_SYSTEM_PROMPT)
+                            .userPrompt(userPrompt)
+                            .timeoutSeconds(extension.getParam().getTimeoutSeconds())
+                            .build();
+
+            LOGGER.info(
+                    "Calling LLM at {} with model {}",
+                    extension.getParam().getEndpoint(),
+                    extension.getParam().getModel());
+            output(
+                    "[llmscan] Calling LLM at "
+                            + extension.getParam().getEndpoint()
+                            + " with model "
+                            + extension.getParam().getModel());
+            LlmClient client = LlmClientFactory.create();
+            String raw = client.complete(request);
+            LOGGER.info("LLM response received ({} chars), parsing...", raw.length());
+            output("[llmscan] LLM response received (" + raw.length() + " chars), parsing...");
+            ImportResult result = new LlmResponseParser().parse(raw);
+
+            int imported = 0;
+            for (RequestSequence seq : result.getSequences()) {
+                imported += HistoryImporter.importSequence(seq);
+            }
+
+            LOGGER.info(
+                    "API import completed: {} imported, {} sequences, {} rejected",
+                    imported,
+                    result.getSequences().size(),
+                    result.getRejected().size());
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
             output(
                     "[llmscan] API import completed: "
                             + imported
@@ -521,19 +918,50 @@ public class LlmScanApi extends ApiImplementor {
                             + result.getRejected().size()
                             + " rejected");
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
             long elapsedMs = System.currentTimeMillis() - startTime;
             output("[llmscan] Thời gian chạy: " + elapsedMs + " ms");
             monitor.markComplete();
 
+<<<<<<< HEAD
+=======
+=======
+<<<<<<< HEAD
+            long elapsedMs = System.currentTimeMillis() - startTime;
+            output("[llmscan] Thời gian chạy: " + elapsedMs + " ms");
+
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
             java.util.Map<String, String> values = new java.util.LinkedHashMap<>();
             values.put("imported", String.valueOf(imported));
             values.put("sequences", String.valueOf(result.getSequences().size()));
             values.put("rejected", String.valueOf(result.getRejected().size()));
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
             values.put("confirmed", String.valueOf(vulnerabilityConfirmed));
             return new ApiResponseSet<>("llmscanImport", values);
 
         } catch (Exception e) {
             if (monitorHolder[0] != null) monitorHolder[0].markComplete();
+<<<<<<< HEAD
+=======
+=======
+<<<<<<< HEAD
+            values.put("confirmed", String.valueOf(vulnerabilityConfirmed));
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+            return new ApiResponseSet<>("llmscanImport", values);
+
+        } catch (Exception e) {
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
             LOGGER.error("API importFile action failed: {}", e.getMessage(), e);
             output("[llmscan] API import FAILED: " + e.getMessage());
             throw new ApiException(ApiException.Type.INTERNAL_ERROR, e.getMessage());

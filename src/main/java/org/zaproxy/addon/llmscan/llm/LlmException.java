@@ -31,6 +31,7 @@ public class LlmException extends Exception {
     public LlmException(String message, Throwable cause) {
         super(message, cause);
     }
+<<<<<<< HEAD
 
     /** Failure reported by the endpoint with an HTTP status (and optional server retry hint). */
     public LlmException(String message, int statusCode, long retryAfterMillis) {
@@ -56,4 +57,6 @@ public class LlmException extends Exception {
     public boolean isRetryable() {
         return statusCode == 429 || statusCode == 408 || statusCode >= 500 || statusCode == 0;
     }
+=======
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
 }

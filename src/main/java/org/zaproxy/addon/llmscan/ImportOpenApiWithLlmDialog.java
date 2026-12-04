@@ -19,11 +19,29 @@
  */
 package org.zaproxy.addon.llmscan;
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
 import java.io.File;
 import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+import java.awt.Dimension;
+import java.io.File;
+import java.nio.file.Files;
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.SwingWorker;
@@ -31,16 +49,40 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.parosproxy.paros.Constant;
 import org.parosproxy.paros.view.View;
+<<<<<<< HEAD
 import org.zaproxy.addon.llmscan.PromptTemplates.VulnerabilityType;
 import org.zaproxy.addon.llmscan.confirm.MatchReport;
 import org.zaproxy.addon.llmscan.convert.BaselineProbe;
 import org.zaproxy.addon.llmscan.convert.HistoryImporter;
 import org.zaproxy.addon.llmscan.convert.RequestCache;
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+import org.zaproxy.addon.llmscan.PromptTemplates.VulnerabilityType;
+import org.zaproxy.addon.llmscan.confirm.MatchReport;
+import org.zaproxy.addon.llmscan.convert.HistoryImporter;
+import org.zaproxy.addon.llmscan.convert.RequestCache;
+<<<<<<< HEAD
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
 import org.zaproxy.addon.llmscan.llm.LlmClient;
 import org.zaproxy.addon.llmscan.llm.LlmClientFactory;
 import org.zaproxy.addon.llmscan.llm.LlmRequest;
 import org.zaproxy.addon.llmscan.llm.ScanOutputBudget;
 import org.zaproxy.addon.llmscan.parser.ContextBudgetReducer;
+<<<<<<< HEAD
+=======
+=======
+=======
+import org.zaproxy.addon.llmscan.convert.HistoryImporter;
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+import org.zaproxy.addon.llmscan.llm.LlmClient;
+import org.zaproxy.addon.llmscan.llm.LlmClientFactory;
+import org.zaproxy.addon.llmscan.llm.LlmException;
+import org.zaproxy.addon.llmscan.llm.LlmRequest;
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
 import org.zaproxy.addon.llmscan.parser.LlmResponseParser;
 import org.zaproxy.addon.llmscan.parser.OpenApiExtractor;
 import org.zaproxy.addon.llmscan.parser.model.ImportResult;
@@ -48,25 +90,74 @@ import org.zaproxy.addon.llmscan.parser.model.RequestSequence;
 import org.zaproxy.zap.view.StandardFieldsDialog;
 
 /**
+<<<<<<< HEAD
  * Import dialog: user picks an OpenAPI file, enters a target URL, and selects a vulnerability type.
  * The system and user prompts are hardcoded per vulnerability type - no custom prompt editing is
  * exposed.
+=======
+<<<<<<< HEAD
+ * Import dialog: user picks an OpenAPI file, enters a target URL, and selects a vulnerability type.
+ * The system and user prompts are hardcoded per vulnerability type - no custom prompt editing is
+ * exposed.
+=======
+<<<<<<< HEAD
+ * Import dialog: user picks an OpenAPI file, enters a target URL, and selects a vulnerability type.
+ * The system and user prompts are hardcoded per vulnerability type - no custom prompt editing is
+ * exposed.
+=======
+ * NOTE: {@code StandardFieldsDialog} is a standard ZAP dialog-building helper used across many
+ * add-ons for simple field-based dialogs (file pickers, multiline text, etc). Its exact method
+ * names (addFileSelectField / addMultilineField / getStringValue) can vary slightly between ZAP
+ * versions - check against the ZAP core jar you build against.
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
  */
 public class ImportOpenApiWithLlmDialog extends StandardFieldsDialog {
 
     private static final long serialVersionUID = 1L;
     private static final Logger LOGGER = LogManager.getLogger(ImportOpenApiWithLlmDialog.class);
     private static final String FIELD_FILE = "llmscan.dialog.file.label";
+<<<<<<< HEAD
     private static final String FIELD_TARGET_URL = "llmscan.dialog.targetUrl.label";
     private static final String FIELD_VULNERABILITY = "llmscan.dialog.vulnerability.label";
+=======
+<<<<<<< HEAD
+    private static final String FIELD_TARGET_URL = "llmscan.dialog.targetUrl.label";
+    private static final String FIELD_VULNERABILITY = "llmscan.dialog.vulnerability.label";
+=======
+<<<<<<< HEAD
+    private static final String FIELD_TARGET_URL = "llmscan.dialog.targetUrl.label";
+    private static final String FIELD_VULNERABILITY = "llmscan.dialog.vulnerability.label";
+=======
+    private static final String FIELD_PROMPT = "llmscan.dialog.prompt.label";
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
 
     private final transient LlmScanParam param;
 
     public ImportOpenApiWithLlmDialog(LlmScanParam param) {
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
         super(
                 View.getSingleton().getMainFrame(),
                 "llmscan.dialog.title",
                 new java.awt.Dimension(600, 400));
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+        super(View.getSingleton().getMainFrame(), "llmscan.dialog.title", new Dimension(600, 520));
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
         this.param = param;
         init();
     }
@@ -74,6 +165,13 @@ public class ImportOpenApiWithLlmDialog extends StandardFieldsDialog {
     private void init() {
         removeAllFields();
         addFileSelectField(FIELD_FILE, null, JFileChooser.FILES_ONLY, null);
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
         addTextField(FIELD_TARGET_URL, "https://");
         addComboField(
                 FIELD_VULNERABILITY,
@@ -81,6 +179,20 @@ public class ImportOpenApiWithLlmDialog extends StandardFieldsDialog {
                         .map(VulnerabilityType::getLabel)
                         .toArray(String[]::new),
                 VulnerabilityType.MASS_ASSIGNMENT.getLabel());
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+        // Pre-filled with the configured default template, but fully editable per import -
+        // this IS the "custom prompt" the user controls every time.
+        addMultilineField(
+                FIELD_PROMPT,
+                PromptTemplates.buildExtractedPrompt(
+                        param.getUserPromptTemplate(), "{extracted_apis}"));
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
         addPadding();
     }
 
@@ -90,16 +202,38 @@ public class ImportOpenApiWithLlmDialog extends StandardFieldsDialog {
         if (path == null || path.isBlank()) {
             return Constant.messages.getString("llmscan.dialog.error.noFile");
         }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
         String targetUrl = getStringValue(FIELD_TARGET_URL);
         if (targetUrl == null || targetUrl.isBlank()) {
             return Constant.messages.getString("llmscan.dialog.error.noTargetUrl");
         }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
         if (!param.isConfigured()) {
             return Constant.messages.getString("llmscan.dialog.error.notConfigured");
         }
         return null;
     }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
     private VulnerabilityType getSelectedVulnerability() {
         String selected = getStringValue(FIELD_VULNERABILITY);
         for (VulnerabilityType vt : VulnerabilityType.values()) {
@@ -120,7 +254,14 @@ public class ImportOpenApiWithLlmDialog extends StandardFieldsDialog {
 
     private void runImport(File file, String targetUrl, VulnerabilityType vulnType) {
         long startTime = System.currentTimeMillis();
+<<<<<<< HEAD
         ScanMonitorFrame monitor = new ScanMonitorFrame("llmscan live state");
+=======
+<<<<<<< HEAD
+        ScanMonitorFrame monitor = new ScanMonitorFrame("llmscan live state");
+=======
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
         output(
                 "[llmscan] Starting import from: "
                         + file.getAbsolutePath()
@@ -131,16 +272,48 @@ public class ImportOpenApiWithLlmDialog extends StandardFieldsDialog {
         // Giữ rotating client dùng chung cho cả LLM lần 1 (sinh kịch bản) và LLM lần 2 (verify),
         // để các cuộc gọi LLM được xoay vòng (round-robin) qua danh sách này để tránh limit.
         final LlmClient[] rotatingHolder = new LlmClient[1];
+<<<<<<< HEAD
         final List<MatchReport> allConfirmations = new ArrayList<>();
         final int[] importedTotal = {0};
+=======
+<<<<<<< HEAD
+        final List<MatchReport> allConfirmations = new ArrayList<>();
+        final int[] importedTotal = {0};
+=======
+=======
+    @Override
+    public void save() {
+        File file = new File(getStringValue(FIELD_FILE));
+        String promptTemplate = getStringValue(FIELD_PROMPT);
+        boolean hasSpec = promptTemplate != null && promptTemplate.contains("{spec}");
+        runImport(file, promptTemplate, !hasSpec);
+    }
+
+    private void runImport(File file, String promptTemplate, Boolean extract) {
+        LOGGER.info("Starting import from file: {}", file.getAbsolutePath());
+        output("[llmscan] Starting import from: " + file.getAbsolutePath());
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
         new SwingWorker<ImportResult, Void>() {
 
             @Override
             protected ImportResult doInBackground() throws Exception {
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
                 output("[llmscan] Reading OpenAPI spec...");
                 String specContent = Files.readString(file.toPath());
 
                 OpenApiExtractor extractor = new OpenApiExtractor();
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
                 ContextBudgetReducer.Result extraction =
                         extractor.extractForContext(
                                 specContent, ContextBudgetReducer.DEFAULT_BUDGET_TOKENS);
@@ -154,6 +327,18 @@ public class ImportOpenApiWithLlmDialog extends StandardFieldsDialog {
                                 + extraction.getEstimatedTokens()
                                 + " | chars="
                                 + extractedApis.length());
+<<<<<<< HEAD
+=======
+=======
+                String extractedApis = specContent; // extractor.extract(specContent);
+                output("[llmscan] Extracted API endpoints: " + extractedApis.length() + " chars");
+
+                String systemPrompt = PromptTemplates.getSystemPromptForVulnerability(vulnType);
+                String userPrompt =
+                        PromptTemplates.buildVulnerabilityPrompt(
+                                vulnType, extractedApis, targetUrl);
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
 
                 java.util.List<org.zaproxy.addon.llmscan.llm.LlmApiConfig> apis =
                         param.getUsableApiConfigs();
@@ -164,6 +349,7 @@ public class ImportOpenApiWithLlmDialog extends StandardFieldsDialog {
                 LlmClient client = LlmClientFactory.createRotating(apis);
                 rotatingHolder[0] = client;
 
+<<<<<<< HEAD
                 ImportResult combined = new ImportResult();
                 List<String> observations = new ArrayList<>();
                 int probeRequestsSent = 0;
@@ -326,6 +512,140 @@ public class ImportOpenApiWithLlmDialog extends StandardFieldsDialog {
                                 "Baseline reconnaissance failed; continuing with attack round",
                                 baselineError);
                     }
+=======
+<<<<<<< HEAD
+                ImportResult combined = new ImportResult();
+                List<String> observations = new ArrayList<>();
+                int probeRequestsSent = 0;
+                try {
+                    output("[llmscan] Round 1/4: generating non-attack baseline requests...");
+                    String probeRaw =
+                            client.complete(
+                                    LlmRequest.builder()
+                                            .systemPrompt(
+                                                    "You create safe, ordinary API reconnaissance requests. "
+                                                            + "Never include attack payloads.")
+                                            .userPrompt(
+                                                    PromptTemplates.buildReconnaissancePrompt(
+                                                            extractedApis, targetUrl))
+                                            .timeoutSeconds(param.getTimeoutSeconds())
+                                            .temperature(0.0)
+                                            .maxOutputTokens(
+                                                    ScanOutputBudget.ATTACK_MAX_OUTPUT_TOKENS)
+                                            .build());
+                    ImportResult probes = new LlmResponseParser().parse(probeRaw);
+                    combined.getSequences().addAll(probes.getSequences());
+                    output(
+                            "[llmscan] Baseline plan parsed: scenarios="
+                                    + probes.getSequences().size()
+                                    + ", requests="
+                                    + probes.totalRequestCount()
+                                    + ", rejected="
+                                    + probes.getRejected().size());
+                    for (RequestSequence sequence : probes.getSequences()) {
+                        RequestSequence currentSequence = sequence;
+                        String cacheSequenceName = currentSequence.getName();
+                        List<String> repairEvidence = new ArrayList<>();
+                        for (int attempt = 0; attempt <= 2; attempt++) {
+                            List<String> attemptObservations = new ArrayList<>();
+                            probeRequestsSent +=
+                                    HistoryImporter.importSequenceWithCache(
+                                            currentSequence,
+                                            new RequestCache(
+                                                    entries ->
+                                                            monitor.updateCache(
+                                                                    cacheSequenceName, entries)),
+                                            null,
+                                            vulnType,
+                                            null,
+                                            param.getTimeoutSeconds(),
+                                            attemptObservations,
+                                            true);
+                            observations.addAll(attemptObservations);
+                            repairEvidence.addAll(attemptObservations);
+                            boolean failed =
+                                    attemptObservations.stream()
+                                            .anyMatch(item -> item.contains("probeFailure="));
+                            if (!failed || attempt == 2) {
+                                if (failed) {
+                                    output(
+                                            "[llmscan] Baseline sequence "
+                                                    + currentSequence.getName()
+                                                    + " still failed after 2 repair attempts.");
+                                }
+                                break;
+                            }
+                            output(
+                                    "[llmscan] Baseline request failed; asking LLM to repair sequence "
+                                            + currentSequence.getName()
+                                            + " (attempt "
+                                            + (attempt + 1)
+                                            + "/2)...");
+                            boolean repairCreated = false;
+                            for (int repairCall = 1; repairCall <= 2; repairCall++) {
+                                String repairRaw =
+                                        client.complete(
+                                                LlmRequest.builder()
+                                                        .systemPrompt(
+                                                                "Repair ordinary API reconnaissance requests "
+                                                                        + "from actual HTTP failures. Never create attack requests.")
+                                                        .userPrompt(
+                                                                PromptTemplates
+                                                                        .buildReconnaissanceRepairPrompt(
+                                                                                extractedApis,
+                                                                                targetUrl,
+                                                                                currentSequence
+                                                                                        .getName(),
+                                                                                String.join(
+                                                                                        "\n\n",
+                                                                                        repairEvidence)))
+                                                        .timeoutSeconds(param.getTimeoutSeconds())
+                                                        .temperature(0.0)
+                                                        .maxOutputTokens(
+                                                                ScanOutputBudget
+                                                                        .ATTACK_MAX_OUTPUT_TOKENS)
+                                                        .build());
+                                ImportResult repaired = new LlmResponseParser().parse(repairRaw);
+                                if (repaired.getSequences().isEmpty()) {
+                                    String rejection =
+                                            repaired.getRejected().stream()
+                                                    .limit(3)
+                                                    .reduce((left, right) -> left + "; " + right)
+                                                    .orElse(
+                                                            "response did not contain a valid sequence");
+                                    output(
+                                            "[llmscan] Baseline repair response rejected ("
+                                                    + repairRaw.length()
+                                                    + " chars): "
+                                                    + rejection);
+                                    repairEvidence.add(
+                                            "Previous repair response was rejected by the JSON parser: "
+                                                    + rejection
+                                                    + ". Return valid JSON matching the required sequence schema.");
+                                    continue;
+                                }
+                                currentSequence = repaired.getSequences().get(0);
+                                combined.getSequences().add(currentSequence);
+                                repairCreated = true;
+                                break;
+                            }
+                            if (!repairCreated) {
+                                output(
+                                        "[llmscan] Baseline repair returned no valid sequence; "
+                                                + "moving on.");
+                                break;
+                            }
+                        }
+                    }
+                } catch (Exception baselineError) {
+                    output(
+                            "[llmscan] Round 1 stopped after an error; continuing to Round 2: "
+                                    + baselineError.getMessage());
+                    LOGGER.warn(
+                            "Baseline reconnaissance failed; continuing with attack round",
+                            baselineError);
+                }
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
                 String baselineObservations = String.join("\n\n", observations);
                 observations.stream()
                         .filter(item -> item.contains("probeFailure="))
@@ -333,10 +653,13 @@ public class ImportOpenApiWithLlmDialog extends StandardFieldsDialog {
                 if (baselineObservations.length() > 12000) {
                     baselineObservations = baselineObservations.substring(0, 12000);
                 }
+<<<<<<< HEAD
                 baselineObservations =
                         probe.describeSeededCache()
                                 + probe.describeKnowledge()
                                 + baselineObservations;
+=======
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
                 output(
                         "[llmscan] Baseline observations captured: "
                                 + observations.size()
@@ -389,8 +712,12 @@ public class ImportOpenApiWithLlmDialog extends StandardFieldsDialog {
                                         + rawResponse.length()
                                         + " chars):\n"
                                         + rawResponse);
+<<<<<<< HEAD
                         ImportResult iteration =
                                 new LlmResponseParser().parse(rawResponse, targetUrl);
+=======
+                        ImportResult iteration = new LlmResponseParser().parse(rawResponse);
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
                         output(
                                 "[llmscan] Iteration "
                                         + round
@@ -400,7 +727,11 @@ public class ImportOpenApiWithLlmDialog extends StandardFieldsDialog {
                                         + iteration.totalRequestCount()
                                         + ", rejected="
                                         + iteration.getRejected().size());
+<<<<<<< HEAD
                         if (!iteration.getRejected().isEmpty()) {
+=======
+                        if (iteration.getSequences().isEmpty()) {
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
                             iteration.getRejected().stream()
                                     .limit(3)
                                     .forEach(
@@ -424,19 +755,29 @@ public class ImportOpenApiWithLlmDialog extends StandardFieldsDialog {
                         int priorConfirmations = allConfirmations.size();
                         for (RequestSequence seq : iteration.getSequences()) {
                             importedThisRound +=
+<<<<<<< HEAD
                                     HistoryImporter.runSequence(
                                             seq,
                                             probe.newCache(
+=======
+                                    HistoryImporter.importSequenceWithCache(
+                                            seq,
+                                            new RequestCache(
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
                                                     entries ->
                                                             monitor.updateCache(
                                                                     seq.getName(), entries)),
                                             allConfirmations,
                                             vulnType,
                                             client,
+<<<<<<< HEAD
                                             param.getTimeoutSeconds(),
                                             null,
                                             false,
                                             probe.knowledge());
+=======
+                                            param.getTimeoutSeconds());
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
                         }
                         importedTotal[0] += importedThisRound;
                         String roundFacts =
@@ -455,6 +796,7 @@ public class ImportOpenApiWithLlmDialog extends StandardFieldsDialog {
                                                 .stream()
                                                 .filter(MatchReport::isConfirmed)
                                                 .count()
+<<<<<<< HEAD
                                         + ", confirmedScenarios="
                                         + allConfirmations
                                                 .subList(
@@ -464,12 +806,36 @@ public class ImportOpenApiWithLlmDialog extends StandardFieldsDialog {
                                                 .map(MatchReport::getSequenceName)
                                                 .distinct()
                                                 .toList()
+=======
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
                                         + ", scenarioNames="
                                         + iteration.getSequences().stream()
                                                 .map(RequestSequence::getName)
                                                 .limit(20)
                                                 .toList();
+<<<<<<< HEAD
                         memo = PromptTemplates.updateMemo(memo, roundFacts);
+=======
+                        try {
+                            memo =
+                                    client.complete(
+                                            LlmRequest.builder()
+                                                    .systemPrompt(
+                                                            PromptTemplates.MEMO_SYSTEM_PROMPT)
+                                                    .userPrompt(
+                                                            PromptTemplates.buildMemoPrompt(
+                                                                    memo, roundFacts))
+                                                    .timeoutSeconds(param.getTimeoutSeconds())
+                                                    .temperature(0.0)
+                                                    .maxOutputTokens(256)
+                                                    .build());
+                            if (memo.length() > 1600) memo = memo.substring(0, 1600);
+                        } catch (Exception memoError) {
+                            output(
+                                    "[llmscan] Memo update failed; retaining previous memo: "
+                                            + memoError.getMessage());
+                        }
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
                         monitor.updateMemo(
                                 "Shared memo:\n"
                                         + memo
@@ -487,15 +853,115 @@ public class ImportOpenApiWithLlmDialog extends StandardFieldsDialog {
                     }
                 }
                 return combined;
+<<<<<<< HEAD
+=======
+=======
+                // endpoint/model/key sẽ do RotatingLlmClient điền theo vòng; giữ prompt + timeout.
+                LlmRequest request =
+                        LlmRequest.builder()
+                                .systemPrompt(systemPrompt)
+                                .userPrompt(userPrompt)
+                                .timeoutSeconds(param.getTimeoutSeconds())
+                                .temperature(0.0)
+                                .build();
+
+=======
+                LOGGER.info("Reading OpenAPI spec from: {}", file.getAbsolutePath());
+                output("[llmscan] Reading OpenAPI spec...");
+                String specContent = Files.readString(file.toPath());
+                LOGGER.info("OpenAPI spec size: {} chars", specContent.length());
+                output("[llmscan] OpenAPI spec size: " + specContent.length() + " chars");
+                output("[OPENAPI] log: " + specContent);
+
+                String lastFile = specContent;
+                if (extract) {
+                    OpenApiExtractor extractor = new OpenApiExtractor();
+                    String extractedApis = extractor.extract(specContent);
+                    LOGGER.info("Extracted API endpoints: {} chars", extractedApis.length());
+                    output("[llmscan] Extracted API endpoints: " + extractedApis);
+                    lastFile = extractedApis;
+                }
+
+                String userPrompt = PromptTemplates.buildExtractedPrompt(promptTemplate, lastFile);
+
+                LlmRequest request =
+                        LlmRequest.builder()
+                                .endpoint(param.getEndpoint())
+                                .apiKey(param.getApiKey())
+                                .model(param.getModel())
+                                .systemPrompt(PromptTemplates.EXTRACTED_SYSTEM_PROMPT)
+                                .userPrompt(userPrompt)
+                                .timeoutSeconds(param.getTimeoutSeconds())
+                                .temperature(0.0) // 0.3
+                                .build();
+
+                LOGGER.info(
+                        "Calling LLM at {} with model {}", param.getEndpoint(), param.getModel());
+                output(
+                        "[llmscan] Calling LLM at "
+                                + param.getEndpoint()
+                                + " with model "
+                                + param.getModel());
+                LlmClient client = LlmClientFactory.create();
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+                String rawResponse;
+                try {
+                    rawResponse = client.complete(request);
+                } catch (LlmException e) {
+                    LOGGER.error("LLM call failed: {}", e.getMessage(), e);
+                    output("[llmscan] LLM call FAILED: " + e.getMessage());
+                    throw new RuntimeException(
+                            Constant.messages.getString(
+                                    "llmscan.dialog.error.llmCall", e.getMessage()),
+                            e);
+                }
+
+<<<<<<< HEAD
+                // In TOÀN BỘ kết quả LLM lần 1 ra Output tab.
+                output("[llmscan] LLM response received (" + rawResponse.length() + " chars).");
+                output("[llmscan] ===== LLM raw response (lần 1 - sinh kịch bản) - BEGIN =====");
+                output(rawResponse);
+                output("[llmscan] ===== LLM raw response (lần 1 - sinh kịch bản) - END =====");
+=======
+                LOGGER.info("LLM response received, parsing...");
+                output("[llmscan] LLM response received (" + rawResponse + " chars), parsing...");
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+                return new LlmResponseParser().parse(rawResponse);
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
             }
 
             @Override
             protected void done() {
                 try {
                     ImportResult result = get();
+<<<<<<< HEAD
                     LlmClient verifyClient = rotatingHolder[0];
                     int imported = importedTotal[0];
                     List<MatchReport> confirmations = allConfirmations;
+=======
+<<<<<<< HEAD
+                    LlmClient verifyClient = rotatingHolder[0];
+                    int imported = importedTotal[0];
+                    List<MatchReport> confirmations = allConfirmations;
+=======
+                    int imported = 0;
+<<<<<<< HEAD
+                    RequestCache cache = new RequestCache();
+                    List<MatchReport> confirmations = new ArrayList<>();
+                    LlmClient verifyClient = rotatingHolder[0];
+                    for (RequestSequence seq : result.getSequences()) {
+                        imported +=
+                                HistoryImporter.importSequenceWithCache(
+                                        seq,
+                                        cache,
+                                        confirmations,
+                                        vulnType,
+                                        verifyClient,
+                                        param.getTimeoutSeconds());
+                    }
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
                     boolean vulnerabilityConfirmed =
                             confirmations.stream().anyMatch(MatchReport::isConfirmed);
                     long pass = confirmations.stream().filter(MatchReport::isConfirmed).count();
@@ -503,12 +969,21 @@ public class ImportOpenApiWithLlmDialog extends StandardFieldsDialog {
                     int apiCount = param.getUsableApiConfigs().size();
                     int llmCalls = llmCallCount(verifyClient);
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
                     if (verifyClient
                             instanceof org.zaproxy.addon.llmscan.llm.RotatingLlmClient rotating) {
                         rotating.getCallStats()
                                 .forEach(stat -> output("[llmscan] LLM routing: " + stat));
                     }
 
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
                     output("[llmscan] ===== SUMMARY - BEGIN =====");
                     output(
                             "[llmscan] summary: apis="
@@ -528,7 +1003,14 @@ public class ImportOpenApiWithLlmDialog extends StandardFieldsDialog {
                     output("[llmscan] ===== SUMMARY - END =====");
                     long elapsedMs = System.currentTimeMillis() - startTime;
                     output("[llmscan] Thời gian chạy: " + elapsedMs + " ms");
+<<<<<<< HEAD
                     monitor.markComplete();
+=======
+<<<<<<< HEAD
+                    monitor.markComplete();
+=======
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
 
                     JOptionPane.showMessageDialog(
                             ImportOpenApiWithLlmDialog.this,
@@ -544,8 +1026,42 @@ public class ImportOpenApiWithLlmDialog extends StandardFieldsDialog {
                             vulnerabilityConfirmed
                                     ? JOptionPane.WARNING_MESSAGE
                                     : JOptionPane.INFORMATION_MESSAGE);
+<<<<<<< HEAD
                 } catch (Exception e) {
                     monitor.markComplete();
+=======
+<<<<<<< HEAD
+                } catch (Exception e) {
+                    monitor.markComplete();
+=======
+=======
+                    for (RequestSequence seq : result.getSequences()) {
+                        imported += HistoryImporter.importSequence(seq);
+                    }
+                    LOGGER.info(
+                            "Import completed: {} imported, {} sequences, {} rejected",
+                            imported,
+                            result.getSequences().size(),
+                            result.getRejected().size());
+                    output(
+                            "[llmscan] Import completed: "
+                                    + imported
+                                    + " imported, "
+                                    + result.getSequences().size()
+                                    + " sequences, "
+                                    + result.getRejected().size()
+                                    + " rejected");
+                    JOptionPane.showMessageDialog(
+                            ImportOpenApiWithLlmDialog.this,
+                            Constant.messages.getString(
+                                    "llmscan.dialog.summary",
+                                    imported,
+                                    result.getSequences().size(),
+                                    result.getRejected().size()));
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+                } catch (Exception e) {
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
                     LOGGER.error("Import failed: {}", e.getMessage(), e);
                     output("[llmscan] Import FAILED: " + e.getMessage());
                     JOptionPane.showMessageDialog(
@@ -567,6 +1083,13 @@ public class ImportOpenApiWithLlmDialog extends StandardFieldsDialog {
             LOGGER.debug("Could not write to Output panel: {}", e.getMessage());
         }
     }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
 
     private static int llmCallCount(LlmClient client) {
         try {
@@ -578,4 +1101,12 @@ public class ImportOpenApiWithLlmDialog extends StandardFieldsDialog {
         }
         return -1;
     }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
 }
