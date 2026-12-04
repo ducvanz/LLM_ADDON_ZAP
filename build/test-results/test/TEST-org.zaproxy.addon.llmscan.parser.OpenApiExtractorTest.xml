@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.zaproxy.addon.llmscan.parser.OpenApiExtractorTest" tests="24" skipped="0" failures="0" errors="0" timestamp="2026-10-07T04:41:04.858Z" hostname="VANMD-D1-U" time="0.049">
+  <properties/>
+  <testcase name="shouldExtractDescriptionFromParam()" classname="org.zaproxy.addon.llmscan.parser.OpenApiExtractorTest" time="0.003"/>
+  <testcase name="shouldHandleNestedObjectProperties()" classname="org.zaproxy.addon.llmscan.parser.OpenApiExtractorTest" time="0.002"/>
+  <testcase name="shouldUseCompactTypeWhenNoExample()" classname="org.zaproxy.addon.llmscan.parser.OpenApiExtractorTest" time="0.001"/>
+  <testcase name="shouldExtractPostEndpointWithBody()" classname="org.zaproxy.addon.llmscan.parser.OpenApiExtractorTest" time="0.002"/>
+  <testcase name="shouldSupportAllOfSchema()" classname="org.zaproxy.addon.llmscan.parser.OpenApiExtractorTest" time="0.001"/>
+  <testcase name="shouldResolveRefAndExtract()" classname="org.zaproxy.addon.llmscan.parser.OpenApiExtractorTest" time="0.001"/>
+  <testcase name="shouldExtractMeaningfulFormat()" classname="org.zaproxy.addon.llmscan.parser.OpenApiExtractorTest" time="0.001"/>
+  <testcase name="shouldExtractAuthFromOperation()" classname="org.zaproxy.addon.llmscan.parser.OpenApiExtractorTest" time="0.002"/>
+  <testcase name="shouldNotIncludeNon2xxInResponseBody()" classname="org.zaproxy.addon.llmscan.parser.OpenApiExtractorTest" time="0.001"/>
+  <testcase name="shouldPreserveReadOnlyAndWriteOnly()" classname="org.zaproxy.addon.llmscan.parser.OpenApiExtractorTest" time="0.001"/>
+  <testcase name="shouldHandleSwagger2BodyParam()" classname="org.zaproxy.addon.llmscan.parser.OpenApiExtractorTest" time="0.001"/>
+  <testcase name="shouldExtractAuthFromSpecLevel()" classname="org.zaproxy.addon.llmscan.parser.OpenApiExtractorTest" time="0.001"/>
+  <testcase name="shouldReturnCompactJsonString()" classname="org.zaproxy.addon.llmscan.parser.OpenApiExtractorTest" time="0.003"/>
+  <testcase name="shouldExtractRequiredBodyFieldAsFlag()" classname="org.zaproxy.addon.llmscan.parser.OpenApiExtractorTest" time="0.001"/>
+  <testcase name="shouldExtractEnumInTypeString()" classname="org.zaproxy.addon.llmscan.parser.OpenApiExtractorTest" time="0.001"/>
+  <testcase name="shouldUseResponseFieldsForParameterlessGet()" classname="org.zaproxy.addon.llmscan.parser.OpenApiExtractorTest" time="0.002"/>
+  <testcase name="shouldExtractCommonParameters()" classname="org.zaproxy.addon.llmscan.parser.OpenApiExtractorTest" time="0.001"/>
+  <testcase name="shouldExtractAuthSortedAlphabetically()" classname="org.zaproxy.addon.llmscan.parser.OpenApiExtractorTest" time="0.001"/>
+  <testcase name="shouldHandleMultipleMethodsOnSamePath()" classname="org.zaproxy.addon.llmscan.parser.OpenApiExtractorTest" time="0.001"/>
+  <testcase name="shouldExtractArraySchema()" classname="org.zaproxy.addon.llmscan.parser.OpenApiExtractorTest" time="0.003"/>
+  <testcase name="shouldHandleEmptyOrInvalidSpec()" classname="org.zaproxy.addon.llmscan.parser.OpenApiExtractorTest" time="0.001"/>
+  <testcase name="shouldExtractSimpleGetEndpoint()" classname="org.zaproxy.addon.llmscan.parser.OpenApiExtractorTest" time="0.001"/>
+  <testcase name="shouldNotIncludeAuthWhenNoneDefined()" classname="org.zaproxy.addon.llmscan.parser.OpenApiExtractorTest" time="0.001"/>
+  <testcase name="shouldOnlyInclude2xxResponses()" classname="org.zaproxy.addon.llmscan.parser.OpenApiExtractorTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

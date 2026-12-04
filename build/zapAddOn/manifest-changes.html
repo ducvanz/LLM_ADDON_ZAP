@@ -1,0 +1,21 @@
+<h3>Added</h3>
+<ul>
+<li>Initial version: import an OpenAPI file, analyze it with a fully custom LLM prompt, manually
+parse the returned JSON into HTTP request sequences, and feed them into ZAP's History /
+Sites Tree for scanning. Fully isolated from the official <code>llm</code> add-on (no shared code or
+dependency).</li>
+<li>Vulnerability confirmation: the LLM declares a <code>match</code> map (plus optional <code>match_status</code> and
+<code>match_headers</code>) per request; after executing a sequence the add-on evaluates every criterion
+against the actual response body/status/headers and sets a confirmation flag. Report creation
+and ZAP rule mapping are not yet implemented.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>Preserve the request body when the LLM emits it as a JSON object (or array) instead of a string;
+previously the body was silently dropped (empty body), causing logins and other requests to fail
+and preventing values from being extracted into the request cache.</li>
+<li>The <code>match</code> evaluation result (criteria plus the matching evidence) is now printed in full to the
+Output panel on every request that declares confirmation criteria, so the flag that confirms the
+vulnerability is clearly visible in the logs. Removed verbose dumps (whole spec / request cache)
+and fixed the LLM response size log that previously printed the entire response body.</li>
+</ul>
