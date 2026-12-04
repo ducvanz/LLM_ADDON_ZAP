@@ -1,0 +1,106 @@
+<zapaddon>
+    <name>LLM OpenAPI Scan Importer</name>
+    <version>0.0.1</version>
+    <status>alpha</status>
+    <description>Imports OpenAPI definitions using a fully custom LLM prompt and feeds the generated HTTP request sequences into ZAP for scanning. Fully isolated: ships its own </description>
+    <author>hehe</author>
+    <changes>&lt;h3>Added&lt;/h3>
+&lt;ul>
+&lt;li>Initial version: import an OpenAPI file, analyze it with a fully custom LLM prompt, manually
+parse the returned JSON into HTTP request sequences, and feed them into ZAP's History /
+Sites Tree for scanning. Fully isolated from the official &lt;code>llm&lt;/code> add-on (no shared code or
+dependency).&lt;/li>
+&lt;li>Vulnerability confirmation: the LLM declares a &lt;code>match&lt;/code> map (plus optional &lt;code>match_status&lt;/code> and
+&lt;code>match_headers&lt;/code>) per request; after executing a sequence the add-on evaluates every criterion
+against the actual response body/status/headers and sets a confirmation flag. Report creation
+and ZAP rule mapping are not yet implemented.&lt;/li>
+&lt;/ul>
+&lt;h3>Changed&lt;/h3>
+&lt;ul>
+&lt;li>
+&lt;p>LLM response parser is now tolerant to format drift (needed for specs such as Toggle API):
+relative URLs are resolved against the scan target, alternative key names are accepted
+(&lt;code>scenarios&lt;/code>/&lt;code>steps&lt;/code>/&lt;code>endpoint&lt;/code>/&lt;code>payload&lt;/code>/&lt;code>save&lt;/code>...), headers/extract may be arrays, &lt;code>${x}&lt;/code>,
+&lt;code>{{ x }}&lt;/code> and &lt;code>{x}&lt;/code> placeholders are normalised, comments/trailing commas/single quotes and
+&lt;code>&amp;lt;think&amp;gt;&lt;/code> blocks are ignored, and responses cut off by the token limit are repaired (the
+incomplete last element is dropped). Parse rejections are now always printed to the Output panel.&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>LLM calls now survive rate limits: HTTP 429/5xx are retried, switching to another configured API
+first and otherwise waiting for the server's &amp;quot;try again in&amp;quot; / &lt;code>Retry-After&lt;/code> hint (up to 60s; longer
+quota waits fail fast). Auth errors are not retried.&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>A random 1-2s pause is inserted between consecutive LLM calls to reduce rate-limit hits.&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>Prompts now carry deterministic hints derived from the spec (login endpoint, empty-body creates);
+the response cache can extract plain-text tokens, case-insensitive/nested names and array
+elements (&lt;code>[-1].id&lt;/code>); baseline repairs are capped (4 LLM calls per scan) so the attack rounds
+keep their token quota.&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>Round 1 is now a deterministic reconnaissance when the spec has a login and a register endpoint:
+the add-on registers a disposable user, logs in, then reads/creates ordinary records, so the LLM
+receives real response bodies and a pre-authenticated &lt;code>{{auth_token}}&lt;/code> (seeded into every
+scenario's cache) instead of guessing; the LLM baseline remains the fallback.&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>Mass Assignment prompts now ask for client-supplied primary keys (&lt;code>id&lt;/code>), forbid invented fields,
+and ask for run-unique values; &lt;code>AUTH HINT&lt;/code> no longer contradicts the pre-authenticated session.&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>The shared memo is built locally (no LLM call; reasoning models returned empty content within 256
+tokens) and lists which scenarios were confirmed.&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>Extract paths accept alternatives (&lt;code>token|access_token|jwt&lt;/code>); &lt;code>[integer]&lt;/code> request fields are
+generated as arrays; progress is logged to &lt;code>zap.log&lt;/code> in daemon mode.&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>Dataset-independent evidence: &lt;code>ScanKnowledge&lt;/code> learns from the ordinary requests which properties
+are accepted, which spec-declared response fields the live API never returns, and which sent
+properties always come back empty, and adds this as &amp;quot;LIVE API FACTS&amp;quot; to the attack prompts.
+&lt;code>{{run_id}}&lt;/code> (unique per scan) is seeded into every cache for ids/names.&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>&lt;code>EchoCheck&lt;/code>: a property that no ordinary request sends, injected in a successful (2xx) write and
+read back with the same value, is confirmed deterministically (alert evidence &lt;code>deterministic echo&lt;/code>), so a finding no longer depends on the LLM's &lt;code>matching&lt;/code> naming the right property.&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>Mass Assignment prompts: one injected property per write, the matching must name that property;
+no dataset-specific examples.&lt;/p>
+&lt;/li>
+&lt;/ul>
+&lt;h3>Fixed&lt;/h3>
+&lt;ul>
+&lt;li>Confirmed Mass Assignment/BOLA findings never produced a ZAP alert: ZAP rejected the alert
+reference (&lt;code>llmscan-1&lt;/code>) because it must start with the plugin id. References are now &lt;code>60000-1&lt;/code>
+and &lt;code>60001-1&lt;/code>.&lt;/li>
+&lt;li>Preserve the request body when the LLM emits it as a JSON object (or array) instead of a string;
+previously the body was silently dropped (empty body), causing logins and other requests to fail
+and preventing values from being extracted into the request cache.&lt;/li>
+&lt;li>The &lt;code>match&lt;/code> evaluation result (criteria plus the matching evidence) is now printed in full to the
+Output panel on every request that declares confirmation criteria, so the flag that confirms the
+vulnerability is clearly visible in the logs. Removed verbose dumps (whole spec / request cache)
+and fixed the LLM response size log that previously printed the entire response body.&lt;/li>
+&lt;/ul>
+</changes>
+    <repo>https://github.com/zaproxy/zap-extensions/</repo>
+    <dependencies>
+        <addons>
+            <addon>
+                <id>commonlib</id>
+                <version>&gt;=1.30.0</version>
+            </addon>
+            <addon>
+                <id>reports</id>
+                <version>&gt;=0.0.0</version>
+            </addon>
+        </addons>
+    </dependencies>
+    <extensions>
+        <extension>org.zaproxy.addon.llmscan.ExtensionLlmScan</extension>
+    </extensions>
+    <not-before-version>2.17.0</not-before-version>
+</zapaddon>

@@ -1,0 +1,65 @@
+/*
+ * Zed Attack Proxy (ZAP) and its related class files.
+ *
+ * ZAP is an HTTP/HTTPS proxy for assessing web application security.
+ *
+ * Copyright 2026 The ZAP Development Team
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package org.zaproxy.addon.llmscan.llm;
+
+import org.zaproxy.addon.llmscan.parser.model.ImportResult;
+
+/** Keeps generated scenario count bounded by the completion token budget. */
+public final class ScanOutputBudget {
+    public static final int ATTACK_MAX_OUTPUT_TOKENS = 3000;
+
+    /**
+     * Total LLM calls the whole scan may spend repairing failed baseline sequences. Repairs on
+     * large specs used to burn the per-minute token quota before the attack rounds started.
+     */
+    public static final int BASELINE_REPAIR_CALLS = 4;
+
+    private static final int JSON_AND_PROMPT_TAIL_RESERVE = 500;
+    private static final int ESTIMATED_TOKENS_PER_SCENARIO = 1000;
+
+    private ScanOutputBudget() {}
+
+    public static int maxScenarios(int maxOutputTokens) {
+        return Math.max(
+                1,
+                (maxOutputTokens - JSON_AND_PROMPT_TAIL_RESERVE) / ESTIMATED_TOKENS_PER_SCENARIO);
+    }
+
+    /** Drops parsed extras defensively if the model ignores its stated scenario limit. */
+    public static int enforceScenarioLimit(ImportResult result, int maxOutputTokens) {
+        int limit = maxScenarios(maxOutputTokens);
+        int dropped = Math.max(0, result.getSequences().size() - limit);
+        while (result.getSequences().size() > limit) {
+            result.getSequences().remove(result.getSequences().size() - 1);
+        }
+        if (dropped > 0) {
+            result.getRejected()
+                    .add(
+                            "Output scenario limit: dropped "
+                                    + dropped
+                                    + " scenario(s); maximum for "
+                                    + maxOutputTokens
+                                    + " output tokens is "
+                                    + limit
+                                    + ".");
+        }
+        return dropped;
+    }
+}

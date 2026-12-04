@@ -1,0 +1,81 @@
+<h3>Added</h3>
+<ul>
+<li>Initial version: import an OpenAPI file, analyze it with a fully custom LLM prompt, manually
+parse the returned JSON into HTTP request sequences, and feed them into ZAP's History /
+Sites Tree for scanning. Fully isolated from the official <code>llm</code> add-on (no shared code or
+dependency).</li>
+<li>Vulnerability confirmation: the LLM declares a <code>match</code> map (plus optional <code>match_status</code> and
+<code>match_headers</code>) per request; after executing a sequence the add-on evaluates every criterion
+against the actual response body/status/headers and sets a confirmation flag. Report creation
+and ZAP rule mapping are not yet implemented.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li>
+<p>LLM response parser is now tolerant to format drift (needed for specs such as Toggle API):
+relative URLs are resolved against the scan target, alternative key names are accepted
+(<code>scenarios</code>/<code>steps</code>/<code>endpoint</code>/<code>payload</code>/<code>save</code>...), headers/extract may be arrays, <code>${x}</code>,
+<code>{{ x }}</code> and <code>{x}</code> placeholders are normalised, comments/trailing commas/single quotes and
+<code>&lt;think&gt;</code> blocks are ignored, and responses cut off by the token limit are repaired (the
+incomplete last element is dropped). Parse rejections are now always printed to the Output panel.</p>
+</li>
+<li>
+<p>LLM calls now survive rate limits: HTTP 429/5xx are retried, switching to another configured API
+first and otherwise waiting for the server's &quot;try again in&quot; / <code>Retry-After</code> hint (up to 60s; longer
+quota waits fail fast). Auth errors are not retried.</p>
+</li>
+<li>
+<p>A random 1-2s pause is inserted between consecutive LLM calls to reduce rate-limit hits.</p>
+</li>
+<li>
+<p>Prompts now carry deterministic hints derived from the spec (login endpoint, empty-body creates);
+the response cache can extract plain-text tokens, case-insensitive/nested names and array
+elements (<code>[-1].id</code>); baseline repairs are capped (4 LLM calls per scan) so the attack rounds
+keep their token quota.</p>
+</li>
+<li>
+<p>Round 1 is now a deterministic reconnaissance when the spec has a login and a register endpoint:
+the add-on registers a disposable user, logs in, then reads/creates ordinary records, so the LLM
+receives real response bodies and a pre-authenticated <code>{{auth_token}}</code> (seeded into every
+scenario's cache) instead of guessing; the LLM baseline remains the fallback.</p>
+</li>
+<li>
+<p>Mass Assignment prompts now ask for client-supplied primary keys (<code>id</code>), forbid invented fields,
+and ask for run-unique values; <code>AUTH HINT</code> no longer contradicts the pre-authenticated session.</p>
+</li>
+<li>
+<p>The shared memo is built locally (no LLM call; reasoning models returned empty content within 256
+tokens) and lists which scenarios were confirmed.</p>
+</li>
+<li>
+<p>Extract paths accept alternatives (<code>token|access_token|jwt</code>); <code>[integer]</code> request fields are
+generated as arrays; progress is logged to <code>zap.log</code> in daemon mode.</p>
+</li>
+<li>
+<p>Dataset-independent evidence: <code>ScanKnowledge</code> learns from the ordinary requests which properties
+are accepted, which spec-declared response fields the live API never returns, and which sent
+properties always come back empty, and adds this as &quot;LIVE API FACTS&quot; to the attack prompts.
+<code>{{run_id}}</code> (unique per scan) is seeded into every cache for ids/names.</p>
+</li>
+<li>
+<p><code>EchoCheck</code>: a property that no ordinary request sends, injected in a successful (2xx) write and
+read back with the same value, is confirmed deterministically (alert evidence <code>deterministic echo</code>), so a finding no longer depends on the LLM's <code>matching</code> naming the right property.</p>
+</li>
+<li>
+<p>Mass Assignment prompts: one injected property per write, the matching must name that property;
+no dataset-specific examples.</p>
+</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>Confirmed Mass Assignment/BOLA findings never produced a ZAP alert: ZAP rejected the alert
+reference (<code>llmscan-1</code>) because it must start with the plugin id. References are now <code>60000-1</code>
+and <code>60001-1</code>.</li>
+<li>Preserve the request body when the LLM emits it as a JSON object (or array) instead of a string;
+previously the body was silently dropped (empty body), causing logins and other requests to fail
+and preventing values from being extracted into the request cache.</li>
+<li>The <code>match</code> evaluation result (criteria plus the matching evidence) is now printed in full to the
+Output panel on every request that declares confirmation criteria, so the flag that confirms the
+vulnerability is clearly visible in the logs. Removed verbose dumps (whole spec / request cache)
+and fixed the LLM response size log that previously printed the entire response body.</li>
+</ul>

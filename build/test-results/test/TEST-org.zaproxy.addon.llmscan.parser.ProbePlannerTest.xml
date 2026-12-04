@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.zaproxy.addon.llmscan.parser.ProbePlannerTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-15T03:48:15.293Z" hostname="VANMD-D1-U" time="0.027">
+  <properties/>
+  <testcase name="shouldRegisterThenLoginThenReadWithBearer()" classname="org.zaproxy.addon.llmscan.parser.ProbePlannerTest" time="0.019"/>
+  <testcase name="shouldReturnNullWithoutLoginEndpoint()" classname="org.zaproxy.addon.llmscan.parser.ProbePlannerTest" time="0.001"/>
+  <testcase name="shouldReadCollectionsThenDetailsUsingFirstId()" classname="org.zaproxy.addon.llmscan.parser.ProbePlannerTest" time="0.006"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
