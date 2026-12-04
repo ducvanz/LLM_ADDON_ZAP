@@ -25,7 +25,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Consumer;
+<<<<<<< HEAD
 import org.zaproxy.addon.llmscan.ScanControl;
+=======
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
 import org.zaproxy.addon.llmscan.confirm.ScanKnowledge;
 import org.zaproxy.addon.llmscan.parser.ProbePlanner;
 import org.zaproxy.addon.llmscan.parser.model.RequestSequence;
@@ -50,6 +53,7 @@ public final class BaselineProbe {
             String targetUrl,
             int timeoutSeconds,
             Consumer<Map<String, String>> cacheObserver) {
+<<<<<<< HEAD
         return run(extractedApis, targetUrl, timeoutSeconds, cacheObserver, null);
     }
 
@@ -59,6 +63,8 @@ public final class BaselineProbe {
             int timeoutSeconds,
             Consumer<Map<String, String>> cacheObserver,
             ScanControl control) {
+=======
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
         BaselineProbe probe = new BaselineProbe();
         probe.knowledge.setSpec(extractedApis);
         String suffix = Long.toString(ThreadLocalRandom.current().nextLong(100000, 999999));
@@ -77,8 +83,12 @@ public final class BaselineProbe {
                 timeoutSeconds,
                 probe.observations,
                 false,
+<<<<<<< HEAD
                 probe.knowledge,
                 control);
+=======
+                probe.knowledge);
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
 
         String token = cache.get(ProbePlanner.TOKEN_ALIAS);
         if (token != null && !token.isBlank()) {

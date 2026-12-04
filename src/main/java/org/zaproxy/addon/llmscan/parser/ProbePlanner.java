@@ -31,9 +31,16 @@ import org.zaproxy.addon.llmscan.parser.model.HttpRequestSpec;
 import org.zaproxy.addon.llmscan.parser.model.RequestSequence;
 
 /**
+<<<<<<< HEAD
  * Builds a small deterministic authentication reconnaissance sequence from the extracted API
  * list: register a disposable test user, then log in to obtain a token. Endpoint sampling is left
  * to bounded LLM batches so large APIs do not generate blind unauthenticated traffic.
+=======
+ * Builds a deterministic, non-attack reconnaissance sequence from the extracted API list: register
+ * a disposable test user, log in to obtain a token, then read and create ordinary records so the
+ * LLM sees real response bodies instead of guessing them (many specs, e.g. Toggle API, document no
+ * response schema at all).
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
  *
  * <p>Pure logic, no ZAP dependency. Returns {@code null} when the spec has no login/register pair,
  * in which case the caller falls back to the LLM-generated baseline.
@@ -46,8 +53,16 @@ public final class ProbePlanner {
     /** Alternatives tried in order by the cache ('|' separated paths). */
     private static final String TOKEN_PATH = "token|access_token|accessToken|jwt|id_token";
 
+<<<<<<< HEAD
     private static final Pattern AUTH_PATH =
             Pattern.compile("(?i)/(auth|authenticate|login|signin|sign-in|token|session)s?(/|$)");
+=======
+    private static final int MAX_STEPS = 24;
+
+    private static final Pattern AUTH_PATH =
+            Pattern.compile("(?i)/(auth|authenticate|login|signin|sign-in|token|session)s?(/|$)");
+    private static final Pattern PATH_PARAM = Pattern.compile("\\{([^}]+)\\}");
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
 
     /** Result of planning. */
     public static final class Plan {
@@ -79,6 +94,7 @@ public final class ProbePlanner {
         String base = baseUrl.trim().replaceAll("/+$", "");
 
         JsonNode login = null;
+<<<<<<< HEAD
         int loginScore = 0;
         for (JsonNode api : apis) {
             int score = loginScore(api);
@@ -102,6 +118,33 @@ public final class ProbePlanner {
             }
         }
         if (register == null || registerScore < 2) {
+=======
+        for (JsonNode api : apis) {
+            if (isPost(api) && AUTH_PATH.matcher(path(api)).find() && hasPasswordField(api)) {
+                login = api;
+                break;
+            }
+        }
+        if (login == null) {
+            return null;
+        }
+        JsonNode register = null;
+        for (JsonNode api : apis) {
+            if (isPost(api)
+                    && api != login
+                    && !AUTH_PATH.matcher(path(api)).find()
+                    && hasPasswordField(api)) {
+                if (login.path("path").asText().startsWith(path(api))) {
+                    register = api;
+                    break;
+                }
+                if (register == null) {
+                    register = api;
+                }
+            }
+        }
+        if (register == null) {
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
             return null;
         }
 
@@ -129,8 +172,70 @@ public final class ProbePlanner {
         plan.getCredentials().put("test_username", user == null ? "" : user.toString());
         plan.getCredentials().put("test_password", pass == null ? "" : pass.toString());
 
+<<<<<<< HEAD
         // Keep deterministic reconnaissance focused on establishing a session. Blindly
         // sampling unrelated writes here generated dozens of guaranteed 401s on large APIs.
+=======
+        // Ordinary creates (no path params), so list/detail reads have something to return.
+        for (JsonNode api : apis) {
+            if (steps.size() >= MAX_STEPS) {
+                break;
+            }
+            if (isPost(api)
+                    && api != login
+                    && api != register
+                    && !PATH_PARAM.matcher(path(api)).find()
+                    && api.path("requestBody").path("fields").size() > 0) {
+                steps.add(
+                        request(
+                                "POST",
+                                base + path(api),
+                                json(sampleBody(api, suffix)),
+                                true,
+                                null,
+                                null));
+            }
+        }
+
+        // Collection reads; remember the first element id for detail reads.
+        Map<String, String> idAliases = new LinkedHashMap<>();
+        for (JsonNode api : apis) {
+            if (steps.size() >= MAX_STEPS) {
+                break;
+            }
+            String p = path(api);
+            if ("GET".equals(method(api)) && !PATH_PARAM.matcher(p).find() && !hasRequired(api)) {
+                String alias = "first_" + segment(p) + "_id";
+                Map<String, String> extract = new LinkedHashMap<>();
+                extract.put(alias, "[0].id");
+                idAliases.put(p, alias);
+                steps.add(request("GET", base + p, null, true, extract, null));
+            }
+        }
+        for (JsonNode api : apis) {
+            if (steps.size() >= MAX_STEPS) {
+                break;
+            }
+            String p = path(api);
+            java.util.regex.Matcher m = PATH_PARAM.matcher(p);
+            if ("GET".equals(method(api)) && m.find() && !m.find(m.end())) {
+                m.reset();
+                m.find();
+                String collection = p.substring(0, m.start()).replaceAll("/+$", "");
+                String alias = idAliases.get(collection);
+                if (alias != null && p.equals(collection + "/" + m.group())) {
+                    steps.add(
+                            request(
+                                    "GET",
+                                    base + collection + "/{{" + alias + "}}",
+                                    null,
+                                    true,
+                                    null,
+                                    null));
+                }
+            }
+        }
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
         return plan;
     }
 
@@ -182,6 +287,7 @@ public final class ProbePlanner {
         return false;
     }
 
+<<<<<<< HEAD
     private static int loginScore(JsonNode api) {
         if (!isPost(api) || !hasPasswordField(api)) return 0;
         String identity = identity(api);
@@ -205,16 +311,29 @@ public final class ProbePlanner {
         for (JsonNode field : api.path("requestBody").path("fields")) {
             String name = field.path("path").asText("").toLowerCase(Locale.ROOT);
             if (name.contains("user") || name.contains("email") || name.contains("mail")) {
+=======
+    private static boolean hasRequired(JsonNode api) {
+        for (JsonNode p : api.path("params")) {
+            if (p.path("required").asBoolean(false)) {
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
                 return true;
             }
         }
         return false;
     }
 
+<<<<<<< HEAD
     private static String identity(JsonNode api) {
         return (path(api) + " " + api.path("operationId").asText("") + " "
                         + api.path("summary").asText(""))
                 .toLowerCase(Locale.ROOT).replace('_', '-');
+=======
+    private static String segment(String path) {
+        String[] parts = path.replaceAll("/+$", "").split("/");
+        String last =
+                parts[parts.length - 1].replaceAll("[^A-Za-z0-9]", "_").toLowerCase(Locale.ROOT);
+        return last.isEmpty() ? "root" : last;
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
     }
 
     private static String json(Map<String, Object> body) {

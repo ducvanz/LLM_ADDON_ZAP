@@ -23,14 +23,26 @@ import org.zaproxy.addon.llmscan.parser.model.ImportResult;
 
 /** Keeps generated scenario count bounded by the completion token budget. */
 public final class ScanOutputBudget {
+<<<<<<< HEAD
     public static final int ATTACK_MAX_OUTPUT_TOKENS = 1500;
+=======
+    public static final int ATTACK_MAX_OUTPUT_TOKENS = 3000;
+<<<<<<< HEAD
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
 
     /**
      * Total LLM calls the whole scan may spend repairing failed baseline sequences. Repairs on
      * large specs used to burn the per-minute token quota before the attack rounds started.
      */
+<<<<<<< HEAD
     public static final int BASELINE_REPAIR_CALLS = 2;
 
+=======
+    public static final int BASELINE_REPAIR_CALLS = 4;
+
+=======
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
     private static final int JSON_AND_PROMPT_TAIL_RESERVE = 500;
     private static final int ESTIMATED_TOKENS_PER_SCENARIO = 1000;
 

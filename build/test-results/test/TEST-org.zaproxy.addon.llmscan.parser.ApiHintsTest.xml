@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.zaproxy.addon.llmscan.parser.ApiHintsTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-10-15T03:48:15.147Z" hostname="VANMD-D1-U" time="0.006">
+  <properties/>
+  <testcase name="shouldDetectLoginEndpointAndEmptyCreateResponses()" classname="org.zaproxy.addon.llmscan.parser.ApiHintsTest" time="0.004"/>
+  <testcase name="shouldReturnEmptyForUnparseableInput()" classname="org.zaproxy.addon.llmscan.parser.ApiHintsTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

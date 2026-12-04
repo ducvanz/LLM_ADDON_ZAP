@@ -28,13 +28,19 @@ import java.util.Map;
 import java.util.regex.Pattern;
 import javax.swing.BorderFactory;
 import javax.swing.JFrame;
+<<<<<<< HEAD
 import javax.swing.JButton;
+=======
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
 import javax.swing.JScrollPane;
 import javax.swing.JSplitPane;
 import javax.swing.JTextArea;
 import javax.swing.SwingUtilities;
 import javax.swing.WindowConstants;
+<<<<<<< HEAD
 import org.parosproxy.paros.Constant;
+=======
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
 
 /** Modeless live view of the per-sequence request caches and the shared inter-round memo. */
 public final class ScanMonitorFrame {
@@ -53,7 +59,10 @@ public final class ScanMonitorFrame {
     private JTextArea cacheArea;
     private JTextArea memoArea;
     private boolean closed;
+<<<<<<< HEAD
     private Runnable stopAction;
+=======
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
 
     public ScanMonitorFrame(String title) {
         SwingUtilities.invokeLater(() -> createFrame(title));
@@ -80,6 +89,7 @@ public final class ScanMonitorFrame {
                 });
     }
 
+<<<<<<< HEAD
     public void setStopAction(Runnable action) {
         synchronized (this) {
             stopAction = action;
@@ -104,6 +114,8 @@ public final class ScanMonitorFrame {
         frame.revalidate();
     }
 
+=======
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
     private void createFrame(String title) {
         if (GraphicsEnvironment.isHeadless()) return;
         frame = new JFrame(title);

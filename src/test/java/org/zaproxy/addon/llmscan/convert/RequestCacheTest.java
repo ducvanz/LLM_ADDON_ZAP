@@ -434,6 +434,10 @@ class RequestCacheTest {
         // {{token}} gets resolved
         assertThat(resolved).isEqualTo("https://api.example.com/{{}}/abc123");
     }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
 
     @Test
     void shouldExtractPlainTextTokenBody() {
@@ -474,4 +478,9 @@ class RequestCacheTest {
 
         assertThat(cache.get("auth_token")).isEqualTo("j1");
     }
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
 }

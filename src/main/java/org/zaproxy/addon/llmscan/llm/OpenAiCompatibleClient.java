@@ -99,11 +99,21 @@ public final class OpenAiCompatibleClient implements LlmClient {
                         "LLM endpoint returned HTTP "
                                 + resp.statusCode()
                                 + ": "
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
                                 + truncate(resp.body()),
                         resp.statusCode(),
                         parseRetryAfterMillis(
                                 resp.headers().firstValue("retry-after").orElse(null),
                                 resp.body()));
+<<<<<<< HEAD
+=======
+=======
+                                + truncate(resp.body()));
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
             }
 
             JsonNode json = mapper.readTree(resp.body());
@@ -113,6 +123,16 @@ public final class OpenAiCompatibleClient implements LlmClient {
                 throw new LlmException(
                         "Unexpected response shape, no 'choices': " + truncate(resp.body()));
             }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
             JsonNode message = choices.get(0).path("message");
             String finishReason = choices.get(0).path("finish_reason").asText("");
             String content = extractContent(message);
@@ -127,6 +147,18 @@ public final class OpenAiCompatibleClient implements LlmClient {
                                 + "') rawBody="
                                 + truncate(resp.body()));
             }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+            String content = choices.get(0).path("message").path("content").asText();
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
             LOGGER.info("LLM response content length: {} chars", content.length());
             LOGGER.debug("LLM response content: {}", truncate(content));
             return content;
@@ -139,6 +171,10 @@ public final class OpenAiCompatibleClient implements LlmClient {
         }
     }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
     private static final java.util.regex.Pattern TRY_AGAIN =
             java.util.regex.Pattern.compile(
                     "try again in\\s+(?:(\\d+)h)?(?:(\\d+)m(?!s))?(?:([\\d.]+)s)?(?:([\\d.]+)ms)?",
@@ -177,6 +213,18 @@ public final class OpenAiCompatibleClient implements LlmClient {
     private String truncate(String s) {
         return s == null ? "" : (s.length() > 500 ? s.substring(0, 500) + "..." : s);
     }
+<<<<<<< HEAD
+=======
+=======
+    private String truncate(String s) {
+        return s == null ? "" : (s.length() > 500 ? s.substring(0, 500) + "..." : s);
+    }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
 
     /**
      * Trích content message theo nhiều dạng provider (string / null / array content-blocks /
@@ -206,4 +254,15 @@ public final class OpenAiCompatibleClient implements LlmClient {
         }
         return "";
     }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
 }

@@ -6,15 +6,30 @@
   parse the returned JSON into HTTP request sequences, and feed them into ZAP's History /
   Sites Tree for scanning. Fully isolated from the official `llm` add-on (no shared code or
   dependency).
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
 - Vulnerability confirmation: the LLM declares a `match` map (plus optional `match_status` and
   `match_headers`) per request; after executing a sequence the add-on evaluates every criterion
   against the actual response body/status/headers and sets a confirmation flag. Report creation
   and ZAP rule mapping are not yet implemented.
 
+<<<<<<< HEAD
 ### Changed
 - Large OpenAPI scans now prioritize authentication operations in the first LLM batches and bound each endpoint batch to a conservative 5,400-token input budget, leaving room for system instructions, memo, and output within the requested 8,000-token limit.
 - Shared scan memo updates now retain only compact round/tag counters and confirmation state; live response bodies, headers, credentials, tokens, and verbose result details are excluded. Per-batch memo includes the compact reusable auth endpoints/schema and the verified session/cache placeholder guidance so protected endpoints can be exercised without repeating credentials.
 
+=======
+<<<<<<< HEAD
+### Changed
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
 - LLM response parser is now tolerant to format drift (needed for specs such as Toggle API):
   relative URLs are resolved against the scan target, alternative key names are accepted
   (`scenarios`/`steps`/`endpoint`/`payload`/`save`...), headers/extract may be arrays, `${x}`,
@@ -56,6 +71,12 @@
 - Confirmed Mass Assignment/BOLA findings never produced a ZAP alert: ZAP rejected the alert
   reference (`llmscan-1`) because it must start with the plugin id. References are now `60000-1`
   and `60001-1`.
+<<<<<<< HEAD
+=======
+=======
+### Fixed
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
 - Preserve the request body when the LLM emits it as a JSON object (or array) instead of a string;
   previously the body was silently dropped (empty body), causing logins and other requests to fail
   and preventing values from being extracted into the request cache.
@@ -64,3 +85,14 @@
   vulnerability is clearly visible in the logs. Removed verbose dumps (whole spec / request cache)
   and fixed the LLM response size log that previously printed the entire response body.
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
