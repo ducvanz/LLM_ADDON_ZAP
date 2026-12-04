@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.zaproxy.addon.llmscan.confirm.ResponseMatcherTest" tests="18" skipped="0" failures="0" errors="0" timestamp="2026-09-18T02:51:22.032Z" hostname="VANMD-D1-U" time="0.034">
+  <properties/>
+  <testcase name="shouldNotConfirmWhenFieldIsMissing()" classname="org.zaproxy.addon.llmscan.confirm.ResponseMatcherTest" time="0.005"/>
+  <testcase name="shouldNotConfirmWithEmptyOrNullMatch()" classname="org.zaproxy.addon.llmscan.confirm.ResponseMatcherTest" time="0.001"/>
+  <testcase name="shouldNotConfirmWhenOnlyOneCombinedCriterionFails()" classname="org.zaproxy.addon.llmscan.confirm.ResponseMatcherTest" time="0.001"/>
+  <testcase name="shouldNotConfirmWhenOnlySomeExpectedValuesMatch()" classname="org.zaproxy.addon.llmscan.confirm.ResponseMatcherTest" time="0.002"/>
+  <testcase name="shouldConfirmWhenAllExpectedValuesMatch()" classname="org.zaproxy.addon.llmscan.confirm.ResponseMatcherTest" time="0.001"/>
+  <testcase name="shouldNotConfirmWhenHeaderValueDiffers()" classname="org.zaproxy.addon.llmscan.confirm.ResponseMatcherTest" time="0.001"/>
+  <testcase name="shouldNotConfirmWhenStatusDiffers()" classname="org.zaproxy.addon.llmscan.confirm.ResponseMatcherTest" time="0.001"/>
+  <testcase name="shouldNotConfirmWhenPathIsNestedInsideNonObject()" classname="org.zaproxy.addon.llmscan.confirm.ResponseMatcherTest" time="0.001"/>
+  <testcase name="shouldConfirmWhenOnlyHeadersMatch()" classname="org.zaproxy.addon.llmscan.confirm.ResponseMatcherTest" time="0.001"/>
+  <testcase name="shouldNotConfirmWhenValueDiffers()" classname="org.zaproxy.addon.llmscan.confirm.ResponseMatcherTest" time="0.001"/>
+  <testcase name="shouldCompareHeaderNamesAndValuesCaseInsensitively()" classname="org.zaproxy.addon.llmscan.confirm.ResponseMatcherTest" time="0.001"/>
+  <testcase name="shouldConfirmNumericAndStringValues()" classname="org.zaproxy.addon.llmscan.confirm.ResponseMatcherTest" time="0.002"/>
+  <testcase name="shouldConfirmWhenOnlyStatusMatches()" classname="org.zaproxy.addon.llmscan.confirm.ResponseMatcherTest" time="0.003"/>
+  <testcase name="shouldConfirmNestedFieldWithDotPath()" classname="org.zaproxy.addon.llmscan.confirm.ResponseMatcherTest" time="0.001"/>
+  <testcase name="shouldConfirmWhenAllCriteriaMatch()" classname="org.zaproxy.addon.llmscan.confirm.ResponseMatcherTest" time="0.001"/>
+  <testcase name="shouldNotConfirmWhenResponseIsNotJsonOrBlank()" classname="org.zaproxy.addon.llmscan.confirm.ResponseMatcherTest" time="0.001"/>
+  <testcase name="shouldNotConfirmWhenHeaderIsMissing()" classname="org.zaproxy.addon.llmscan.confirm.ResponseMatcherTest" time="0.001"/>
+  <testcase name="shouldNotConfirmWhenNoCriterionDeclared()" classname="org.zaproxy.addon.llmscan.confirm.ResponseMatcherTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

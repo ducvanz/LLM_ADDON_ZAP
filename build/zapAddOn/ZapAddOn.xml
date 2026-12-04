@@ -1,0 +1,42 @@
+<zapaddon>
+    <name>LLM OpenAPI Scan Importer</name>
+    <version>0.0.1</version>
+    <status>alpha</status>
+    <description>Imports OpenAPI definitions using a fully custom LLM prompt and feeds the generated HTTP request sequences into ZAP for scanning. Fully isolated: ships its own </description>
+    <author>hehe</author>
+    <changes>&lt;h3>Added&lt;/h3>
+&lt;ul>
+&lt;li>Initial version: import an OpenAPI file, analyze it with a fully custom LLM prompt, manually
+parse the returned JSON into HTTP request sequences, and feed them into ZAP's History /
+Sites Tree for scanning. Fully isolated from the official &lt;code>llm&lt;/code> add-on (no shared code or
+dependency).&lt;/li>
+&lt;li>Vulnerability confirmation: the LLM declares a &lt;code>match&lt;/code> map (plus optional &lt;code>match_status&lt;/code> and
+&lt;code>match_headers&lt;/code>) per request; after executing a sequence the add-on evaluates every criterion
+against the actual response body/status/headers and sets a confirmation flag. Report creation
+and ZAP rule mapping are not yet implemented.&lt;/li>
+&lt;/ul>
+&lt;h3>Fixed&lt;/h3>
+&lt;ul>
+&lt;li>Preserve the request body when the LLM emits it as a JSON object (or array) instead of a string;
+previously the body was silently dropped (empty body), causing logins and other requests to fail
+and preventing values from being extracted into the request cache.&lt;/li>
+&lt;li>The &lt;code>match&lt;/code> evaluation result (criteria plus the matching evidence) is now printed in full to the
+Output panel on every request that declares confirmation criteria, so the flag that confirms the
+vulnerability is clearly visible in the logs. Removed verbose dumps (whole spec / request cache)
+and fixed the LLM response size log that previously printed the entire response body.&lt;/li>
+&lt;/ul>
+</changes>
+    <repo>https://github.com/zaproxy/zap-extensions/</repo>
+    <dependencies>
+        <addons>
+            <addon>
+                <id>commonlib</id>
+                <version>&gt;=1.30.0</version>
+            </addon>
+        </addons>
+    </dependencies>
+    <extensions>
+        <extension>org.zaproxy.addon.llmscan.ExtensionLlmScan</extension>
+    </extensions>
+    <not-before-version>2.17.0</not-before-version>
+</zapaddon>
