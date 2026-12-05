@@ -19,11 +19,39 @@
  */
 package org.zaproxy.addon.llmscan.convert;
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+import java.nio.charset.StandardCharsets;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.parosproxy.paros.control.Control;
@@ -32,13 +60,42 @@ import org.parosproxy.paros.extension.history.ExtensionHistory;
 import org.parosproxy.paros.model.HistoryReference;
 import org.parosproxy.paros.model.Model;
 import org.parosproxy.paros.model.Session;
+<<<<<<< HEAD
 import org.parosproxy.paros.network.HttpHeaderField;
+=======
+<<<<<<< HEAD
+import org.parosproxy.paros.network.HttpHeaderField;
+=======
+<<<<<<< HEAD
+import org.parosproxy.paros.network.HttpHeaderField;
+=======
+<<<<<<< HEAD
+import org.parosproxy.paros.network.HttpHeaderField;
+=======
+<<<<<<< HEAD
+import org.parosproxy.paros.network.HttpHeaderField;
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
 import org.parosproxy.paros.network.HttpMalformedHeaderException;
 import org.parosproxy.paros.network.HttpMessage;
 import org.parosproxy.paros.network.HttpSender;
 import org.parosproxy.paros.view.View;
+<<<<<<< HEAD
 import org.zaproxy.addon.llmscan.PromptTemplates.VulnerabilityType;
 import org.zaproxy.addon.llmscan.ScanControl;
+=======
+<<<<<<< HEAD
+import org.zaproxy.addon.llmscan.PromptTemplates.VulnerabilityType;
+import org.zaproxy.addon.llmscan.ScanControl;
+=======
+<<<<<<< HEAD
+import org.zaproxy.addon.llmscan.PromptTemplates.VulnerabilityType;
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
 import org.zaproxy.addon.llmscan.alert.BolaAlert;
 import org.zaproxy.addon.llmscan.alert.MassAssignmentAlert;
 import org.zaproxy.addon.llmscan.confirm.EchoCheck;
@@ -47,6 +104,30 @@ import org.zaproxy.addon.llmscan.confirm.MatchReport;
 import org.zaproxy.addon.llmscan.confirm.ResponseMatcher;
 import org.zaproxy.addon.llmscan.confirm.ScanKnowledge;
 import org.zaproxy.addon.llmscan.llm.LlmClient;
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+import org.zaproxy.addon.llmscan.PromptTemplates.VulnerabilityType;
+import org.zaproxy.addon.llmscan.alert.BolaAlert;
+import org.zaproxy.addon.llmscan.alert.MassAssignmentAlert;
+import org.zaproxy.addon.llmscan.confirm.LlmVerifier;
+import org.zaproxy.addon.llmscan.confirm.MatchReport;
+import org.zaproxy.addon.llmscan.confirm.ResponseMatcher;
+import org.zaproxy.addon.llmscan.llm.LlmClient;
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
 import org.zaproxy.addon.llmscan.parser.model.HttpRequestSpec;
 import org.zaproxy.addon.llmscan.parser.model.RequestSequence;
 
@@ -55,6 +136,19 @@ import org.zaproxy.addon.llmscan.parser.model.RequestSequence;
  * available to Active Scan, the Requester, Fuzzer, etc - exactly like manually browsed traffic
  * would.
  *
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
  * <p>Version mới: xác nhận lỗ hổng bằng LLM lần 2. Mỗi verification request mang chuỗi {@code
  * matching} mô tả cách match (do LLM lần 1 sinh ra, ví dụ "Kiểm tra tài khoản test1@gmail.com có
  * trạng thái admin=true"). Sau khi nhận response thực tế, hệ thống gọi LLM lần 2 với (matching +
@@ -63,6 +157,23 @@ import org.zaproxy.addon.llmscan.parser.model.RequestSequence;
  *
  * <p>Legacy manual matching (map field -&gt; expected) vẫn được giữ làm fallback khi request không
  * có chuỗi matching, để tương thích ngược.
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+ * <p>Every request is sent via {@link HttpSender} to actually transmit it to the target server and
+ * receive a response, then added to History / Sites Tree. Every request is tagged with its sequence
+ * name so consecutive/related requests stay identifiable and groupable after import.
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
  */
 public final class HistoryImporter {
 
@@ -71,14 +182,56 @@ public final class HistoryImporter {
     private HistoryImporter() {}
 
     /**
+<<<<<<< HEAD
      * Imports a request sequence by executing each request sequentially, with a fresh cache per
      * sequence. Response data from earlier requests is available to later requests via {@code
      * {key}} placeholders.
+=======
+<<<<<<< HEAD
+     * Imports a request sequence by executing each request sequentially, with a fresh cache per
+     * sequence. Response data from earlier requests is available to later requests via {@code
+     * {key}} placeholders.
+=======
+<<<<<<< HEAD
+     * Imports a request sequence by executing each request sequentially, with a fresh cache per
+     * sequence. Response data from earlier requests is available to later requests via {@code
+     * {key}} placeholders.
+=======
+<<<<<<< HEAD
+     * Imports a request sequence by executing each request sequentially, with a fresh cache per
+     * sequence. Response data from earlier requests is available to later requests via {@code
+     * {key}} placeholders.
+=======
+<<<<<<< HEAD
+     * Imports a request sequence by executing each request sequentially, with a fresh cache per
+     * sequence. Response data from earlier requests is available to later requests via {@code
+     * {key}} placeholders.
+=======
+     * Imports a request sequence by actually sending each request to the target server, then adding
+     * the request+response to ZAP History and Sites Tree.
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
      *
      * @param sequence the sequence of requests to import
      * @return the number of requests successfully imported
      */
     public static int importSequence(RequestSequence sequence) {
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
         return importSequenceWithCache(sequence, new RequestCache());
     }
 
@@ -145,6 +298,16 @@ public final class HistoryImporter {
             VulnerabilityType vulnType,
             LlmClient verifyClient,
             int verifyTimeoutSeconds) {
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
         return importSequenceWithCache(
                 sequence, cache, confirmations, vulnType, verifyClient, verifyTimeoutSeconds, null);
     }
@@ -179,6 +342,13 @@ public final class HistoryImporter {
             int verifyTimeoutSeconds,
             List<String> observations,
             boolean stopOnProbeFailure) {
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
         return runSequence(
                 sequence,
                 cache,
@@ -207,6 +377,10 @@ public final class HistoryImporter {
             List<String> observations,
             boolean stopOnProbeFailure,
             ScanKnowledge knowledge) {
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
         return runSequence(
                 sequence,
                 cache,
@@ -231,43 +405,136 @@ public final class HistoryImporter {
             boolean stopOnProbeFailure,
             ScanKnowledge knowledge,
             ScanControl control) {
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
         int imported = 0;
         int confirmationsBefore = confirmations == null ? 0 : confirmations.size();
         List<EchoCheck.Step> steps = new ArrayList<>();
         List<HttpMessage> stepMessages = new ArrayList<>();
         List<HistoryReference> stepRefs = new ArrayList<>();
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+=======
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+        int imported = 0;
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
         Session session = Model.getSingleton().getSession();
         ExtensionHistory extHistory =
                 Control.getSingleton().getExtensionLoader().getExtension(ExtensionHistory.class);
 
         HttpSender sender = null;
         try {
+<<<<<<< HEAD
             sender = new HttpSender(HttpSender.MANUAL_REQUEST_INITIATOR);
+=======
+<<<<<<< HEAD
+            sender = new HttpSender(HttpSender.MANUAL_REQUEST_INITIATOR);
+=======
+<<<<<<< HEAD
+            sender = new HttpSender(HttpSender.MANUAL_REQUEST_INITIATOR);
+=======
+<<<<<<< HEAD
+            sender = new HttpSender(HttpSender.MANUAL_REQUEST_INITIATOR);
+=======
+<<<<<<< HEAD
+            sender = new HttpSender(HttpSender.MANUAL_REQUEST_INITIATOR);
+=======
+            sender =
+                    new HttpSender(
+                            Model.getSingleton().getOptionsParam().getConnectionParam(),
+                            true,
+                            HttpSender.MANUAL_REQUEST_INITIATOR);
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
         } catch (Exception e) {
             LOGGER.warn("Could not create HttpSender, requests will be added without response", e);
             output(
                     "[llmscan] Warning: Could not create HttpSender - requests will have no response");
         }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
         cache.registerPendingMappings(sequence);
 
         int step = 0;
         for (HttpRequestSpec spec : sequence.getRequests()) {
             if (control != null && !control.awaitIfRunning()) break;
+<<<<<<< HEAD
             step++;
             try {
                 spec.resolvePlaceholders(cache.entries());
                 injectSessionHeaders(spec, cache.getSessionHeaders());
+=======
+=======
+<<<<<<< HEAD
+        cache.registerPendingMappings(sequence);
+
+=======
+<<<<<<< HEAD
+        cache.registerPendingMappings(sequence);
+
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+        int step = 0;
+        for (HttpRequestSpec spec : sequence.getRequests()) {
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+            step++;
+            try {
+                spec.resolvePlaceholders(cache.entries());
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
 
                 List<String> unresolved = spec.getUnresolvedPlaceholders();
                 if (!unresolved.isEmpty()) {
                     LOGGER.warn(
+<<<<<<< HEAD
                             "[{}] Unresolved placeholders: {} in {} {} - submitting unresolved request to ZAP for debugging",
+=======
+<<<<<<< HEAD
+                            "[{}] Unresolved placeholders: {} in {} {} - submitting unresolved request to ZAP for debugging",
+=======
+<<<<<<< HEAD
+                            "[{}] Unresolved placeholders: {} in {} {} - submitting unresolved request to ZAP for debugging",
+=======
+<<<<<<< HEAD
+                            "[{}] Unresolved placeholders: {} in {} {} - submitting unresolved request to ZAP for debugging",
+=======
+                            "[{}] Unresolved placeholders: {} in {} {} - SKIPPING request",
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
                             sequence.getName(),
                             unresolved,
                             spec.getMethod(),
                             spec.getUrl());
                     output(
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
                             "[llmscan] Unresolved placeholders "
                                     + unresolved
                                     + (stopOnProbeFailure
@@ -285,6 +552,24 @@ public final class HistoryImporter {
                         }
                         break;
                     }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+                            "[llmscan] Skipped (unresolved placeholders): "
+                                    + unresolved
+                                    + " in "
+                                    + spec.getMethod()
+                                    + " "
+                                    + spec.getUrl());
+                    continue;
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
                 }
 
                 LOGGER.debug(
@@ -304,16 +589,44 @@ public final class HistoryImporter {
                                 + " "
                                 + spec.getUrl());
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+        for (HttpRequestSpec spec : sequence.getRequests()) {
+            try {
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
                 HttpMessage msg = HttpMessageFactory.toHttpMessage(spec);
 
                 if (sender != null) {
                     try {
+<<<<<<< HEAD
                         RequestPacer.awaitPermit();
                         sender.sendAndReceive(msg, false);
                         if (msg.getResponseHeader() != null) {
                             cache.captureSetCookies(
                                     msg.getResponseHeader().getHeaderValues("Set-Cookie"));
                         }
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+                        RequestPacer.awaitPermit();
+                        sender.sendAndReceive(msg, false);
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
                         String responseBody = readResponseBody(msg);
                         if (responseBody != null && !responseBody.isBlank()) {
                             List<String> deferredAliases =
@@ -323,6 +636,22 @@ public final class HistoryImporter {
                                         "[llmscan] Deferred extract resolved from this response: "
                                                 + deferredAliases);
                             }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+                        sender.sendAndReceive(msg, false);
+<<<<<<< HEAD
+                        String responseBody = readResponseBody(msg);
+                        if (responseBody != null && !responseBody.isBlank()) {
+                            cache.extractFromResponse(responseBody, spec.getExtract());
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
                             LOGGER.debug(
                                     "[{}] Response cached, cache size: {}",
                                     sequence.getName(),
@@ -340,6 +669,20 @@ public final class HistoryImporter {
                                     spec.getMethod(),
                                     spec.getUrl());
                         }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
                     } catch (Exception e) {
                         LOGGER.warn(
                                 "Failed to send {} {}: {}",
@@ -356,10 +699,33 @@ public final class HistoryImporter {
                     }
                 }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
                 // Snapshot response NGAY sau send để verify dùng đúng body UI thấy.
                 String snapBody = readResponseBody(msg);
                 int snapStatus = readStatusCode(msg);
                 Map<String, String> snapHeaders = extractResponseHeaders(msg);
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
                 if (observations != null) {
                     String observation = formatObservation(spec, snapStatus, snapHeaders, snapBody);
                     if (stopOnProbeFailure && (snapStatus < 200 || snapStatus >= 400)) {
@@ -367,6 +733,17 @@ public final class HistoryImporter {
                     }
                     observations.add(observation);
                 }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
                 LOGGER.debug(
                         "[{}] Snapshot for verify: status={} bodyLen={} headers={} for {}",
                         sequence.getName(),
@@ -385,23 +762,70 @@ public final class HistoryImporter {
                                 snapHeaders,
                                 confirmations,
                                 verifyClient,
+<<<<<<< HEAD
                                 verifyTimeoutSeconds,
                                 control);
 
+=======
+<<<<<<< HEAD
+                                verifyTimeoutSeconds,
+                                control);
+
+=======
+                                verifyTimeoutSeconds);
+
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
                 HistoryReference ref =
                         new HistoryReference(session, HistoryReference.TYPE_ZAP_USER, msg);
 
                 if (sequence.getName() != null) {
                     ref.addTag("llmscan:" + sequence.getName());
                 }
+<<<<<<< HEAD
                 if (report != null && report.isConfirmed()) {
                     ref.addTag("llmscan:matching=true");
                 }
+=======
+<<<<<<< HEAD
+                if (report != null && report.isConfirmed()) {
+                    ref.addTag("llmscan:matching=true");
+                }
+=======
+<<<<<<< HEAD
+                if (report != null && report.isConfirmed()) {
+                    ref.addTag("llmscan:matching=true");
+                }
+=======
+<<<<<<< HEAD
+                if (report != null && report.isConfirmed()) {
+                    ref.addTag("llmscan:matching=true");
+                }
+=======
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
 
                 if (extHistory != null) {
                     extHistory.addHistory(ref);
                 }
                 session.getSiteTree().addPath(ref, msg);
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
                 steps.add(
                         new EchoCheck.Step(
                                 spec.getMethod(),
@@ -412,6 +836,16 @@ public final class HistoryImporter {
                 stepMessages.add(msg);
                 stepRefs.add(ref);
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+
+<<<<<<< HEAD
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
                 raiseConfirmedAlert(msg, ref, report, vulnType, sequence);
 
                 imported++;
@@ -435,6 +869,13 @@ public final class HistoryImporter {
                 }
             }
         }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
         if (knowledge != null) {
             if (confirmations == null) {
                 knowledge.recordBaseline(steps);
@@ -450,6 +891,14 @@ public final class HistoryImporter {
                         vulnType);
             }
         }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
         List<String> pendingAliases = cache.getPendingAliases();
         if (!pendingAliases.isEmpty()) {
             output(
@@ -461,6 +910,7 @@ public final class HistoryImporter {
         return imported;
     }
 
+<<<<<<< HEAD
     /**
      * Adds the configured session headers (e.g. a bearer token) to a request unless the request
      * already sets a header with the same name (case-insensitive), so authentication is applied
@@ -481,6 +931,12 @@ public final class HistoryImporter {
         }
     }
 
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
     /** Adds a deterministic confirmation when the LLM's own check missed an accepted property. */
     private static void confirmByEcho(
             RequestSequence sequence,
@@ -538,6 +994,14 @@ public final class HistoryImporter {
                         });
     }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
     private static String formatObservation(
             HttpRequestSpec spec, int status, Map<String, String> headers, String responseBody) {
         String requestBody = redactJson(spec.getBody());
@@ -611,6 +1075,32 @@ public final class HistoryImporter {
         }
     }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+<<<<<<< HEAD
+                raiseConfirmedAlert(msg, ref, report, vulnType);
+
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+                imported++;
+            } catch (HttpMalformedHeaderException | DatabaseException e) {
+                LOGGER.warn("Skipping request that ZAP could not accept: {}", spec, e);
+                output("[llmscan] Skipped (malformed): " + spec);
+            }
+        }
+        return imported;
+    }
+
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
     /**
      * Đánh giá xác nhận: ưu tiên flow LLM 2 bước (chuỗi matching), fallback legacy manual khi không
      * có matching.
@@ -626,8 +1116,17 @@ public final class HistoryImporter {
             Map<String, String> actualHeaders,
             List<MatchReport> confirmations,
             LlmClient verifyClient,
+<<<<<<< HEAD
             int verifyTimeoutSeconds,
             ScanControl control) {
+=======
+<<<<<<< HEAD
+            int verifyTimeoutSeconds,
+            ScanControl control) {
+=======
+            int verifyTimeoutSeconds) {
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
         if (!spec.hasMatchCriteria()) {
             return null;
         }
@@ -639,6 +1138,16 @@ public final class HistoryImporter {
         // ---- Version mới: LLM verify lần 2 từ chuỗi matching ----
         if (spec.hasMatching()) {
             String matching = spec.getMatching();
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
             List<String> unresolvedMatching = spec.getUnresolvedMatchingPlaceholders();
             if (!unresolvedMatching.isEmpty()) {
                 output(
@@ -653,6 +1162,17 @@ public final class HistoryImporter {
                 }
                 return report;
             }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
             if (verifyClient == null) {
                 LOGGER.warn(
                         "No LLM verifier available, matching cannot be confirmed: {}", matching);
@@ -664,9 +1184,18 @@ public final class HistoryImporter {
                 }
                 return report;
             }
+<<<<<<< HEAD
             if (control != null && !control.awaitIfRunning()) {
                 return null;
             }
+=======
+<<<<<<< HEAD
+            if (control != null && !control.awaitIfRunning()) {
+                return null;
+            }
+=======
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
             try {
                 LlmVerifier.VerifyResult vr =
                         LlmVerifier.verify(
@@ -742,16 +1271,48 @@ public final class HistoryImporter {
      * satisfied by a real response.
      */
     private static void raiseConfirmedAlert(
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
             HttpMessage msg,
             HistoryReference ref,
             MatchReport report,
             VulnerabilityType vulnType,
             RequestSequence sequence) {
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+            HttpMessage msg, HistoryReference ref, MatchReport report, VulnerabilityType vulnType) {
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
         if (report == null || !report.isConfirmed()) {
             return;
         }
         String evidence = buildEvidence(report);
         String otherInfo = buildOtherInfo(report);
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
         String scenario = buildScenarioDetails(sequence, report);
         if (vulnType == VulnerabilityType.BOLA) {
             BolaAlert.raise(msg, ref, evidence, otherInfo, scenario);
@@ -822,6 +1383,24 @@ public final class HistoryImporter {
                 "$1[REDACTED]");
     }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+        if (vulnType == VulnerabilityType.BOLA) {
+            BolaAlert.raise(msg, ref, evidence, otherInfo);
+        } else if (vulnType == VulnerabilityType.MASS_ASSIGNMENT) {
+            MassAssignmentAlert.raise(msg, ref, evidence, otherInfo);
+        }
+    }
+
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
     private static String buildEvidence(MatchReport report) {
         if (report.isLlmVerified()) {
             String raw = report.getVerifierRaw();
@@ -977,13 +1556,42 @@ public final class HistoryImporter {
         return 0;
     }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
     private static void output(String message) {
         try {
             if (View.getSingleton() != null && View.getSingleton().getOutputPanel() != null) {
                 View.getSingleton().getOutputPanel().append(message + "\n");
+<<<<<<< HEAD
             } else {
                 // Daemon / headless ZAP has no Output panel: keep the progress in zap.log.
                 LOGGER.info(message);
+=======
+<<<<<<< HEAD
+            } else {
+                // Daemon / headless ZAP has no Output panel: keep the progress in zap.log.
+                LOGGER.info(message);
+=======
+<<<<<<< HEAD
+            } else {
+                // Daemon / headless ZAP has no Output panel: keep the progress in zap.log.
+                LOGGER.info(message);
+=======
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
             }
         } catch (Exception e) {
             LOGGER.debug("Could not write to Output panel: {}", e.getMessage());

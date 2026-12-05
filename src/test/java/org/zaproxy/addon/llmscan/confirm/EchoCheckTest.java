@@ -107,6 +107,7 @@ class EchoCheckTest {
     }
 
     @Test
+<<<<<<< HEAD
     void shouldNotConfirmFromAnotherRecordInAListThatAlreadyHoldsTheValue() {
         List<Step> steps =
                 List.of(
@@ -143,6 +144,8 @@ class EchoCheckTest {
     }
 
     @Test
+=======
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
     void shouldFindPropertyInsideListResponseAndCaseInsensitively() {
         List<Step> steps =
                 List.of(

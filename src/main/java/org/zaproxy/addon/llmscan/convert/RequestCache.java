@@ -21,18 +21,60 @@ package org.zaproxy.addon.llmscan.convert;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+<<<<<<< HEAD
 import org.zaproxy.addon.llmscan.parser.model.HttpRequestSpec;
 import org.zaproxy.addon.llmscan.parser.model.RequestSequence;
+=======
+<<<<<<< HEAD
+import org.zaproxy.addon.llmscan.parser.model.HttpRequestSpec;
+import org.zaproxy.addon.llmscan.parser.model.RequestSequence;
+=======
+<<<<<<< HEAD
+import org.zaproxy.addon.llmscan.parser.model.HttpRequestSpec;
+import org.zaproxy.addon.llmscan.parser.model.RequestSequence;
+=======
+<<<<<<< HEAD
+import org.zaproxy.addon.llmscan.parser.model.HttpRequestSpec;
+import org.zaproxy.addon.llmscan.parser.model.RequestSequence;
+=======
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
 
 /**
  * A temporary in-memory cache that stores key-value pairs extracted from HTTP responses during
@@ -43,9 +85,31 @@ import org.zaproxy.addon.llmscan.parser.model.RequestSequence;
  * capture and under what alias names to store them. The extract map uses the cache alias name as
  * key and the JSON field path as value - the field path supports both simple top-level field names
  * (e.g. {@code "token"}) and dot-path notation for nested fields (e.g. {@code "data.token"}). Only
+<<<<<<< HEAD
  * fields explicitly listed in the {@code extract} map are cached. If a value is absent from its
  * originating response, the mapping may be recovered from a later response in the same sequence
  * when its identity field matches the original request.
+=======
+<<<<<<< HEAD
+ * fields explicitly listed in the {@code extract} map are cached. If a value is absent from its
+ * originating response, the mapping may be recovered from a later response in the same sequence
+ * when its identity field matches the original request.
+=======
+<<<<<<< HEAD
+ * fields explicitly listed in the {@code extract} map are cached. If a value is absent from its
+ * originating response, the mapping may be recovered from a later response in the same sequence
+ * when its identity field matches the original request.
+=======
+<<<<<<< HEAD
+ * fields explicitly listed in the {@code extract} map are cached. If a value is absent from its
+ * originating response, the mapping may be recovered from a later response in the same sequence
+ * when its identity field matches the original request.
+=======
+ * fields explicitly listed in the {@code extract} map are cached - nothing is auto-extracted.
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
  *
  * <p>Subsequent requests can reference cached values using {@code {{key}}} placeholders (double
  * curly braces) in their URL, headers, or body - these placeholders are resolved against the cache
@@ -70,8 +134,18 @@ public final class RequestCache {
             Pattern.compile("\\{\\{([a-zA-Z_][a-zA-Z0-9_.-]*)\\}\\}");
 
     private final Map<String, String> store = new LinkedHashMap<>();
+<<<<<<< HEAD
     private final Map<String, String> sessionHeaders = new LinkedHashMap<>();
     private final Map<String, String> capturedCookies = new LinkedHashMap<>();
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
     private final Map<String, PendingMapping> pendingMappings = new LinkedHashMap<>();
     private final ObjectMapper mapper = new ObjectMapper();
     private final Consumer<Map<String, String>> observer;
@@ -86,6 +160,7 @@ public final class RequestCache {
         publishSnapshot();
     }
 
+<<<<<<< HEAD
     /**
      * Session headers (e.g. {@code Authorization: Bearer ...}) that the executor adds to every
      * request in the sequence when the request does not already set them. Empty by default.
@@ -126,6 +201,8 @@ public final class RequestCache {
         return capturedCookies;
     }
 
+=======
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
     /** Registers sequence mappings so an alias can be recovered from a later matching response. */
     public void registerPendingMappings(RequestSequence sequence) {
         pendingMappings.clear();
@@ -140,6 +217,18 @@ public final class RequestCache {
             }
         }
     }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+    private final ObjectMapper mapper = new ObjectMapper();
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
 
     /**
      * Stores a key-value pair in the cache. If the key already exists, the new value overwrites the
@@ -151,13 +240,43 @@ public final class RequestCache {
     public void put(String key, String value) {
         if (key != null && !key.isBlank() && value != null) {
             String oldValue = store.put(key, value);
+<<<<<<< HEAD
             pendingMappings.remove(key);
+=======
+<<<<<<< HEAD
+            pendingMappings.remove(key);
+=======
+<<<<<<< HEAD
+            pendingMappings.remove(key);
+=======
+<<<<<<< HEAD
+            pendingMappings.remove(key);
+=======
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
             if (oldValue != null) {
                 LOGGER.debug("Cache updated: {} = {} (was {})", key, value, oldValue);
             } else {
                 LOGGER.debug("Cache stored: {} = {}", key, value);
             }
+<<<<<<< HEAD
             publishSnapshot();
+=======
+<<<<<<< HEAD
+            publishSnapshot();
+=======
+<<<<<<< HEAD
+            publishSnapshot();
+=======
+<<<<<<< HEAD
+            publishSnapshot();
+=======
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
         }
     }
 
@@ -243,6 +362,16 @@ public final class RequestCache {
      * @param responseBody the raw JSON response body
      * @param extractMapping optional map of response JSON path to cache alias (may be null or
      *     empty)
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
      * @return aliases recovered from earlier requests in this sequence
      */
     public List<String> extractFromResponse(
@@ -252,6 +381,13 @@ public final class RequestCache {
             return deferredAliases;
         }
         try {
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
             JsonNode root = readBody(responseBody);
             if (!root.isObject() && !root.isArray()) {
                 // Plain-text / bare-JSON-string responses (e.g. an API that returns just the JWT):
@@ -266,6 +402,30 @@ public final class RequestCache {
                     LOGGER.debug("Response is not a JSON object, skipping cache extraction");
                 }
                 return deferredAliases;
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+            JsonNode root = mapper.readTree(responseBody);
+            if (!root.isObject() && !root.isArray()) {
+                LOGGER.debug("Response is not a JSON object, skipping cache extraction");
+                return deferredAliases;
+=======
+     */
+    public void extractFromResponse(String responseBody, Map<String, String> extractMapping) {
+        if (responseBody == null || responseBody.isBlank()) {
+            return;
+        }
+        try {
+            JsonNode root = mapper.readTree(responseBody);
+            if (!root.isObject()) {
+                LOGGER.debug("Response is not a JSON object, skipping cache extraction");
+                return;
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
             }
 
             if (extractMapping == null || extractMapping.isEmpty()) {
@@ -296,6 +456,16 @@ public final class RequestCache {
                     }
                 }
             }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
 
             List<Map.Entry<String, PendingMapping>> pendingSnapshot =
                     new ArrayList<>(pendingMappings.entrySet());
@@ -320,6 +490,13 @@ public final class RequestCache {
         return deferredAliases;
     }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
     /** Parses JSON; a body that is not JSON but a single token-like word is kept as text. */
     private JsonNode readBody(String body) throws java.io.IOException {
         try {
@@ -336,6 +513,14 @@ public final class RequestCache {
         }
     }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
     private static boolean isScalar(JsonNode value) {
         return value != null
                 && !value.isMissingNode()
@@ -423,6 +608,20 @@ public final class RequestCache {
             }
             return null;
         }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+        } catch (Exception e) {
+            LOGGER.debug("Could not parse response for cache extraction: {}", e.getMessage());
+        }
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
     }
 
     /**
@@ -438,6 +637,13 @@ public final class RequestCache {
         if (path == null || path.isBlank()) {
             return null;
         }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
         if (path.contains("|")) {
             for (String alternative : path.split("\\|")) {
                 JsonNode node = resolveJsonPath(root, alternative.trim());
@@ -496,10 +702,32 @@ public final class RequestCache {
             if (current == null || current.isMissingNode()) {
                 return null;
             }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+        String[] parts = path.split("\\.");
+        JsonNode current = root;
+        for (String part : parts) {
+            if (current == null || current.isMissingNode() || !current.isObject()) {
+                return null;
+            }
+            current = current.get(part);
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
         }
         return current;
     }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
     private static JsonNode field(JsonNode node, String name) {
         if (node == null || !node.isObject()) {
             return null;
@@ -532,16 +760,45 @@ public final class RequestCache {
         }
     }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
     /** Returns the number of entries currently in the cache. */
     public int size() {
         return store.size();
     }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
     /** Returns aliases that have not yet been resolved from a matching response. */
     public List<String> getPendingAliases() {
         return List.copyOf(pendingMappings.keySet());
     }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
     /** Returns an unmodifiable view of all cached key-value pairs. */
     public Map<String, String> entries() {
         return Map.copyOf(store);
@@ -550,6 +807,16 @@ public final class RequestCache {
     /** Clears all entries from the cache. */
     public void clear() {
         store.clear();
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
         publishSnapshot();
         LOGGER.debug("Cache cleared");
     }
@@ -564,6 +831,20 @@ public final class RequestCache {
         }
     }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+        LOGGER.debug("Cache cleared");
+    }
+
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
     @Override
     public String toString() {
         return "RequestCache{" + store + "}";

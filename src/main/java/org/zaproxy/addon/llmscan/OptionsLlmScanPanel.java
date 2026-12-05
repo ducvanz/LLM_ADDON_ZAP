@@ -19,6 +19,19 @@
  */
 package org.zaproxy.addon.llmscan;
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.GridBagConstraints;
@@ -33,29 +46,127 @@ import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JScrollPane;
 import javax.swing.JSpinner;
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+import java.awt.GridBagLayout;
+import javax.swing.JLabel;
+import javax.swing.JPasswordField;
+import javax.swing.JScrollPane;
+import javax.swing.JSpinner;
+import javax.swing.JTextArea;
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
 import javax.swing.JTextField;
 import javax.swing.SpinnerNumberModel;
 import org.parosproxy.paros.Constant;
 import org.parosproxy.paros.model.OptionsParam;
 import org.parosproxy.paros.view.AbstractParamPanel;
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
 import org.zaproxy.addon.llmscan.llm.LlmApiConfig;
 import org.zaproxy.zap.view.LayoutHelper;
 
 /**
  * Options panel cho phép nhập số lượng API tùy ý. Mỗi API gồm endpoint + model + key. Khi chạy, các
  * cuộc gọi LLM được xoay vòng (round-robin) qua danh sách này để tránh limit.
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+import org.zaproxy.zap.view.LayoutHelper;
+
+/**
+ * NOTE: {@code LayoutHelper} / {@code AbstractParamPanel} are standard ZAP UI helper classes used
+ * by most add-ons' options screens; exact package/method names can shift slightly between ZAP
+ * versions - check against the ZAP core jar you build against if this does not compile as-is.
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
  */
 public class OptionsLlmScanPanel extends AbstractParamPanel {
 
     private static final long serialVersionUID = 1L;
 
+<<<<<<< HEAD
     private final JSpinner timeoutSpinner = new JSpinner(new SpinnerNumberModel(90, 5, 600000, 5));
     private final JPanel apisPanel = new JPanel();
     private final List<ApiRow> rows = new ArrayList<>();
+=======
+<<<<<<< HEAD
+    private final JSpinner timeoutSpinner = new JSpinner(new SpinnerNumberModel(90, 5, 600000, 5));
+    private final JPanel apisPanel = new JPanel();
+    private final List<ApiRow> rows = new ArrayList<>();
+=======
+<<<<<<< HEAD
+    private final JSpinner timeoutSpinner = new JSpinner(new SpinnerNumberModel(90, 5, 600000, 5));
+    private final JPanel apisPanel = new JPanel();
+    private final List<ApiRow> rows = new ArrayList<>();
+=======
+<<<<<<< HEAD
+    private final JSpinner timeoutSpinner = new JSpinner(new SpinnerNumberModel(90, 5, 600000, 5));
+    private final JPanel apisPanel = new JPanel();
+    private final List<ApiRow> rows = new ArrayList<>();
+=======
+<<<<<<< HEAD
+    private final JSpinner timeoutSpinner = new JSpinner(new SpinnerNumberModel(90, 5, 600000, 5));
+    private final JPanel apisPanel = new JPanel();
+    private final List<ApiRow> rows = new ArrayList<>();
+=======
+    private final JTextField endpointField = new JTextField();
+    private final JTextField modelField = new JTextField();
+    private final JPasswordField apiKeyField = new JPasswordField();
+    private final JSpinner timeoutSpinner = new JSpinner(new SpinnerNumberModel(90, 5, 600, 5));
+    private final JTextArea promptArea = new JTextArea(8, 40);
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
 
     public OptionsLlmScanPanel() {
         super();
         setName(Constant.messages.getString("llmscan.options.title"));
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
         setLayout(new BorderLayout(8, 8));
 
         JPanel top = new JPanel(new GridBagLayout());
@@ -115,11 +226,67 @@ public class OptionsLlmScanPanel extends AbstractParamPanel {
         }
         apisPanel.revalidate();
         apisPanel.repaint();
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+        setLayout(new GridBagLayout());
+
+        int row = 0;
+        add(
+                new JLabel(Constant.messages.getString("llmscan.options.endpoint.label")),
+                LayoutHelper.getGBC(0, row, 1, 0));
+        add(endpointField, LayoutHelper.getGBC(1, row++, 1, 1.0));
+
+        add(
+                new JLabel(Constant.messages.getString("llmscan.options.model.label")),
+                LayoutHelper.getGBC(0, row, 1, 0));
+        add(modelField, LayoutHelper.getGBC(1, row++, 1, 1.0));
+
+        add(
+                new JLabel(Constant.messages.getString("llmscan.options.apikey.label")),
+                LayoutHelper.getGBC(0, row, 1, 0));
+        add(apiKeyField, LayoutHelper.getGBC(1, row++, 1, 1.0));
+
+        add(
+                new JLabel(Constant.messages.getString("llmscan.options.timeout.label")),
+                LayoutHelper.getGBC(0, row, 1, 0));
+        add(timeoutSpinner, LayoutHelper.getGBC(1, row++, 1, 0));
+
+        add(
+                new JLabel(Constant.messages.getString("llmscan.options.prompt.label")),
+                LayoutHelper.getGBC(0, row++, 2, 1.0));
+        promptArea.setLineWrap(true);
+        promptArea.setWrapStyleWord(true);
+        add(new JScrollPane(promptArea), LayoutHelper.getGBC(0, row++, 2, 1.0, 1.0));
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
     }
 
     @Override
     public void initParam(Object mainOptions) {
         LlmScanParam param = ((OptionsParam) mainOptions).getParamSet(LlmScanParam.class);
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
         timeoutSpinner.setValue(param.getTimeoutSeconds());
         rows.clear();
         List<LlmApiConfig> configs = param.getApiConfigs();
@@ -134,21 +301,92 @@ public class OptionsLlmScanPanel extends AbstractParamPanel {
             row.wireRemove();
         }
         rebuildApisPanel();
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+        endpointField.setText(param.getEndpoint());
+        modelField.setText(param.getModel());
+        apiKeyField.setText(param.getApiKey());
+        timeoutSpinner.setValue(param.getTimeoutSeconds());
+        promptArea.setText(param.getUserPromptTemplate());
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
     }
 
     @Override
     public void validateParam(Object mainOptions) {
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
         List<LlmApiConfig> configs = collectFromUi();
         long usable = configs.stream().filter(LlmApiConfig::isComplete).count();
         if (usable == 0) {
             throw new IllegalArgumentException(
                     Constant.messages.getString("llmscan.options.error.noApi"));
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+        LlmScanParam param = ((OptionsParam) mainOptions).getParamSet(LlmScanParam.class);
+        if (endpointField.getText().isBlank()) {
+            throw new IllegalArgumentException(
+                    Constant.messages.getString("llmscan.options.error.endpointEmpty"));
+        }
+        if (modelField.getText().isBlank()) {
+            throw new IllegalArgumentException(
+                    Constant.messages.getString("llmscan.options.error.modelEmpty"));
+        }
+        if (apiKeyField.getPassword().length == 0) {
+            throw new IllegalArgumentException(
+                    Constant.messages.getString("llmscan.options.error.apikeyEmpty"));
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
         }
     }
 
     @Override
     public void saveParam(Object mainOptions) {
         LlmScanParam param = ((OptionsParam) mainOptions).getParamSet(LlmScanParam.class);
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
         param.setApiConfigs(collectFromUi());
         param.setTimeoutSeconds((Integer) timeoutSpinner.getValue());
     }
@@ -166,12 +404,44 @@ public class OptionsLlmScanPanel extends AbstractParamPanel {
             configs.add(new LlmApiConfig(endpoint, model, key));
         }
         return configs;
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+        param.setEndpoint(endpointField.getText());
+        param.setModel(modelField.getText());
+        param.setApiKey(new String(apiKeyField.getPassword()));
+        param.setTimeoutSeconds((Integer) timeoutSpinner.getValue());
+        param.setUserPromptTemplate(promptArea.getText());
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
     }
 
     @Override
     public String getHelpIndex() {
         return "llmscan.options";
     }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
 
     private final class ApiRow {
         final JLabel titleLabel = new JLabel();
@@ -209,4 +479,18 @@ public class OptionsLlmScanPanel extends AbstractParamPanel {
                     });
         }
     }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
 }

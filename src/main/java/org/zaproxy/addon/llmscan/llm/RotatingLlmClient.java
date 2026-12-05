@@ -22,7 +22,22 @@ package org.zaproxy.addon.llmscan.llm;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
+<<<<<<< HEAD
 import java.util.concurrent.atomic.AtomicIntegerArray;
+=======
+<<<<<<< HEAD
+import java.util.concurrent.atomic.AtomicIntegerArray;
+=======
+<<<<<<< HEAD
+import java.util.concurrent.atomic.AtomicIntegerArray;
+=======
+<<<<<<< HEAD
+import java.util.concurrent.atomic.AtomicIntegerArray;
+=======
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -43,8 +58,26 @@ public final class RotatingLlmClient implements LlmClient {
     private final List<LlmApiConfig> configs;
     private final AtomicInteger cursor = new AtomicInteger(0);
     private final AtomicInteger totalCalls = new AtomicInteger(0);
+<<<<<<< HEAD
     private final AtomicIntegerArray successfulCalls;
     private final AtomicIntegerArray failedCalls;
+=======
+<<<<<<< HEAD
+    private final AtomicIntegerArray successfulCalls;
+    private final AtomicIntegerArray failedCalls;
+=======
+<<<<<<< HEAD
+    private final AtomicIntegerArray successfulCalls;
+    private final AtomicIntegerArray failedCalls;
+=======
+<<<<<<< HEAD
+    private final AtomicIntegerArray successfulCalls;
+    private final AtomicIntegerArray failedCalls;
+=======
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
     private volatile int lastUsedIndex = -1;
     private final LlmClient delegate;
 
@@ -67,10 +100,30 @@ public final class RotatingLlmClient implements LlmClient {
                     "Không có API config nào complete (endpoint/model/key).");
         }
         this.configs = List.copyOf(usable);
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
         this.successfulCalls = new AtomicIntegerArray(usable.size());
         this.failedCalls = new AtomicIntegerArray(usable.size());
         this.attempts = new AtomicIntegerArray(usable.size());
         this.blockedUntil = new long[usable.size()];
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+<<<<<<< HEAD
+        this.successfulCalls = new AtomicIntegerArray(usable.size());
+        this.failedCalls = new AtomicIntegerArray(usable.size());
+=======
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
         this.delegate = delegate == null ? new OpenAiCompatibleClient() : delegate;
     }
 
@@ -90,6 +143,16 @@ public final class RotatingLlmClient implements LlmClient {
         return totalCalls.get();
     }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
     /** Per-entry attempt/result counts, suitable for scan summary logging. */
     public List<String> getCallStats() {
         List<String> stats = new ArrayList<>();
@@ -114,14 +177,43 @@ public final class RotatingLlmClient implements LlmClient {
     }
 
     private int countAttemptsFor(int index) {
+<<<<<<< HEAD
         return attempts.get(index);
     }
 
+=======
+<<<<<<< HEAD
+        return attempts.get(index);
+    }
+
+=======
+<<<<<<< HEAD
+        return attempts.get(index);
+    }
+
+=======
+        // Calls are assigned sequentially to indices 0..N-1, including failed requests.
+        int calls = totalCalls.get();
+        return calls / configs.size() + (index < calls % configs.size() ? 1 : 0);
+    }
+
+=======
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
     /** Index 0-based của API vừa dùng gần nhất, -1 nếu chưa gọi lần nào. */
     public int getLastUsedIndex() {
         return lastUsedIndex;
     }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
     /** Longest single wait for a rate-limited API; longer hints (e.g. daily quota) fail fast. */
     static final long MAX_WAIT_MILLIS = 60_000;
 
@@ -133,9 +225,21 @@ public final class RotatingLlmClient implements LlmClient {
     private volatile Sleeper sleeper = Thread::sleep;
 
     /** Random pause of 1-2s between consecutive LLM calls to stay under provider rate limits. */
+<<<<<<< HEAD
     private volatile long minGapMillis = 5_000;
 
     private volatile long maxGapMillis = 10_000;
+=======
+<<<<<<< HEAD
+    private volatile long minGapMillis = 5_000;
+
+    private volatile long maxGapMillis = 10_000;
+=======
+    private volatile long minGapMillis = 1_000;
+
+    private volatile long maxGapMillis = 2_000;
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
 
     private volatile long lastCallStart;
 
@@ -240,6 +344,19 @@ public final class RotatingLlmClient implements LlmClient {
         lastUsedIndex = idx;
         totalCalls.incrementAndGet();
         attempts.incrementAndGet(idx);
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+    @Override
+    public String complete(LlmRequest request) throws LlmException {
+        int idx = Math.floorMod(cursor.getAndIncrement(), configs.size());
+        lastUsedIndex = idx;
+        totalCalls.incrementAndGet();
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
         LlmApiConfig chosen = configs.get(idx);
         LOGGER.info(
                 "LLM round-robin: dùng API {}/{} (endpoint={}, model={})",
@@ -259,11 +376,28 @@ public final class RotatingLlmClient implements LlmClient {
                         .maxOutputTokens(request.getMaxOutputTokens())
                         .build();
         try {
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
             String response = delegate.complete(routed);
             successfulCalls.incrementAndGet(idx);
             return response;
         } catch (LlmException e) {
             failedCalls.incrementAndGet(idx);
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
             // Gắn thông tin API đã dùng để dễ trace trong Output tab.
             LlmException tagged =
                     new LlmException(
@@ -279,6 +413,29 @@ public final class RotatingLlmClient implements LlmClient {
                             e.getRetryAfterMillis());
             tagged.initCause(e);
             throw tagged;
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+=======
+            return delegate.complete(routed);
+        } catch (LlmException e) {
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+            // Gắn thông tin API đã dùng để dễ trace trong Output tab.
+            throw new LlmException(
+                    "[API "
+                            + (idx + 1)
+                            + "/"
+                            + configs.size()
+                            + " model="
+                            + chosen.getModel()
+                            + "] "
+                            + e.getMessage(),
+                    e);
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
         }
     }
 }

@@ -61,6 +61,7 @@ public final class ScanKnowledge {
         } catch (Exception e) {
             apis = null;
         }
+<<<<<<< HEAD
         addDeclaredRequestProperties();
     }
 
@@ -81,6 +82,8 @@ public final class ScanKnowledge {
                 }
             }
         }
+=======
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
     }
 
     /** Lower-case property names that ordinary successful writes sent. */

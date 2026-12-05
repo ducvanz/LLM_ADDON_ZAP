@@ -46,7 +46,19 @@ public final class MassAssignmentAlert {
     /** Plugin id used by this add-on for its own (non-scan-rule) alerts. */
     public static final int PLUGIN_ID = 60000;
 
+<<<<<<< HEAD
     private static final String ALERT_REF = PLUGIN_ID + "-1";
+=======
+<<<<<<< HEAD
+    private static final String ALERT_REF = PLUGIN_ID + "-1";
+=======
+<<<<<<< HEAD
+    private static final String ALERT_REF = PLUGIN_ID + "-1";
+=======
+    private static final String ALERT_REF = "llmscan-1";
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
 
     private MassAssignmentAlert() {}
 
@@ -61,6 +73,16 @@ public final class MassAssignmentAlert {
      */
     public static void raise(
             HttpMessage message, HistoryReference historyRef, String evidence, String otherInfo) {
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
         raise(message, historyRef, evidence, otherInfo, "");
     }
 
@@ -71,6 +93,17 @@ public final class MassAssignmentAlert {
             String evidence,
             String otherInfo,
             String scenarioDetails) {
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
         ExtensionAlert extAlert =
                 Control.getSingleton().getExtensionLoader().getExtension(ExtensionAlert.class);
         if (extAlert == null) {
@@ -84,7 +117,22 @@ public final class MassAssignmentAlert {
                             .setHistoryRef(historyRef)
                             .setEvidence(evidence)
                             .setOtherInfo(otherInfo)
+<<<<<<< HEAD
                             .setDescription(withScenarioDetails(scenarioDetails))
+=======
+<<<<<<< HEAD
+                            .setDescription(withScenarioDetails(scenarioDetails))
+=======
+<<<<<<< HEAD
+                            .setDescription(withScenarioDetails(scenarioDetails))
+=======
+<<<<<<< HEAD
+                            .setDescription(withScenarioDetails(scenarioDetails))
+=======
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
                             .build();
             extAlert.alertFound(alert, null);
             LOGGER.warn(
@@ -97,6 +145,16 @@ public final class MassAssignmentAlert {
         }
     }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
     private static String withScenarioDetails(String scenarioDetails) {
         String description = Constant.messages.getString("llmscan.alert.massassignment.desc");
         return scenarioDetails == null || scenarioDetails.isBlank()
@@ -104,6 +162,17 @@ public final class MassAssignmentAlert {
                 : description + "\n\nConfirmed scenario:\n" + scenarioDetails;
     }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
     /**
      * Returns an example alert (no message/history reference attached) used to describe the alert
      * in documentation and tests.
@@ -130,8 +199,26 @@ public final class MassAssignmentAlert {
                 .setTags(
                         CommonAlertTag.mergeTags(
                                 Map.of(
+<<<<<<< HEAD
                                         "llmscan:matching",
                                         "true",
+=======
+<<<<<<< HEAD
+                                        "llmscan:matching",
+                                        "true",
+=======
+<<<<<<< HEAD
+                                        "llmscan:matching",
+                                        "true",
+=======
+<<<<<<< HEAD
+                                        "llmscan:matching",
+                                        "true",
+=======
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
                                         "API_2019_API6",
                                         "https://owasp.org/www-project-api-security/"),
                                 CommonAlertTag.API_2023_API3_BROKEN_OBJECT_PROPERTY_LEVEL_AUTHZ,
