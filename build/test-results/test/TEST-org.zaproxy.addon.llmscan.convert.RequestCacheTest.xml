@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<<<<<<< HEAD
+<testsuite name="org.zaproxy.addon.llmscan.convert.RequestCacheTest" tests="27" skipped="0" failures="0" errors="0" timestamp="2026-10-15T03:48:15.066Z" hostname="VANMD-D1-U" time="0.06">
+  <properties/>
+  <testcase name="shouldHandleNullExtractMapping()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.003"/>
+  <testcase name="shouldOverwriteExistingKey()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.001"/>
+  <testcase name="shouldHandleNullAndBlankInput()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.001"/>
+  <testcase name="shouldOnlyExtractMappedFieldsWhenMappingProvided()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.002"/>
+  <testcase name="shouldResolveAliasedPlaceholders()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.001"/>
+  <testcase name="shouldUseAliasAsKeyAndResponseFieldAsValue()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.001"/>
+  <testcase name="shouldStoreAndRetrieveValues()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.002"/>
+  <testcase name="shouldTryPathAlternativesInOrder()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.002"/>
+=======
+<<<<<<< HEAD
+<testsuite name="org.zaproxy.addon.llmscan.convert.RequestCacheTest" tests="23" skipped="0" failures="0" errors="0" timestamp="2026-10-07T04:41:04.733Z" hostname="VANMD-D1-U" time="0.039">
+  <properties/>
+  <testcase name="shouldHandleNullExtractMapping()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.004"/>
+  <testcase name="shouldOverwriteExistingKey()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.001"/>
+  <testcase name="shouldHandleNullAndBlankInput()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.0"/>
+  <testcase name="shouldOnlyExtractMappedFieldsWhenMappingProvided()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.001"/>
+  <testcase name="shouldResolveAliasedPlaceholders()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.002"/>
+  <testcase name="shouldUseAliasAsKeyAndResponseFieldAsValue()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.001"/>
+  <testcase name="shouldStoreAndRetrieveValues()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.001"/>
+  <testcase name="shouldNotExtractNestedObjects()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.001"/>
+  <testcase name="shouldResolvePlaceholdersInString()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.0"/>
+  <testcase name="shouldExtractWithAliasMapping()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.001"/>
+  <testcase name="shouldReturnUnmodifiableEntries()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.002"/>
+  <testcase name="shouldExtractNestedJsonPathFromResponse()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.001"/>
+  <testcase name="shouldSimulateFullWorkflowWithExtractAliases()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.002"/>
+  <testcase name="shouldSkipRequestWhenPlaceholdersUnresolved()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.001"/>
+  <testcase name="shouldResolvePlaceholdersInUrlAndHeadersBeforeSendingToZap()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.002"/>
+  <testcase name="shouldHandleInvalidJsonGracefully()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.002"/>
+  <testcase name="shouldSimulateFullWorkflowWithExtract()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.001"/>
+  <testcase name="shouldExtractFromJsonObjectResponse()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.001"/>
+  <testcase name="shouldHandleEmptyPlaceholdersGracefully()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.001"/>
+  <testcase name="shouldResolveNestedJsonPathsInCache()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.001"/>
+=======
+<testsuite name="org.zaproxy.addon.llmscan.convert.RequestCacheTest" tests="23" skipped="0" failures="0" errors="0" timestamp="2026-09-18T02:51:22.069Z" hostname="VANMD-D1-U" time="0.036">
+  <properties/>
+  <testcase name="shouldHandleNullExtractMapping()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.002"/>
+  <testcase name="shouldOverwriteExistingKey()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.001"/>
+  <testcase name="shouldHandleNullAndBlankInput()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.001"/>
+  <testcase name="shouldOnlyExtractMappedFieldsWhenMappingProvided()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.001"/>
+  <testcase name="shouldResolveAliasedPlaceholders()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.001"/>
+  <testcase name="shouldUseAliasAsKeyAndResponseFieldAsValue()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.001"/>
+  <testcase name="shouldStoreAndRetrieveValues()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.0"/>
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+  <testcase name="shouldNotExtractNestedObjects()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.001"/>
+  <testcase name="shouldResolvePlaceholdersInString()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.001"/>
+  <testcase name="shouldExtractWithAliasMapping()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.001"/>
+  <testcase name="shouldReturnUnmodifiableEntries()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.003"/>
+<<<<<<< HEAD
+  <testcase name="shouldExtractNestedJsonPathFromResponse()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.002"/>
+  <testcase name="shouldResolveCaseInsensitiveAndNestedGuesses()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.001"/>
+  <testcase name="shouldSimulateFullWorkflowWithExtractAliases()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.001"/>
+  <testcase name="shouldSkipRequestWhenPlaceholdersUnresolved()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.001"/>
+  <testcase name="shouldResolveArrayElementPaths()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.001"/>
+  <testcase name="shouldResolvePlaceholdersInUrlAndHeadersBeforeSendingToZap()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.002"/>
+  <testcase name="shouldHandleInvalidJsonGracefully()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.002"/>
+  <testcase name="shouldSimulateFullWorkflowWithExtract()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.002"/>
+  <testcase name="shouldExtractFromJsonObjectResponse()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.001"/>
+  <testcase name="shouldHandleEmptyPlaceholdersGracefully()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.001"/>
+  <testcase name="shouldResolveNestedJsonPathsInCache()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.001"/>
+  <testcase name="shouldHandleMultipleSequentialRequestsWithCachePropagation()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.003"/>
+  <testcase name="shouldLeaveUnresolvedPlaceholdersAsIs()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.002"/>
+  <testcase name="shouldClearCache()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.001"/>
+  <testcase name="shouldExtractPlainTextTokenBody()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.002"/>
+=======
+  <testcase name="shouldExtractNestedJsonPathFromResponse()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.001"/>
+  <testcase name="shouldSimulateFullWorkflowWithExtractAliases()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.001"/>
+  <testcase name="shouldSkipRequestWhenPlaceholdersUnresolved()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.001"/>
+  <testcase name="shouldResolvePlaceholdersInUrlAndHeadersBeforeSendingToZap()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.001"/>
+  <testcase name="shouldHandleInvalidJsonGracefully()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.001"/>
+  <testcase name="shouldSimulateFullWorkflowWithExtract()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.001"/>
+  <testcase name="shouldExtractFromJsonObjectResponse()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.001"/>
+  <testcase name="shouldHandleEmptyPlaceholdersGracefully()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.001"/>
+  <testcase name="shouldResolveNestedJsonPathsInCache()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.002"/>
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+  <testcase name="shouldHandleMultipleSequentialRequestsWithCachePropagation()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.001"/>
+  <testcase name="shouldLeaveUnresolvedPlaceholdersAsIs()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.001"/>
+  <testcase name="shouldClearCache()" classname="org.zaproxy.addon.llmscan.convert.RequestCacheTest" time="0.001"/>
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
