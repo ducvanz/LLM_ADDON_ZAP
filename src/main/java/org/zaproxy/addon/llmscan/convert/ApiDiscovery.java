@@ -112,7 +112,11 @@ public final class ApiDiscovery {
             return fields.isEmpty()
                     ? root.getNodeType().name().toLowerCase(Locale.ROOT)
                     : String.join(", ", fields);
+<<<<<<< HEAD
         } catch (Exception | LinkageError ignored) {
+=======
+        } catch (Exception ignored) {
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
             return "non-JSON response";
         }
     }

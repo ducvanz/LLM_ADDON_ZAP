@@ -83,6 +83,7 @@ class ScanKnowledgeTest {
 
     @Test
     void shouldGenerateRunId() {
+<<<<<<< HEAD
         ScanKnowledge knowledge = new ScanKnowledge();
         java.util.Set<String> ids = new java.util.HashSet<>();
         for (int i = 0; i < 500; i++) {
@@ -155,5 +156,8 @@ class ScanKnowledgeTest {
                 .contains("additionalProperties")
                 .contains("POST /api/v1/evaluations/feedback")
                 .doesNotContain("POST /api/v1/users\n");
+=======
+        assertThat(new ScanKnowledge().getRunId()).matches("\\d{6}");
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
     }
 }

@@ -19,6 +19,19 @@
  */
 package org.zaproxy.addon.llmscan.parser;
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
 import com.fasterxml.jackson.core.json.JsonReadFeature;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -28,6 +41,23 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.util.LinkedHashMap;
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -59,6 +89,19 @@ public final class LlmResponseParser {
     private static final Pattern CODE_FENCE =
             Pattern.compile("```(?:json)?\\s*([\\s\\S]*?)```", Pattern.CASE_INSENSITIVE);
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
     private static final Pattern THINK_BLOCK =
             Pattern.compile("<think>[\\s\\S]*?</think>", Pattern.CASE_INSENSITIVE);
 
@@ -102,6 +145,23 @@ public final class LlmResponseParser {
      * {@code baseUrl} (the scan target) when it is given, since small models often drop the host.
      */
     public ImportResult parse(String rawLlmText, String baseUrl) {
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+    private final ObjectMapper mapper = new ObjectMapper();
+
+    public ImportResult parse(String rawLlmText) {
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
         ImportResult result = new ImportResult();
         result.setRawResponse(rawLlmText);
 
@@ -109,6 +169,19 @@ public final class LlmResponseParser {
                 "Parsing LLM response ({} chars)", rawLlmText != null ? rawLlmText.length() : 0);
         LOGGER.debug("Raw LLM response: {}", truncate(rawLlmText));
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
         JsonNode root = readLenient(rawLlmText);
         if (root == null) {
             LOGGER.warn("Failed to parse LLM response as JSON");
@@ -148,6 +221,50 @@ public final class LlmResponseParser {
             RequestSequence seq = new RequestSequence();
             seq.setName("default");
             populateRequests(mapper.createArrayNode().add(root), seq, result, baseUrl);
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+        String json = extractJson(rawLlmText);
+        JsonNode root;
+        try {
+            root = mapper.readTree(json);
+        } catch (Exception e) {
+            LOGGER.warn("Failed to parse LLM response as JSON: {}", e.getMessage());
+            result.getRejected().add("Could not parse response as JSON: " + e.getMessage());
+            return result;
+        }
+
+        if (root.has("sequences") && root.get("sequences").isArray()) {
+            LOGGER.info(
+                    "LLM response contains 'sequences' array ({} items)",
+                    root.get("sequences").size());
+            for (JsonNode seqNode : root.get("sequences")) {
+                result.getSequences().add(parseSequence(seqNode, result));
+            }
+        } else if (root.has("requests") && root.get("requests").isArray()) {
+            LOGGER.info(
+                    "LLM response contains 'requests' array ({} items)",
+                    root.get("requests").size());
+            RequestSequence seq = new RequestSequence();
+            seq.setName("default");
+            populateRequests(root.get("requests"), seq, result);
+            result.getSequences().add(seq);
+        } else if (root.isArray()) {
+            LOGGER.info("LLM response is a bare JSON array ({} items)", root.size());
+            RequestSequence seq = new RequestSequence();
+            seq.setName("default");
+            populateRequests(root, seq, result);
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
             result.getSequences().add(seq);
         } else {
             LOGGER.warn("LLM response top-level JSON does not match expected schema");
@@ -187,6 +304,19 @@ public final class LlmResponseParser {
         return s == null ? "" : (s.length() > 500 ? s.substring(0, 500) + "..." : s);
     }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
     private RequestSequence parseSequence(JsonNode seqNode, ImportResult result, String baseUrl) {
         RequestSequence seq = new RequestSequence();
         seq.setName(
@@ -197,12 +327,45 @@ public final class LlmResponseParser {
         }
         if (requests != null) {
             populateRequests(requests, seq, result, baseUrl);
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+    private RequestSequence parseSequence(JsonNode seqNode, ImportResult result) {
+        RequestSequence seq = new RequestSequence();
+        seq.setName(seqNode.path("name").asText("unnamed-sequence"));
+        JsonNode requests = seqNode.path("requests");
+        if (requests.isArray()) {
+            populateRequests(requests, seq, result);
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
         } else {
             result.getRejected().add("Sequence '" + seq.getName() + "' has no 'requests' array.");
         }
         return seq;
     }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
     private void populateRequests(
             JsonNode arrayNode, RequestSequence seq, ImportResult result, String baseUrl) {
         for (JsonNode reqNode : arrayNode) {
@@ -229,14 +392,100 @@ public final class LlmResponseParser {
             spec.setHeaders(headers);
 
             spec.setExtract(parseExtract(firstNode(reqNode, EXTRACT_KEYS)));
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+    private void populateRequests(JsonNode arrayNode, RequestSequence seq, ImportResult result) {
+        for (JsonNode reqNode : arrayNode) {
+            HttpRequestSpec spec = new HttpRequestSpec();
+            spec.setMethod(reqNode.path("method").asText("GET"));
+            spec.setUrl(reqNode.hasNonNull("url") ? reqNode.get("url").asText() : null);
+<<<<<<< HEAD
+            spec.setBody(bodyAsString(reqNode.get("body")));
+=======
+<<<<<<< HEAD
+            spec.setBody(bodyAsString(reqNode.get("body")));
+=======
+            spec.setBody(reqNode.hasNonNull("body") ? reqNode.get("body").asText() : null);
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+            spec.setNote(reqNode.hasNonNull("note") ? reqNode.get("note").asText() : null);
+
+            Map<String, String> headers = new LinkedHashMap<>();
+            JsonNode headersNode = reqNode.path("headers");
+            if (headersNode.isObject()) {
+                java.util.Iterator<String> fieldNames = headersNode.fieldNames();
+                while (fieldNames.hasNext()) {
+                    String fieldName = fieldNames.next();
+                    headers.put(fieldName, headersNode.get(fieldName).asText());
+                }
+            }
+            spec.setHeaders(headers);
+
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+            Map<String, String> extract = new LinkedHashMap<>();
+            JsonNode extractNode = reqNode.path("extract");
+            if (extractNode.isObject()) {
+                java.util.Iterator<String> extractFields = extractNode.fieldNames();
+                while (extractFields.hasNext()) {
+                    String cacheAlias = extractFields.next();
+                    String responsePath = extractNode.get(cacheAlias).asText();
+                    if (responsePath != null && !responsePath.isBlank()) {
+                        extract.put(cacheAlias, responsePath);
+                    }
+                }
+            }
+            spec.setExtract(extract);
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
 
             // Version mới: "match": {"matching": "<chuỗi mô tả cách match>"} hoặc "match":
             // "<chuỗi>".
             // Legacy: "match": {"field": "expected", ...} (matching thủ công).
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
             JsonNode matchNode = firstNode(reqNode, MATCH_KEYS);
             if (matchNode == null) {
                 matchNode = mapper.missingNode();
             }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+            JsonNode matchNode = reqNode.path("match");
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
             String matching = parseMatching(matchNode);
             spec.setMatching(matching);
             Map<String, String> match = new LinkedHashMap<>();
@@ -247,7 +496,27 @@ public final class LlmResponseParser {
                                 && matchNode.size() == 1
                                 && matchNode.get("matching").isTextual();
                 if (!isNewForm) {
+<<<<<<< HEAD
                     Iterator<String> matchFields = matchNode.fieldNames();
+=======
+<<<<<<< HEAD
+                    Iterator<String> matchFields = matchNode.fieldNames();
+=======
+<<<<<<< HEAD
+                    Iterator<String> matchFields = matchNode.fieldNames();
+=======
+<<<<<<< HEAD
+                    Iterator<String> matchFields = matchNode.fieldNames();
+=======
+<<<<<<< HEAD
+                    Iterator<String> matchFields = matchNode.fieldNames();
+=======
+                    java.util.Iterator<String> matchFields = matchNode.fieldNames();
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
                     while (matchFields.hasNext()) {
                         String matchField = matchFields.next();
                         if ("matching".equals(matchField)) {
@@ -266,6 +535,26 @@ public final class LlmResponseParser {
             spec.setMatchStatus(parseMatchStatus(reqNode.path("match_status")));
             spec.setMatchHeaders(parseMatchHeaders(reqNode.path("match_headers")));
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
             if (spec.isValid()) {
                 seq.getRequests().add(spec);
             } else {
@@ -280,6 +569,25 @@ public final class LlmResponseParser {
     }
 
     /**
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
      * Parses the new {@code match} description form: {@code {"matching": "<mô tả>"}} hoặc plain
      * string. Trả về {@code null} nếu không có mô tả (ví dụ {@code {}} hoặc legacy map thuần).
      */
@@ -355,6 +663,19 @@ public final class LlmResponseParser {
             return null;
         }
         if (bodyNode.isTextual()) {
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
             return normalizePlaceholders(bodyNode.asText());
         }
         return normalizePlaceholders(bodyNode.toString());
@@ -760,6 +1081,48 @@ public final class LlmResponseParser {
             return "";
         }
         return node.isValueNode() ? node.asText() : node.toString();
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+            return bodyNode.asText();
+        }
+        return bodyNode.toString();
+    }
+
+    /**
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+     * Strips markdown fences / surrounding prose so a lenient JSON parse is more likely to succeed.
+     */
+    private String extractJson(String raw) {
+        if (raw == null) {
+            return "{}";
+        }
+        Matcher m = CODE_FENCE.matcher(raw);
+        if (m.find()) {
+            return m.group(1).trim();
+        }
+        String trimmed = raw.trim();
+        int start = Math.min(indexOfOrMax(trimmed, '{'), indexOfOrMax(trimmed, '['));
+        int end = Math.max(trimmed.lastIndexOf('}'), trimmed.lastIndexOf(']'));
+        if (start != Integer.MAX_VALUE && end > start) {
+            return trimmed.substring(start, end + 1);
+        }
+        return trimmed;
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
     }
 
     private int indexOfOrMax(String s, char c) {

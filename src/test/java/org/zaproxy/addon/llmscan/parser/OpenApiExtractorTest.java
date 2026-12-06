@@ -37,6 +37,13 @@ class OpenApiExtractorTest {
     }
 
     @Test
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
     void shouldExtractFieldsFromArrayResponse() throws Exception {
         String spec =
                 """
@@ -79,6 +86,14 @@ class OpenApiExtractorTest {
     }
 
     @Test
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
     void shouldExtractSimpleGetEndpoint() throws Exception {
         String spec =
                 "{"
@@ -87,7 +102,35 @@ class OpenApiExtractorTest {
                         + "  \"/users\":{"
                         + "    \"get\":{"
                         + "      \"parameters\":["
+<<<<<<< HEAD
                         + "        {\"name\":\"limit\",\"in\":\"query\",\"schema\":{\"type\":\"integer\"}}"
+=======
+<<<<<<< HEAD
+                        + "        {\"name\":\"limit\",\"in\":\"query\",\"schema\":{\"type\":\"integer\"}}"
+=======
+<<<<<<< HEAD
+                        + "        {\"name\":\"limit\",\"in\":\"query\",\"schema\":{\"type\":\"integer\"}}"
+=======
+<<<<<<< HEAD
+                        + "        {\"name\":\"limit\",\"in\":\"query\",\"schema\":{\"type\":\"integer\"}}"
+=======
+<<<<<<< HEAD
+                        + "        {\"name\":\"limit\",\"in\":\"query\",\"schema\":{\"type\":\"integer\"}}"
+=======
+<<<<<<< HEAD
+                        + "        {\"name\":\"limit\",\"in\":\"query\",\"schema\":{\"type\":\"integer\"}}"
+=======
+<<<<<<< HEAD
+                        + "        {\"name\":\"limit\",\"in\":\"query\",\"schema\":{\"type\":\"integer\"}}"
+=======
+                        + "        {\"name\":\"limit\",\"in\":\"query\",\"schema\":{\"type\":\"integer\",\"example\":10}}"
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
                         + "      ]"
                         + "    }"
                         + "  }"
@@ -98,6 +141,25 @@ class OpenApiExtractorTest {
 
         assertThat(apis.isArray()).isTrue();
         assertThat(apis.size()).isEqualTo(1);
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
         assertThat(apis.get(0).get("method").asText()).isEqualTo("GET");
         assertThat(apis.get(0).get("path").asText()).isEqualTo("/users");
         JsonNode params = apis.get(0).get("params");
@@ -106,6 +168,29 @@ class OpenApiExtractorTest {
         assertThat(params.get(0).get("name").asText()).isEqualTo("limit");
         assertThat(params.get(0).get("in").asText()).isEqualTo("query");
         assertThat(params.get(0).get("type").asText()).isEqualTo("integer");
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+        assertThat(apis.get(0).get("path").asText()).isEqualTo("/users");
+        assertThat(apis.get(0).get("method").asText()).isEqualTo("GET");
+        assertThat(apis.get(0).get("parameters").get("limit").asInt()).isEqualTo(10);
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
     }
 
     @Test
@@ -123,8 +208,43 @@ class OpenApiExtractorTest {
                         + "            \"schema\":{"
                         + "              \"type\":\"object\","
                         + "              \"properties\":{"
+<<<<<<< HEAD
                         + "                \"name\":{\"type\":\"string\"},"
                         + "                \"email\":{\"type\":\"string\",\"format\":\"email\"}"
+=======
+<<<<<<< HEAD
+                        + "                \"name\":{\"type\":\"string\"},"
+                        + "                \"email\":{\"type\":\"string\",\"format\":\"email\"}"
+=======
+<<<<<<< HEAD
+                        + "                \"name\":{\"type\":\"string\"},"
+                        + "                \"email\":{\"type\":\"string\",\"format\":\"email\"}"
+=======
+<<<<<<< HEAD
+                        + "                \"name\":{\"type\":\"string\"},"
+                        + "                \"email\":{\"type\":\"string\",\"format\":\"email\"}"
+=======
+<<<<<<< HEAD
+                        + "                \"name\":{\"type\":\"string\"},"
+                        + "                \"email\":{\"type\":\"string\",\"format\":\"email\"}"
+=======
+<<<<<<< HEAD
+                        + "                \"name\":{\"type\":\"string\"},"
+                        + "                \"email\":{\"type\":\"string\",\"format\":\"email\"}"
+=======
+<<<<<<< HEAD
+                        + "                \"name\":{\"type\":\"string\"},"
+                        + "                \"email\":{\"type\":\"string\",\"format\":\"email\"}"
+=======
+                        + "                \"name\":{\"type\":\"string\",\"example\":\"Alice\"},"
+                        + "                \"email\":{\"type\":\"string\",\"example\":\"alice@example.com\"}"
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
                         + "              }"
                         + "            }"
                         + "          }"
@@ -138,6 +258,25 @@ class OpenApiExtractorTest {
         JsonNode apis = extractor.extractAsNode(spec);
 
         assertThat(apis).hasSize(1);
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
         JsonNode body = apis.get(0).get("requestBody");
         assertThat(body).isNotNull();
         assertThat(body.get("required").asBoolean()).isTrue();
@@ -149,6 +288,29 @@ class OpenApiExtractorTest {
         assertThat(fields.get(0).get("type").asText()).isEqualTo("string");
         assertThat(fields.get(1).get("path").asText()).isEqualTo("email");
         assertThat(fields.get(1).get("type").asText()).isEqualTo("string(email)");
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+        JsonNode params = apis.get(0).get("parameters");
+        assertThat(params.get("name").asText()).isEqualTo("Alice");
+        assertThat(params.get("email").asText()).isEqualTo("alice@example.com");
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
     }
 
     @Test
@@ -161,8 +323,43 @@ class OpenApiExtractorTest {
                         + "    \"User\":{"
                         + "      \"type\":\"object\","
                         + "      \"properties\":{"
+<<<<<<< HEAD
                         + "        \"id\":{\"type\":\"integer\"},"
                         + "        \"name\":{\"type\":\"string\"}"
+=======
+<<<<<<< HEAD
+                        + "        \"id\":{\"type\":\"integer\"},"
+                        + "        \"name\":{\"type\":\"string\"}"
+=======
+<<<<<<< HEAD
+                        + "        \"id\":{\"type\":\"integer\"},"
+                        + "        \"name\":{\"type\":\"string\"}"
+=======
+<<<<<<< HEAD
+                        + "        \"id\":{\"type\":\"integer\"},"
+                        + "        \"name\":{\"type\":\"string\"}"
+=======
+<<<<<<< HEAD
+                        + "        \"id\":{\"type\":\"integer\"},"
+                        + "        \"name\":{\"type\":\"string\"}"
+=======
+<<<<<<< HEAD
+                        + "        \"id\":{\"type\":\"integer\"},"
+                        + "        \"name\":{\"type\":\"string\"}"
+=======
+<<<<<<< HEAD
+                        + "        \"id\":{\"type\":\"integer\"},"
+                        + "        \"name\":{\"type\":\"string\"}"
+=======
+                        + "        \"id\":{\"type\":\"integer\",\"example\":42},"
+                        + "        \"name\":{\"type\":\"string\",\"example\":\"Bob\"}"
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
                         + "      }"
                         + "    }"
                         + "  }"
@@ -181,11 +378,51 @@ class OpenApiExtractorTest {
         JsonNode apis = extractor.extractAsNode(spec);
 
         assertThat(apis).hasSize(1);
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
         JsonNode params = apis.get(0).get("params");
         assertThat(params).isNotNull();
         assertThat(params.get(0).get("name").asText()).isEqualTo("id");
         assertThat(params.get(0).get("type").asText()).isEqualTo("integer");
         assertThat(params.get(0).get("required").asBoolean()).isTrue();
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+        assertThat(apis.get(0).get("parameters").get("id").asInt()).isEqualTo(0);
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
     }
 
     @Test
@@ -204,8 +441,43 @@ class OpenApiExtractorTest {
                         + "              \"schema\":{"
                         + "                \"type\":\"object\","
                         + "                \"properties\":{"
+<<<<<<< HEAD
                         + "                  \"admin\":{\"type\":\"boolean\"},"
                         + "                  \"email\":{\"type\":\"string\"}"
+=======
+<<<<<<< HEAD
+                        + "                  \"admin\":{\"type\":\"boolean\"},"
+                        + "                  \"email\":{\"type\":\"string\"}"
+=======
+<<<<<<< HEAD
+                        + "                  \"admin\":{\"type\":\"boolean\"},"
+                        + "                  \"email\":{\"type\":\"string\"}"
+=======
+<<<<<<< HEAD
+                        + "                  \"admin\":{\"type\":\"boolean\"},"
+                        + "                  \"email\":{\"type\":\"string\"}"
+=======
+<<<<<<< HEAD
+                        + "                  \"admin\":{\"type\":\"boolean\"},"
+                        + "                  \"email\":{\"type\":\"string\"}"
+=======
+<<<<<<< HEAD
+                        + "                  \"admin\":{\"type\":\"boolean\"},"
+                        + "                  \"email\":{\"type\":\"string\"}"
+=======
+<<<<<<< HEAD
+                        + "                  \"admin\":{\"type\":\"boolean\"},"
+                        + "                  \"email\":{\"type\":\"string\"}"
+=======
+                        + "                  \"admin\":{\"type\":\"boolean\",\"example\":false},"
+                        + "                  \"email\":{\"type\":\"string\",\"example\":\"user@test.com\"}"
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
                         + "                }"
                         + "              }"
                         + "            }"
@@ -220,6 +492,25 @@ class OpenApiExtractorTest {
         JsonNode apis = extractor.extractAsNode(spec);
 
         assertThat(apis).hasSize(1);
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
         JsonNode responseBody = apis.get(0).get("responseBody");
         assertThat(responseBody).isNotNull();
         assertThat(responseBody.isArray()).isTrue();
@@ -232,6 +523,29 @@ class OpenApiExtractorTest {
         assertThat(fields200.get(0).get("type").asText()).isEqualTo("boolean");
         assertThat(fields200.get(1).get("path").asText()).isEqualTo("email");
         assertThat(fields200.get(1).get("type").asText()).isEqualTo("string");
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+        JsonNode params = apis.get(0).get("parameters");
+        assertThat(params.get("admin").asBoolean()).isFalse();
+        assertThat(params.get("email").asText()).isEqualTo("user@test.com");
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
     }
 
     @Test
@@ -241,14 +555,70 @@ class OpenApiExtractorTest {
                         + "\"openapi\":\"3.0.0\","
                         + "\"paths\":{"
                         + "  \"/items\":{"
+<<<<<<< HEAD
                         + "    \"get\":{\"responses\":{}}," // no params -> no params array
+=======
+<<<<<<< HEAD
+                        + "    \"get\":{\"responses\":{}}," // no params -> no params array
+=======
+<<<<<<< HEAD
+                        + "    \"get\":{\"responses\":{}}," // no params -> no params array
+=======
+<<<<<<< HEAD
+                        + "    \"get\":{\"responses\":{}}," // no params -> no params array
+=======
+<<<<<<< HEAD
+                        + "    \"get\":{\"responses\":{}}," // no params -> no params array
+=======
+<<<<<<< HEAD
+                        + "    \"get\":{\"responses\":{}}," // no params -> no params array
+=======
+<<<<<<< HEAD
+                        + "    \"get\":{\"responses\":{}}," // no params -> no params array
+=======
+                        + "    \"get\":{\"responses\":{}}," // no params -> empty params
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
                         + "    \"post\":{"
                         + "      \"requestBody\":{"
                         + "        \"content\":{"
                         + "          \"application/json\":{"
                         + "            \"schema\":{"
                         + "              \"type\":\"object\","
+<<<<<<< HEAD
                         + "              \"properties\":{\"title\":{\"type\":\"string\"}}"
+=======
+<<<<<<< HEAD
+                        + "              \"properties\":{\"title\":{\"type\":\"string\"}}"
+=======
+<<<<<<< HEAD
+                        + "              \"properties\":{\"title\":{\"type\":\"string\"}}"
+=======
+<<<<<<< HEAD
+                        + "              \"properties\":{\"title\":{\"type\":\"string\"}}"
+=======
+<<<<<<< HEAD
+                        + "              \"properties\":{\"title\":{\"type\":\"string\"}}"
+=======
+<<<<<<< HEAD
+                        + "              \"properties\":{\"title\":{\"type\":\"string\"}}"
+=======
+<<<<<<< HEAD
+                        + "              \"properties\":{\"title\":{\"type\":\"string\"}}"
+=======
+                        + "              \"properties\":{\"title\":{\"type\":\"string\",\"example\":\"X\"}}"
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
                         + "            }"
                         + "          }"
                         + "        }"
@@ -263,6 +633,25 @@ class OpenApiExtractorTest {
         assertThat(apis.size()).isEqualTo(2);
         assertThat(apis.get(0).get("method").asText()).isEqualTo("GET");
         assertThat(apis.get(1).get("method").asText()).isEqualTo("POST");
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
         JsonNode fields = apis.get(1).get("requestBody").get("fields");
         assertThat(fields.isArray()).isTrue();
         assertThat(fields.size()).isEqualTo(1);
@@ -272,6 +661,31 @@ class OpenApiExtractorTest {
 
     @Test
     void shouldExtractEnumInTypeString() throws Exception {
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+        assertThat(apis.get(1).get("parameters").get("title").asText()).isEqualTo("X");
+    }
+
+    @Test
+    void shouldExtractEnumFirstValue() throws Exception {
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
         String spec =
                 "{"
                         + "\"openapi\":\"3.0.0\","
@@ -288,8 +702,42 @@ class OpenApiExtractorTest {
 
         JsonNode apis = extractor.extractAsNode(spec);
 
+<<<<<<< HEAD
         assertThat(apis.get(0).get("params").get(0).get("type").asText())
                 .isEqualTo("string[enum:active,inactive]");
+=======
+<<<<<<< HEAD
+        assertThat(apis.get(0).get("params").get(0).get("type").asText())
+                .isEqualTo("string[enum:active,inactive]");
+=======
+<<<<<<< HEAD
+        assertThat(apis.get(0).get("params").get(0).get("type").asText())
+                .isEqualTo("string[enum:active,inactive]");
+=======
+<<<<<<< HEAD
+        assertThat(apis.get(0).get("params").get(0).get("type").asText())
+                .isEqualTo("string[enum:active,inactive]");
+=======
+<<<<<<< HEAD
+        assertThat(apis.get(0).get("params").get(0).get("type").asText())
+                .isEqualTo("string[enum:active,inactive]");
+=======
+<<<<<<< HEAD
+        assertThat(apis.get(0).get("params").get(0).get("type").asText())
+                .isEqualTo("string[enum:active,inactive]");
+=======
+<<<<<<< HEAD
+        assertThat(apis.get(0).get("params").get(0).get("type").asText())
+                .isEqualTo("string[enum:active,inactive]");
+=======
+        assertThat(apis.get(0).get("parameters").get("status").asText()).isEqualTo("active");
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
     }
 
     @Test
@@ -300,7 +748,35 @@ class OpenApiExtractorTest {
                         + "\"paths\":{"
                         + "  \"/items\":{"
                         + "    \"parameters\":["
+<<<<<<< HEAD
                         + "      {\"name\":\"apiKey\",\"in\":\"header\",\"required\":true,\"schema\":{\"type\":\"string\"}}"
+=======
+<<<<<<< HEAD
+                        + "      {\"name\":\"apiKey\",\"in\":\"header\",\"required\":true,\"schema\":{\"type\":\"string\"}}"
+=======
+<<<<<<< HEAD
+                        + "      {\"name\":\"apiKey\",\"in\":\"header\",\"required\":true,\"schema\":{\"type\":\"string\"}}"
+=======
+<<<<<<< HEAD
+                        + "      {\"name\":\"apiKey\",\"in\":\"header\",\"required\":true,\"schema\":{\"type\":\"string\"}}"
+=======
+<<<<<<< HEAD
+                        + "      {\"name\":\"apiKey\",\"in\":\"header\",\"required\":true,\"schema\":{\"type\":\"string\"}}"
+=======
+<<<<<<< HEAD
+                        + "      {\"name\":\"apiKey\",\"in\":\"header\",\"required\":true,\"schema\":{\"type\":\"string\"}}"
+=======
+<<<<<<< HEAD
+                        + "      {\"name\":\"apiKey\",\"in\":\"header\",\"required\":true,\"schema\":{\"type\":\"string\"}}"
+=======
+                        + "      {\"name\":\"apiKey\",\"in\":\"header\",\"schema\":{\"type\":\"string\",\"example\":\"abc123\"}}"
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
                         + "    ],"
                         + "    \"get\":{}"
                         + "  }"
@@ -310,6 +786,25 @@ class OpenApiExtractorTest {
         JsonNode apis = extractor.extractAsNode(spec);
 
         assertThat(apis.size()).isEqualTo(1);
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
         JsonNode params = apis.get(0).get("params");
         assertThat(params).isNotNull();
         assertThat(params.size()).isEqualTo(1);
@@ -317,6 +812,27 @@ class OpenApiExtractorTest {
         assertThat(params.get(0).get("in").asText()).isEqualTo("header");
         assertThat(params.get(0).get("type").asText()).isEqualTo("string");
         assertThat(params.get(0).get("required").asBoolean()).isTrue();
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+        assertThat(apis.get(0).get("parameters").get("apiKey").asText()).isEqualTo("abc123");
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
     }
 
     @Test
@@ -342,7 +858,35 @@ class OpenApiExtractorTest {
                         + "                \"config\":{"
                         + "                  \"type\":\"object\","
                         + "                  \"properties\":{"
+<<<<<<< HEAD
                         + "                    \"debug\":{\"type\":\"boolean\"}"
+=======
+<<<<<<< HEAD
+                        + "                    \"debug\":{\"type\":\"boolean\"}"
+=======
+<<<<<<< HEAD
+                        + "                    \"debug\":{\"type\":\"boolean\"}"
+=======
+<<<<<<< HEAD
+                        + "                    \"debug\":{\"type\":\"boolean\"}"
+=======
+<<<<<<< HEAD
+                        + "                    \"debug\":{\"type\":\"boolean\"}"
+=======
+<<<<<<< HEAD
+                        + "                    \"debug\":{\"type\":\"boolean\"}"
+=======
+<<<<<<< HEAD
+                        + "                    \"debug\":{\"type\":\"boolean\"}"
+=======
+                        + "                    \"debug\":{\"type\":\"boolean\",\"example\":true}"
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
                         + "                  }"
                         + "                }"
                         + "              }"
@@ -357,11 +901,51 @@ class OpenApiExtractorTest {
 
         JsonNode apis = extractor.extractAsNode(spec);
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
         JsonNode fields = apis.get(0).get("requestBody").get("fields");
         assertThat(fields.isArray()).isTrue();
         assertThat(fields.size()).isEqualTo(1);
         assertThat(fields.get(0).get("path").asText()).isEqualTo("config.debug");
         assertThat(fields.get(0).get("type").asText()).isEqualTo("boolean");
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+        assertThat(apis.get(0).get("parameters").get("config").get("debug").asBoolean()).isTrue();
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
     }
 
     @Test
@@ -373,7 +957,35 @@ class OpenApiExtractorTest {
                         + "  \"/tags\":{"
                         + "    \"get\":{"
                         + "      \"parameters\":["
+<<<<<<< HEAD
                         + "        {\"name\":\"q\",\"in\":\"query\",\"schema\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}}"
+=======
+<<<<<<< HEAD
+                        + "        {\"name\":\"q\",\"in\":\"query\",\"schema\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}}"
+=======
+<<<<<<< HEAD
+                        + "        {\"name\":\"q\",\"in\":\"query\",\"schema\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}}"
+=======
+<<<<<<< HEAD
+                        + "        {\"name\":\"q\",\"in\":\"query\",\"schema\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}}"
+=======
+<<<<<<< HEAD
+                        + "        {\"name\":\"q\",\"in\":\"query\",\"schema\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}}"
+=======
+<<<<<<< HEAD
+                        + "        {\"name\":\"q\",\"in\":\"query\",\"schema\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}}"
+=======
+<<<<<<< HEAD
+                        + "        {\"name\":\"q\",\"in\":\"query\",\"schema\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}}"
+=======
+                        + "        {\"name\":\"q\",\"in\":\"query\",\"schema\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"example\":\"test\"}}}"
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
                         + "      ]"
                         + "    }"
                         + "  }"
@@ -382,8 +994,44 @@ class OpenApiExtractorTest {
 
         JsonNode apis = extractor.extractAsNode(spec);
 
+<<<<<<< HEAD
         JsonNode typeValue = apis.get(0).get("params").get(0).get("type");
         assertThat(typeValue.asText()).isEqualTo("[string]");
+=======
+<<<<<<< HEAD
+        JsonNode typeValue = apis.get(0).get("params").get(0).get("type");
+        assertThat(typeValue.asText()).isEqualTo("[string]");
+=======
+<<<<<<< HEAD
+        JsonNode typeValue = apis.get(0).get("params").get(0).get("type");
+        assertThat(typeValue.asText()).isEqualTo("[string]");
+=======
+<<<<<<< HEAD
+        JsonNode typeValue = apis.get(0).get("params").get(0).get("type");
+        assertThat(typeValue.asText()).isEqualTo("[string]");
+=======
+<<<<<<< HEAD
+        JsonNode typeValue = apis.get(0).get("params").get(0).get("type");
+        assertThat(typeValue.asText()).isEqualTo("[string]");
+=======
+<<<<<<< HEAD
+        JsonNode typeValue = apis.get(0).get("params").get(0).get("type");
+        assertThat(typeValue.asText()).isEqualTo("[string]");
+=======
+<<<<<<< HEAD
+        JsonNode typeValue = apis.get(0).get("params").get(0).get("type");
+        assertThat(typeValue.asText()).isEqualTo("[string]");
+=======
+        JsonNode qValue = apis.get(0).get("parameters").get("q");
+        assertThat(qValue.isArray()).isTrue();
+        assertThat(qValue.get(0).asText()).isEqualTo("test");
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
     }
 
     @Test
@@ -403,11 +1051,54 @@ class OpenApiExtractorTest {
         JsonNode parsed = mapper.readTree(result);
         assertThat(parsed.isArray()).isTrue();
         assertThat(parsed.get(0).get("path").asText()).isEqualTo("/ping");
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
         assertThat(parsed.get(0).get("method").asText()).isEqualTo("GET");
     }
 
     @Test
     void shouldUseCompactTypeWhenNoExample() throws Exception {
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+    }
+
+    @Test
+    void shouldUseDefaultTypeValuesWhenNoExample() throws Exception {
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
         String spec =
                 "{"
                         + "\"openapi\":\"3.0.0\","
@@ -424,11 +1115,55 @@ class OpenApiExtractorTest {
 
         JsonNode apis = extractor.extractAsNode(spec);
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
         assertThat(apis.get(0).get("params").get(0).get("type").asText()).isEqualTo("string");
     }
 
     @Test
     void shouldExtractDescriptionFromParam() throws Exception {
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+        assertThat(apis.get(0).get("parameters").get("q").asText()).isEqualTo("string");
+    }
+
+    @Test
+    void shouldUseDefaultValueWhenProvided() throws Exception {
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
         String spec =
                 "{"
                         + "\"openapi\":\"3.0.0\","
@@ -436,7 +1171,35 @@ class OpenApiExtractorTest {
                         + "  \"/test\":{"
                         + "    \"get\":{"
                         + "      \"parameters\":["
+<<<<<<< HEAD
                         + "        {\"name\":\"q\",\"in\":\"query\",\"description\":\"Search query\",\"schema\":{\"type\":\"string\"}}"
+=======
+<<<<<<< HEAD
+                        + "        {\"name\":\"q\",\"in\":\"query\",\"description\":\"Search query\",\"schema\":{\"type\":\"string\"}}"
+=======
+<<<<<<< HEAD
+                        + "        {\"name\":\"q\",\"in\":\"query\",\"description\":\"Search query\",\"schema\":{\"type\":\"string\"}}"
+=======
+<<<<<<< HEAD
+                        + "        {\"name\":\"q\",\"in\":\"query\",\"description\":\"Search query\",\"schema\":{\"type\":\"string\"}}"
+=======
+<<<<<<< HEAD
+                        + "        {\"name\":\"q\",\"in\":\"query\",\"description\":\"Search query\",\"schema\":{\"type\":\"string\"}}"
+=======
+<<<<<<< HEAD
+                        + "        {\"name\":\"q\",\"in\":\"query\",\"description\":\"Search query\",\"schema\":{\"type\":\"string\"}}"
+=======
+<<<<<<< HEAD
+                        + "        {\"name\":\"q\",\"in\":\"query\",\"description\":\"Search query\",\"schema\":{\"type\":\"string\"}}"
+=======
+                        + "        {\"name\":\"page\",\"in\":\"query\",\"schema\":{\"type\":\"integer\",\"default\":1}}"
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
                         + "      ]"
                         + "    }"
                         + "  }"
@@ -445,6 +1208,25 @@ class OpenApiExtractorTest {
 
         JsonNode apis = extractor.extractAsNode(spec);
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
         assertThat(apis.get(0).get("params").get(0).get("description").asText())
                 .isEqualTo("Search query");
     }
@@ -571,6 +1353,13 @@ class OpenApiExtractorTest {
     }
 
     @Test
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
     void shouldHandleSwagger2ResponseSchema() throws Exception {
         // Swagger 2.0 puts the schema directly on the response, not under content/<mediaType>
         // (OpenAPI 3.x shape); this must still be flattened into responseBody fields.
@@ -643,6 +1432,14 @@ class OpenApiExtractorTest {
     }
 
     @Test
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
     void shouldExtractAuthFromOperation() throws Exception {
         String spec =
                 "{"
@@ -850,6 +1647,7 @@ class OpenApiExtractorTest {
         assertThat(auth.get(0).asText()).isEqualTo("apiKey");
         assertThat(auth.get(1).asText()).isEqualTo("basic");
         assertThat(auth.get(2).asText()).isEqualTo("oauth2");
+<<<<<<< HEAD
     }
 
     @Test
@@ -889,5 +1687,25 @@ class OpenApiExtractorTest {
         fields.forEach(f -> types.put(f.get("path").asText(), f.get("type").asText()));
         assertThat(types).containsEntry("is_private", "boolean").containsEntry("name", "string");
         assertThat(types.get("tags")).startsWith("[string");
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+        assertThat(apis.get(0).get("parameters").get("page").asInt()).isEqualTo(1);
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
     }
 }
