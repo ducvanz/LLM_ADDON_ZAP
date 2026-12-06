@@ -36,8 +36,10 @@ public final class TokenLocator {
 
     private static final ObjectMapper MAPPER = new ObjectMapper();
 
+    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     private TokenLocator() {}
 
+    // Chức năng: Tìm dữ liệu hoặc bằng chứng thỏa điều kiện.
     /**
      * Returns the dot-path (e.g. {@code data.token}) of the most likely token field in the sample
      * JSON, or {@link #DEFAULT_PATHS} when the sample is empty or no candidate is found.
@@ -60,6 +62,7 @@ public final class TokenLocator {
         return byShape != null ? byShape : DEFAULT_PATHS;
     }
 
+    // Chức năng: Xử lý bước search trong lớp TokenLocator.
     /**
      * Depth-first search for a token. When {@code byName} is true, matches fields whose name looks
      * like a token holder; otherwise matches string values that look like a JWT or long opaque
@@ -94,6 +97,7 @@ public final class TokenLocator {
         return null;
     }
 
+    // Chức năng: Kiểm tra trạng thái TokenName.
     private static boolean isTokenName(String name) {
         String lower = name.toLowerCase(Locale.ROOT);
         return lower.equals("token")
@@ -107,6 +111,7 @@ public final class TokenLocator {
                 || lower.endsWith("accessjwt");
     }
 
+    // Chức năng: Xử lý bước looksLikeToken trong lớp TokenLocator.
     private static boolean looksLikeToken(String value) {
         if (value == null) {
             return false;

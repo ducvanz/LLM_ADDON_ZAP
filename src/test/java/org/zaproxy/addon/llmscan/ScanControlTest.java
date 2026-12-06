@@ -30,6 +30,7 @@ import org.junit.jupiter.api.Test;
 
 class ScanControlTest {
 
+    // Chức năng: Kiểm tra điều kiện shouldResumePausedWorkWhenPauseIsToggledOff.
     @Test
     void shouldResumePausedWorkWhenPauseIsToggledOff() throws Exception {
         ScanControl control = new ScanControl();
@@ -56,6 +57,7 @@ class ScanControlTest {
         }
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldStopPausedWorkWithoutResumingIt.
     @Test
     void shouldStopPausedWorkWithoutResumingIt() throws Exception {
         ScanControl control = new ScanControl();

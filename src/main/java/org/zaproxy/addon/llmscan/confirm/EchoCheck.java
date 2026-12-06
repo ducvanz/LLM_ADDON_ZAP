@@ -1,4 +1,22 @@
-
+/*
+ * Zed Attack Proxy (ZAP) and its related class files.
+ *
+ * ZAP is an HTTP/HTTPS proxy for assessing web application security.
+ *
+ * Copyright 2026 The ZAP Development Team
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package org.zaproxy.addon.llmscan.confirm;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -11,20 +29,23 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
-
 public final class EchoCheck {
 
     private static final ObjectMapper MAPPER = new ObjectMapper();
 
+    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     private EchoCheck() {}
 
+    // Chức năng: Xử lý bước Step trong lớp EchoCheck.
     /** One executed request with the response it received. */
     public record Step(String method, String url, String body, int status, String responseBody) {}
 
+    // Chức năng: Xử lý bước Finding trong lớp EchoCheck.
     /** The injected property and where it was written and read back. */
     public record Finding(
             int writeIndex, int readIndex, String property, String value, Step write, Step read) {}
 
+    // Chức năng: Tìm dữ liệu hoặc bằng chứng thỏa điều kiện.
     /**
      * @param steps the executed steps of one scenario, in order
      * @param knownGood lower-case names of properties that ordinary (non-attack) writes sent
@@ -78,6 +99,7 @@ public final class EchoCheck {
         return Optional.empty();
     }
 
+    // Chức năng: Kiểm tra response có lặp lại giá trị property được gửi hay không.
     /**
      * Whether {@code responseBody} contains {@code name} (case-insensitive, up to 3 levels deep)
      * holding exactly {@code value} - the same structural check {@link #find} uses to confirm a
@@ -89,6 +111,7 @@ public final class EchoCheck {
         return response != null && containsProperty(response, name, value, Set.of(), false, 0);
     }
 
+    // Chức năng: Xử lý bước OverwriteFinding trong lớp EchoCheck.
     /** A second write that reused an earlier write's id and overwrote its content. */
     public record OverwriteFinding(
             int firstWriteIndex,
@@ -100,6 +123,7 @@ public final class EchoCheck {
             Step secondWrite,
             Step read) {}
 
+    // Chức năng: Tìm dữ liệu hoặc bằng chứng thỏa điều kiện.
     /**
      * Two independent writes that both claim the same client-chosen {@code id}, where a later read
      * shows the SECOND write's data: nothing enforced that the id was unique or owned by whoever
@@ -168,6 +192,7 @@ public final class EchoCheck {
         return Optional.empty();
     }
 
+    // Chức năng: Đọc giá trị text của field trong JSON object.
     private static String textField(JsonNode object, String name) {
         for (var entry : object.properties()) {
             if (entry.getKey().equalsIgnoreCase(name) && entry.getValue().isTextual()) {
@@ -194,14 +219,17 @@ public final class EchoCheck {
         return null;
     }
 
+    // Chức năng: Kiểm tra trạng thái Write.
     private static boolean isWrite(String method) {
         return "POST".equals(method) || "PUT".equals(method) || "PATCH".equals(method);
     }
 
+    // Chức năng: Kiểm tra status code có thuộc nhóm thành công hay không.
     private static boolean ok(int status) {
         return status >= 200 && status < 300;
     }
 
+    // Chức năng: Kiểm tra trạng thái Meaningful.
     private static boolean isMeaningful(JsonNode value) {
         if (value == null || !value.isValueNode() || value.isNull()) {
             return false;
@@ -215,6 +243,7 @@ public final class EchoCheck {
         return !value.asText().isBlank();
     }
 
+    // Chức năng: Thu thập các giá trị định danh dùng để so sánh actor.
     /** Other string values the write sent: they identify the record that was just written. */
     private static Set<String> identityValues(JsonNode body, String injected) {
         Set<String> values = new HashSet<>();
@@ -229,6 +258,7 @@ public final class EchoCheck {
         return values;
     }
 
+    // Chức năng: Kiểm tra điều kiện containsProperty.
     /**
      * A match inside a list must belong to the record that was written (it shares another value the
      * write sent): otherwise another record that already holds the value, such as the seeded admin
@@ -269,6 +299,7 @@ public final class EchoCheck {
         return false;
     }
 
+    // Chức năng: So sánh các giá trị để xác định quan hệ giữa chúng.
     private static boolean sharesIdentity(JsonNode record, Set<String> identity) {
         for (JsonNode value : record) {
             if (value.isValueNode() && identity.contains(value.asText())) {
@@ -278,6 +309,7 @@ public final class EchoCheck {
         return false;
     }
 
+    // Chức năng: So sánh các giá trị để xác định quan hệ giữa chúng.
     /** Equal as text, or numerically (a server may echo the integer 5 back as 5.0). */
     private static boolean sameValue(String read, String sent) {
         if (read.equals(sent)) {
@@ -290,6 +322,7 @@ public final class EchoCheck {
         }
     }
 
+    // Chức năng: Phân tích dữ liệu đầu vào thành cấu trúc dữ liệu.
     private static JsonNode parse(String json) {
         if (json == null || json.isBlank()) {
             return null;

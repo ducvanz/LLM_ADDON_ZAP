@@ -31,19 +31,6 @@ import org.zaproxy.addon.llmscan.parser.TokenLocator;
 import org.zaproxy.addon.llmscan.parser.model.HttpRequestSpec;
 import org.zaproxy.addon.llmscan.parser.model.RequestSequence;
 
-/**
- * Applies the optional pre-scan {@link AuthConfig} to a {@link BaselineProbe} so protected
- * endpoints can be scanned. Supports the widest range of schemes:
- *
- * <ul>
- *   <li>{@link AuthConfig.Mode#HEADER}: seeds every user-provided header (API key, Bearer token or
- *       a full {@code Cookie} line) on every request;
- *   <li>{@link AuthConfig.Mode#LOGIN}: runs the login {@code curl} once and establishes the session
- *       from whichever the server uses &mdash; {@code Set-Cookie} (cookie auth) and/or a token in
- *       the response body (bearer auth) &mdash; while carrying over the login's own non-standard
- *       headers (e.g. {@code x-request-from}) so every later request is accepted.
- * </ul>
- */
 public final class Authenticator {
 
     /** Standard browser/request headers that must not be replayed as session headers. */
@@ -52,8 +39,10 @@ public final class Authenticator {
                     "(?i)accept|accept-language|accept-encoding|connection|content-type"
                             + "|content-length|host|origin|referer|user-agent|cookie|sec-.*");
 
+    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     private Authenticator() {}
 
+    // Chức năng: Áp dụng xác thực bằng header hoặc chạy login curl rồi seed session cho scan.
     /** Returns a one-line memo note to add to the shared memo, or an empty string. */
     public static String apply(
             AuthConfig auth,

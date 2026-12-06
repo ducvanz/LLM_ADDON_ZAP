@@ -31,6 +31,7 @@ import org.zaproxy.addon.llmscan.parser.model.RequestSequence;
 
 class ScenarioAliasIsolatorTest {
 
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test step.
     private static HttpRequestSpec step(
             String url, Map<String, String> headers, Map<String, String> extract) {
         HttpRequestSpec spec = new HttpRequestSpec();
@@ -41,6 +42,7 @@ class ScenarioAliasIsolatorTest {
         return spec;
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldRenameASharedAliasExtractedByTheScenarioAndItsLaterUses.
     @Test
     void shouldRenameASharedAliasExtractedByTheScenarioAndItsLaterUses() {
         HttpRequestSpec before =
@@ -67,6 +69,7 @@ class ScenarioAliasIsolatorTest {
         assertThat(after.getMatching()).isEqualTo("check {{auth_token_423687}} user");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldLeaveASequenceThatOnlyUsesTheSharedSessionUntouched.
     @Test
     void shouldLeaveASequenceThatOnlyUsesTheSharedSessionUntouched() {
         HttpRequestSpec read =

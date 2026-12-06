@@ -29,6 +29,7 @@ import org.junit.jupiter.api.Test;
 
 class RotatingLlmClientRetryTest {
 
+    // Chức năng: Tạo cấu hình LLM dùng trong test.
     private static LlmApiConfig config(String name) {
         LlmApiConfig c = new LlmApiConfig();
         c.setEndpoint("http://" + name);
@@ -37,10 +38,12 @@ class RotatingLlmClientRetryTest {
         return c;
     }
 
+    // Chức năng: Tạo request LLM mẫu dùng trong test.
     private static LlmRequest request() {
         return LlmRequest.builder().userPrompt("hi").build();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldFailOverToOtherApiOnRateLimit.
     @Test
     void shouldFailOverToOtherApiOnRateLimit() throws Exception {
         List<String> used = new ArrayList<>();
@@ -64,6 +67,7 @@ class RotatingLlmClientRetryTest {
         assertThat(sleeps).isEmpty();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldWaitForServerHintWhenAllApisAreLimited.
     @Test
     void shouldWaitForServerHintWhenAllApisAreLimited() throws Exception {
         AtomicInteger calls = new AtomicInteger();
@@ -86,6 +90,7 @@ class RotatingLlmClientRetryTest {
         assertThat(sleeps.get(0)).isBetween(3000L, 5000L);
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldNotRetryAuthErrorsAndShouldFailFastOnLongQuotaWaits.
     @Test
     void shouldNotRetryAuthErrorsAndShouldFailFastOnLongQuotaWaits() {
         RotatingLlmClient auth =
@@ -110,6 +115,7 @@ class RotatingLlmClientRetryTest {
         assertThat(sleeps).isEmpty();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldParseRetryHints.
     @Test
     void shouldParseRetryHints() {
         assertThat(
@@ -124,6 +130,7 @@ class RotatingLlmClientRetryTest {
         assertThat(OpenAiCompatibleClient.parseRetryAfterMillis(null, "nothing")).isEqualTo(-1);
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldPauseFiveToTenSecondsBetweenCalls.
     @Test
     void shouldPauseFiveToTenSecondsBetweenCalls() throws Exception {
         RotatingLlmClient client = new RotatingLlmClient(List.of(config("a")), req -> "ok");

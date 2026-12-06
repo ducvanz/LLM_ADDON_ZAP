@@ -34,6 +34,7 @@ import org.zaproxy.addon.llmscan.parser.OpenApiExtractor;
 /** Targets handed to each BOLA attack call come from the spec, untested first. */
 class BolaRoundFactsTest {
 
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test knowledge.
     private static ScanKnowledge knowledge(String file) throws Exception {
         Path path = Path.of("simulator", file);
         assumeTrue(Files.exists(path));
@@ -42,10 +43,12 @@ class BolaRoundFactsTest {
         return k;
     }
 
+    // Chức năng: Tạo OpenAPI/spec mẫu dùng trong test.
     private static String spec(String file) throws Exception {
         return new OpenApiExtractor().extract(Files.readString(Path.of("simulator", file)));
     }
 
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test ownedObjectWithCreateComesFirst.
     @Test
     void ownedObjectWithCreateComesFirst() throws Exception {
         String focus =
@@ -59,6 +62,7 @@ class BolaRoundFactsTest {
         assertTrue(focus.contains("scenario 1: GET /books/v1/{book_title}"), focus);
     }
 
+    // Chức năng: Kiểm tra hành vi được kiểm thử bởi hàm testedTargetsMakeRoomForOthers.
     @Test
     void testedTargetsMakeRoomForOthers() throws Exception {
         Set<String> tested = new LinkedHashSet<>(Set.of("GET /books/v1/{book_title}"));
@@ -70,6 +74,7 @@ class BolaRoundFactsTest {
         assertTrue(!focus.contains("scenario 1: GET /books/v1/{book_title}"), focus);
     }
 
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test libraryTargetsTheUserObjectNotThePublicCatalogue.
     @Test
     void libraryTargetsTheUserObjectNotThePublicCatalogue() throws Exception {
         String focus =
@@ -80,6 +85,7 @@ class BolaRoundFactsTest {
         assertTrue(!focus.contains("/books/{id}"), focus);
     }
 
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test noTargetsWithoutAModel.
     @Test
     void noTargetsWithoutAModel() {
         assertEquals("", BolaRoundFacts.focus(null, Set.of(), "[]", 1, 2));

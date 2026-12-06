@@ -56,8 +56,10 @@ public final class LlmEnvFile {
 
     private static final Logger LOGGER = LogManager.getLogger(LlmEnvFile.class);
 
+    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     private LlmEnvFile() {}
 
+    // Chức năng: Nạp hoặc lưu cấu hình, dữ liệu.
     /** Tìm và đọc file env ở các vị trí mặc định; rỗng nếu không có file hoặc không có API nào. */
     public static List<LlmApiConfig> loadDefault() {
         return candidates()
@@ -67,6 +69,7 @@ public final class LlmEnvFile {
                 .orElseGet(List::of);
     }
 
+    // Chức năng: Kiểm tra khả năng didates.
     static Stream<Path> candidates() {
         String override =
                 Optional.ofNullable(System.getenv(PATH_PROPERTY))
@@ -83,6 +86,7 @@ public final class LlmEnvFile {
                         Path.of(System.getProperty("user.home"), ".ZAP", FILE_NAME)));
     }
 
+    // Chức năng: Nạp hoặc lưu cấu hình, dữ liệu.
     static List<LlmApiConfig> load(Path file) {
         try {
             return parse(Files.readAllLines(file));
@@ -92,6 +96,7 @@ public final class LlmEnvFile {
         }
     }
 
+    // Chức năng: Phân tích dữ liệu đầu vào thành cấu trúc dữ liệu.
     static List<LlmApiConfig> parse(List<String> lines) {
         String endpoint = "";
         String model = "";

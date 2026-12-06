@@ -60,11 +60,13 @@ public final class BolaModel {
             this.label = label;
         }
 
+        // Chức năng: Xác định mức ưu tiên hoặc nhãn phân loại.
         public String label() {
             return label;
         }
     }
 
+    // Chức năng: Xử lý bước Classification trong lớp BolaModel.
     /** A label and the reason for it, for alert text and logs. */
     public record Classification(Kind kind, String reason) {}
 
@@ -81,29 +83,35 @@ public final class BolaModel {
             this.itemPath = itemPath;
         }
 
+        // Chức năng: Chuẩn bị hoặc xử lý dữ liệu cho bước sau.
         public String collection() {
             return collection;
         }
 
+        // Chức năng: Trả về path của resource trong mô hình BOLA.
         public String itemPath() {
             return itemPath;
         }
 
+        // Chức năng: Tạo đối tượng hoặc dữ liệu cho bước tiếp theo.
         /** The POST on the collection, or {@code null}. */
         public JsonNode createApi() {
             return createApi;
         }
 
+        // Chức năng: Trả về operation API gắn với resource trong mô hình BOLA.
         /** The operation of the given method on the item path, or {@code null}. */
         public JsonNode itemApi(String method) {
             return itemApis.get(method);
         }
 
+        // Chức năng: Trả về các field được phân loại trong mô hình.
         /** Lower-case field names known from the request and response schemas. */
         public Set<String> fields() {
             return fields;
         }
 
+        // Chức năng: Kiểm tra trạng thái UserObject.
         /** The resource is the account itself (users, accounts, members...). */
         public boolean isUserObject() {
             for (String segment : collection.split("/")) {
@@ -114,21 +122,25 @@ public final class BolaModel {
             return fields.contains("username") || fields.contains("email");
         }
 
+        // Chức năng: Kiểm tra sự tồn tại OwnerField.
         /** A field links the object to a user. */
         public boolean hasOwnerField() {
             return fields.stream().anyMatch(f -> OWNER_FIELD.matcher(f).matches());
         }
 
+        // Chức năng: Kiểm tra trạng thái Owned.
         /** The object belongs to a user. */
         public boolean isOwned() {
             return isUserObject() || hasOwnerField();
         }
 
+        // Chức năng: Kiểm tra hành vi ownershipKnown theo trường hợp được đặt tên.
         /** Whether the spec says enough about the object to claim it has no owner. */
         public boolean ownershipKnown() {
             return isOwned() || !fields.isEmpty();
         }
 
+        // Chức năng: Trả về field được xem là ID của resource.
         /** The name of the identifier field in a create response (usually {@code id}). */
         public String idField() {
             for (String candidate : List.of("id", "_id", "uuid")) {
@@ -162,10 +174,12 @@ public final class BolaModel {
     /** "METHOD /path/{param}" of every non-authentication operation addressed by an identifier. */
     private final List<String> objectOperations = new ArrayList<>();
 
+    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     private BolaModel(boolean identity) {
         this.identity = identity;
     }
 
+    // Chức năng: Tạo đối tượng từ dữ liệu đầu vào.
     /** Builds the model from the extracted API list; an unparsable list gives an empty model. */
     public static BolaModel from(String extractedApisJson) {
         JsonNode apis;
@@ -216,15 +230,18 @@ public final class BolaModel {
         return model;
     }
 
+    // Chức năng: Kiểm tra sự tồn tại Identity.
     /** The application can tell users apart (the spec has a login operation). */
     public boolean hasIdentity() {
         return identity;
     }
 
+    // Chức năng: Trả về danh sách resource được nhận diện.
     public List<Resource> resources() {
         return resources;
     }
 
+    // Chức năng: Phân loại operation hoặc field theo quy tắc BOLA.
     /**
      * Labels a request to an object, or returns the object-level default for a URL that matches no
      * resource of the spec.
@@ -287,6 +304,7 @@ public final class BolaModel {
                                 + (identity ? "" : " (the application also has no login)"));
     }
 
+    // Chức năng: Xử lý bước operationOf trong lớp BolaModel.
     /**
      * The spec operation ("METHOD /path/{param}") that a request addresses, or {@code null} when it
      * addresses no object by identifier.
@@ -306,6 +324,7 @@ public final class BolaModel {
         return best;
     }
 
+    // Chức năng: Xử lý bước untestedObjectOperations trong lớp BolaModel.
     /**
      * Object operations that can show an object-level failure (not a public read or a
      * function-level change) and that no scenario has verified yet, for the memo: steers the next
@@ -324,6 +343,7 @@ public final class BolaModel {
         return out;
     }
 
+    // Chức năng: Xử lý bước rankedObjectOperations trong lớp BolaModel.
     /**
      * Object operations in the order worth testing first, from the spec alone: objects that carry
      * an owner field and can be created come first (a user's private object), then user accounts,
@@ -338,6 +358,7 @@ public final class BolaModel {
         return ops;
     }
 
+    // Chức năng: Xử lý bước resourceRank trong lớp BolaModel.
     private int resourceRank(String op) {
         String method = op.substring(0, op.indexOf(' '));
         Resource r = resourceOf(op.substring(op.indexOf(' ') + 1));
@@ -353,6 +374,7 @@ public final class BolaModel {
         return 2;
     }
 
+    // Chức năng: Xử lý bước methodRank trong lớp BolaModel.
     private static int methodRank(String op) {
         return switch (op.substring(0, op.indexOf(' '))) {
             case "GET" -> 0;
@@ -362,6 +384,7 @@ public final class BolaModel {
         };
     }
 
+    // Chức năng: Xử lý bước resourceOf trong lớp BolaModel.
     /** The resource whose item path matches the URL, longest template first. */
     public Resource resourceOf(String url) {
         String path = pathOf(url);
@@ -375,6 +398,7 @@ public final class BolaModel {
         return best;
     }
 
+    // Chức năng: Tạo mô tả dạng văn bản cho dữ liệu hoặc trạng thái.
     /**
      * One line per resource for the LLM prompt, so it does not assume an owner that is not there.
      */
@@ -407,6 +431,7 @@ public final class BolaModel {
         return sb.toString();
     }
 
+    // Chức năng: Kiểm tra hành vi ownerEvidence theo trường hợp được đặt tên.
     private static String ownerEvidence(Resource r) {
         return r.isUserObject()
                 ? "it is the user account"
@@ -417,6 +442,7 @@ public final class BolaModel {
                                 .orElse("?");
     }
 
+    // Chức năng: Xử lý bước fieldsOf trong lớp BolaModel.
     /** Lower-case field names (last path segment) of the request body or of the 2xx responses. */
     static Set<String> fieldsOf(JsonNode api, String section) {
         Set<String> out = new LinkedHashSet<>();
@@ -448,10 +474,12 @@ public final class BolaModel {
         return out;
     }
 
+    // Chức năng: Kiểm tra trạng thái PathParam.
     private static boolean isPathParam(String segment) {
         return segment.startsWith("{") && segment.endsWith("}");
     }
 
+    // Chức năng: Xử lý bước pathOf trong lớp BolaModel.
     private static String pathOf(String url) {
         String path = url == null ? "" : url;
         int scheme = path.indexOf("://");
@@ -468,6 +496,7 @@ public final class BolaModel {
                 : path;
     }
 
+    // Chức năng: Kiểm tra dữ liệu hoặc bằng chứng theo quy tắc.
     private static boolean matches(String template, String path) {
         String[] t = template.split("/");
         String[] p = path.split("/");

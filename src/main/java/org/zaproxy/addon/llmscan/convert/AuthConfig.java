@@ -22,6 +22,7 @@ package org.zaproxy.addon.llmscan.convert;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+// Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
 /**
  * Optional authentication the user configures before a scan. Two mutually exclusive ways to obtain
  * a session:
@@ -44,14 +45,17 @@ public record AuthConfig(
         LOGIN
     }
 
+    // Chức năng: Tạo AuthConfig không bật xác thực.
     public static AuthConfig none() {
         return new AuthConfig(Mode.NONE, Map.of(), "", "");
     }
 
+    // Chức năng: Tạo AuthConfig dùng header xác thực.
     public static AuthConfig header(Map<String, String> headers) {
         return new AuthConfig(Mode.HEADER, headers == null ? Map.of() : headers, "", "");
     }
 
+    // Chức năng: Tạo AuthConfig dùng login curl và response mẫu.
     public static AuthConfig login(String curl, String sampleResponse) {
         return new AuthConfig(
                 Mode.LOGIN,
@@ -60,6 +64,7 @@ public record AuthConfig(
                 sampleResponse == null ? "" : sampleResponse.trim());
     }
 
+    // Chức năng: Phân tích nội dung header người dùng nhập để tạo AuthConfig.
     /**
      * Builds a HEADER config from free text, one {@code Name: Value} per line. Blank lines and
      * lines without a colon are ignored.
@@ -69,6 +74,7 @@ public record AuthConfig(
         return headers.isEmpty() ? none() : header(headers);
     }
 
+    // Chức năng: Tạo đối tượng từ dữ liệu đầu vào.
     /** Chooses the mode from whatever the user supplied (login takes precedence over headers). */
     public static AuthConfig from(String headerText, String loginCurl, String sampleResponse) {
         if (loginCurl != null && !loginCurl.isBlank()) {
@@ -77,6 +83,7 @@ public record AuthConfig(
         return fromHeaderText(headerText);
     }
 
+    // Chức năng: Kiểm tra trạng thái Enabled.
     public boolean isEnabled() {
         return mode != Mode.NONE;
     }

@@ -33,6 +33,7 @@ class ScanKnowledgeTest {
                     + "{\"method\":\"GET\",\"path\":\"/api/Other/{id}\",\"responseBody\":[{\"status\":\"200\","
                     + "\"fields\":[{\"path\":\"secret\"}]}]}]";
 
+    // Chức năng: Kiểm tra điều kiện shouldReportDeclaredFieldsThatLiveResponsesNeverReturn.
     @Test
     void shouldReportDeclaredFieldsThatLiveResponsesNeverReturn() {
         ScanKnowledge knowledge = new ScanKnowledge();
@@ -56,6 +57,7 @@ class ScanKnowledgeTest {
         assertThat(knowledge.getKnownGoodWrites()).containsExactly("name");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldReportPropertiesSentButAlwaysReturnedEmpty.
     @Test
     void shouldReportPropertiesSentButAlwaysReturnedEmpty() {
         ScanKnowledge knowledge = new ScanKnowledge();
@@ -81,6 +83,7 @@ class ScanKnowledgeTest {
         assertThat(text).doesNotContain("role");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldGenerateRunId.
     @Test
     void shouldGenerateRunId() {
         ScanKnowledge knowledge = new ScanKnowledge();
@@ -92,6 +95,7 @@ class ScanKnowledgeTest {
         }
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldRememberAcceptedAndRejectedAccountSteps.
     @Test
     void shouldRememberAcceptedAndRejectedAccountSteps() {
         ScanKnowledge knowledge = new ScanKnowledge();
@@ -123,6 +127,7 @@ class ScanKnowledgeTest {
         assertThat(text).doesNotContain("abcdefghijklmnop");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldSteerTowardsCategoriesNotInjectedYet.
     @Test
     void shouldSteerTowardsCategoriesNotInjectedYet() {
         ScanKnowledge knowledge = new ScanKnowledge();
@@ -139,6 +144,7 @@ class ScanKnowledgeTest {
         assertThat(text).doesNotContain("workflow state and flags x");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldSurfaceOpenEndedWriteEndpointsAsHighPriorityTargets.
     @Test
     void shouldSurfaceOpenEndedWriteEndpointsAsHighPriorityTargets() {
         ScanKnowledge knowledge = new ScanKnowledge();

@@ -72,8 +72,10 @@ public final class HistoryImporter {
 
     private static final Logger LOGGER = LogManager.getLogger(HistoryImporter.class);
 
+    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     private HistoryImporter() {}
 
+    // Chức năng: Đưa sequence vào ZAP History, chạy từng request và thu kết quả.
     /**
      * Imports a request sequence by executing each request sequentially, with a fresh cache per
      * sequence. Response data from earlier requests is available to later requests via {@code
@@ -86,6 +88,7 @@ public final class HistoryImporter {
         return importSequenceWithCache(sequence, new RequestCache());
     }
 
+    // Chức năng: Chạy sequence với cache dùng chung để request sau tái sử dụng dữ liệu đã trích xuất.
     /**
      * Imports a request sequence using the provided cache. Each request is resolved against the
      * cache before sending, and the response is extracted into the cache afterwards. This allows
@@ -99,6 +102,7 @@ public final class HistoryImporter {
         return importSequenceWithCache(sequence, cache, null, null);
     }
 
+    // Chức năng: Chạy sequence với cache dùng chung để request sau tái sử dụng dữ liệu đã trích xuất.
     /**
      * Imports a request sequence using the provided cache and additionally evaluates every request
      * that declares a criterion, appending a {@link MatchReport} for each. A report whose {@link
@@ -114,6 +118,7 @@ public final class HistoryImporter {
         return importSequenceWithCache(sequence, cache, confirmations, null);
     }
 
+    // Chức năng: Chạy sequence với cache dùng chung để request sau tái sử dụng dữ liệu đã trích xuất.
     /**
      * Legacy overload (không có LLM verifier): request có chuỗi matching sẽ được báo là chưa xác
      * nhận được (cần verifier), request legacy vẫn match thủ công như cũ.
@@ -126,6 +131,7 @@ public final class HistoryImporter {
         return importSequenceWithCache(sequence, cache, confirmations, vulnType, null, 90);
     }
 
+    // Chức năng: Chạy sequence với cache dùng chung để request sau tái sử dụng dữ liệu đã trích xuất.
     /**
      * Imports a request sequence using the provided cache and a rotating LLM client for 2nd-step
      * verification.
@@ -153,6 +159,7 @@ public final class HistoryImporter {
                 sequence, cache, confirmations, vulnType, verifyClient, verifyTimeoutSeconds, null);
     }
 
+    // Chức năng: Chạy sequence với cache dùng chung để request sau tái sử dụng dữ liệu đã trích xuất.
     /** Imports a sequence and optionally records bounded, redacted live observations. */
     public static int importSequenceWithCache(
             RequestSequence sequence,
@@ -173,6 +180,7 @@ public final class HistoryImporter {
                 false);
     }
 
+    // Chức năng: Chạy sequence với cache dùng chung để request sau tái sử dụng dữ liệu đã trích xuất.
     /** Imports a sequence and stops at the first failed probe when requested. */
     public static int importSequenceWithCache(
             RequestSequence sequence,
@@ -195,6 +203,7 @@ public final class HistoryImporter {
                 null);
     }
 
+    // Chức năng: Điều phối và thực hiện bước xử lý chính của pipeline.
     /**
      * Runs a sequence through ZAP. With a {@link ScanKnowledge}: ordinary scenarios ({@code
      * confirmations == null}) feed it what they learn about the live API; attack scenarios are
@@ -224,6 +233,7 @@ public final class HistoryImporter {
                 null);
     }
 
+    // Chức năng: Điều phối và thực hiện bước xử lý chính của pipeline.
     public static int runSequence(
             RequestSequence sequence,
             RequestCache cache,
@@ -719,6 +729,7 @@ public final class HistoryImporter {
         return imported;
     }
 
+    // Chức năng: Bổ sung các field cần thiết để tạo tài khoản thử.
     /**
      * Adds to a scenario's own registration the fields the server required in an earlier accepted
      * registration, so a signup that merely forgot one (HTTP 422) does not sink the scenario.
@@ -750,6 +761,7 @@ public final class HistoryImporter {
         }
     }
 
+    // Chức năng: Kiểm tra response có cho thấy thao tác đặc quyền bị từ chối hay không.
     /**
      * For a privilege claim, repeats reads that were denied to an ordinary user with the scenario's
      * own credentials. Returns why the claim is not proven (still denied), or {@code null}.
@@ -807,6 +819,7 @@ public final class HistoryImporter {
                 : null;
     }
 
+    // Chức năng: Tìm thao tác ghi gần nhất có response thành công.
     /** The last write step (POST/PUT/PATCH, HTTP 2xx) at or before this point in the scenario. */
     private static EchoCheck.Step lastSuccessfulWrite(List<EchoCheck.Step> steps) {
         for (int i = steps.size() - 1; i >= 0; i--) {
@@ -818,10 +831,12 @@ public final class HistoryImporter {
         return null;
     }
 
+    // Chức năng: Kiểm tra trạng thái WriteMethod.
     private static boolean isWriteMethod(String method) {
         return "POST".equals(method) || "PUT".equals(method) || "PATCH".equals(method);
     }
 
+    // Chức năng: Đối chiếu response với decoy để tránh coi dữ liệu giả là bằng chứng.
     /**
      * Repeats a successful write with one more property added - a name and value built to be
      * impossible to collide with any real schema - and reads it back the same way. See {@link
@@ -924,6 +939,7 @@ public final class HistoryImporter {
         }
     }
 
+    // Chức năng: Kiểm tra server từ chối request chứa field được chèn hay không.
     /**
      * Combines the privilege-specific corroboration (when the claim is about a privilege) with the
      * decoy corroboration (always, for every category): either can withhold confirmation.
@@ -946,6 +962,7 @@ public final class HistoryImporter {
         return decoyDenial(write, readMethod, readUrl, readHeaders, credentialHeaders, sender);
     }
 
+    // Chức năng: Hạ mức kết luận khi chưa chứng minh được quyền đặc biệt.
     /** Turns a confirmed finding into a not-confirmed one when it is not proven. */
     private static MatchReport downgradeUnprovenPrivilege(
             MatchReport report,
@@ -996,6 +1013,7 @@ public final class HistoryImporter {
     private static final java.util.regex.Pattern POSITIONAL_ID =
             java.util.regex.Pattern.compile("(?i).*\\[-?\\d+\\]\\.?(id|_id|uuid|[a-z]*id)");
 
+    // Chức năng: Gắn ID vừa tạo vào alias để request sau sử dụng.
     /**
      * BOLA only: remembers the id that a successful create answered with (response body, else the
      * Location header) and, when a later request picks an id out of a list by position ({@code
@@ -1053,6 +1071,7 @@ public final class HistoryImporter {
         return notes;
     }
 
+    // Chức năng: Trích xuất ID đối tượng từ response body.
     private static String idFromBody(String body) {
         if (body == null || body.isBlank()) {
             return null;
@@ -1072,6 +1091,7 @@ public final class HistoryImporter {
         return null;
     }
 
+    // Chức năng: Thêm Content-Type JSON khi request body cần gửi dưới dạng JSON.
     /** BOLA only: a body without a Content-Type is answered 415 by most JSON APIs. */
     private static void addJsonContentType(HttpRequestSpec spec) {
         String body = spec.getBody();
@@ -1087,6 +1107,7 @@ public final class HistoryImporter {
         }
     }
 
+    // Chức năng: Hạ kết luận khi chưa chứng minh quyền sở hữu đối tượng đọc được.
     /**
      * BOLA only: reading an object that has no owner in the spec (a public catalogue) is not an
      * access failure, so a confirmation about it is withheld.
@@ -1114,6 +1135,7 @@ public final class HistoryImporter {
         return downgraded;
     }
 
+    // Chức năng: Hạ kết luận khi hai phía chưa được chứng minh là danh tính khác nhau.
     /** BOLA only: withholds confirmation unless the reader differs from the object's creator. */
     private static MatchReport downgradeSameIdentity(
             MatchReport report,
@@ -1152,6 +1174,7 @@ public final class HistoryImporter {
         return downgraded;
     }
 
+    // Chức năng: Hạ kết luận khi request đọc dữ liệu chưa có xác thực hợp lệ.
     /**
      * BOLA only: a read that the scenario's own user may make is not an object-level authorization
      * failure when the same request without any credential returns the same body, because then the
@@ -1232,6 +1255,7 @@ public final class HistoryImporter {
         }
     }
 
+    // Chức năng: Ghi nhận hoặc nạp dữ liệu cho các bước sau.
     /** Records the outcome of one of the scenario's own login steps and logs a failure. */
     private static void recordOwnLogin(
             RequestSequence sequence,
@@ -1270,6 +1294,7 @@ public final class HistoryImporter {
         }
     }
 
+    // Chức năng: Tạo báo cáo lý do request bị chặn hoặc loại khỏi scenario.
     /** A not-confirmed report for a check skipped because the scenario's own login failed. */
     private static MatchReport blockedReport(
             RequestSequence sequence,
@@ -1290,6 +1315,7 @@ public final class HistoryImporter {
         return report;
     }
 
+    // Chức năng: Gắn session header đã seed vào request trước khi gửi.
     /**
      * Adds the configured session headers (e.g. a bearer token) to a request unless the request
      * already sets a header with the same name (case-insensitive), so authentication is applied
@@ -1310,6 +1336,7 @@ public final class HistoryImporter {
         }
     }
 
+    // Chức năng: Xác nhận field có bị áp dụng bằng cách so sánh dữ liệu ghi và đọc lại.
     /** Adds a deterministic confirmation when the LLM's own check missed an accepted property. */
     private static void confirmByEcho(
             RequestSequence sequence,
@@ -1456,6 +1483,7 @@ public final class HistoryImporter {
                         });
     }
 
+    // Chức năng: Định dạng kết quả request thành observation cho bước sau.
     private static String formatObservation(
             HttpRequestSpec spec, int status, Map<String, String> headers, String responseBody) {
         String requestBody = redactJson(spec.getBody());
@@ -1488,12 +1516,14 @@ public final class HistoryImporter {
                 + response;
     }
 
+    // Chức năng: Ẩn dữ liệu nhạy cảm trong URL trước khi ghi log.
     private static String redactUrl(String url) {
         if (url == null) return "";
         return url.replaceAll(
                 "(?i)([?&](?:password|token|secret|api[_-]?key)=)[^&#]*", "$1[REDACTED]");
     }
 
+    // Chức năng: Ẩn giá trị nhạy cảm trong JSON trước khi ghi log.
     private static String redactJson(String value) {
         if (value == null || value.isBlank()) return "(empty)";
         try {
@@ -1508,6 +1538,7 @@ public final class HistoryImporter {
         }
     }
 
+    // Chức năng: Thay giá trị field nhạy cảm bằng dạng đã che.
     private static void redactSensitiveFields(com.fasterxml.jackson.databind.JsonNode node) {
         if (node == null) return;
         if (node.isObject()) {
@@ -1529,6 +1560,7 @@ public final class HistoryImporter {
         }
     }
 
+    // Chức năng: So sánh response với tiêu chí match của request.
     /**
      * Đánh giá xác nhận: ưu tiên flow LLM 2 bước (chuỗi matching), fallback legacy manual khi không
      * có matching.
@@ -1655,6 +1687,7 @@ public final class HistoryImporter {
         return report;
     }
 
+    // Chức năng: Tạo alert ZAP từ phát hiện đã qua các bước xác nhận.
     /**
      * Raises the add-on's alert that corresponds to the vulnerability being tested when the request
      * was confirmed by the existing match evaluation. A confirmed match always raises an alert, so
@@ -1670,6 +1703,7 @@ public final class HistoryImporter {
         raiseConfirmedAlert(msg, ref, report, vulnType, sequence, null);
     }
 
+    // Chức năng: Tạo alert ZAP từ phát hiện đã qua các bước xác nhận.
     private static void raiseConfirmedAlert(
             HttpMessage msg,
             HistoryReference ref,
@@ -1690,6 +1724,7 @@ public final class HistoryImporter {
         }
     }
 
+    // Chức năng: Tạo đối tượng hoặc dữ liệu cho bước tiếp theo.
     /** Formats the executed flow for alert descriptions, redacting credential-like fields. */
     private static String buildScenarioDetails(RequestSequence sequence, MatchReport report) {
         StringBuilder details = new StringBuilder();
@@ -1738,6 +1773,7 @@ public final class HistoryImporter {
         return details.toString();
     }
 
+    // Chức năng: Che dữ liệu nhạy cảm trong request/response body.
     private static String redactSensitiveBody(String body) {
         if (body == null) return null;
         return body.replaceAll(
@@ -1745,6 +1781,7 @@ public final class HistoryImporter {
                 "$1\\\"[REDACTED]\\\"");
     }
 
+    // Chức năng: Che dữ liệu nhạy cảm trong URL.
     private static String redactSensitiveUrl(String url) {
         if (url == null) return "";
         return url.replaceAll(
@@ -1752,6 +1789,7 @@ public final class HistoryImporter {
                 "$1[REDACTED]");
     }
 
+    // Chức năng: Tạo đối tượng hoặc dữ liệu cho bước tiếp theo.
     private static String buildEvidence(MatchReport report) {
         if (report.isLlmVerified()) {
             String raw = report.getVerifierRaw();
@@ -1773,6 +1811,7 @@ public final class HistoryImporter {
         return sb.toString();
     }
 
+    // Chức năng: Tạo đối tượng hoặc dữ liệu cho bước tiếp theo.
     private static String buildOtherInfo(MatchReport report) {
         StringBuilder sb = new StringBuilder();
         sb.append("Sequence: ").append(report.getSequenceName()).append(System.lineSeparator());
@@ -1805,6 +1844,7 @@ public final class HistoryImporter {
         return sb.toString();
     }
 
+    // Chức năng: Ghi log kết quả đối chiếu response với tiêu chí.
     /**
      * Logs the whole match result with the declared criteria and the matching evidence, both to the
      * log file and the Output panel (via {@link #output(String)}). Confirmed matches are logged as
@@ -1838,6 +1878,7 @@ public final class HistoryImporter {
         return headers;
     }
 
+    // Chức năng: Tạo biểu diễn cho dữ liệu hoặc trạng thái hiện có.
     private static String formatHeaders(Map<String, String> headers) {
         StringBuilder sb = new StringBuilder();
         for (Map.Entry<String, String> e : headers.entrySet()) {
@@ -1849,6 +1890,7 @@ public final class HistoryImporter {
         return sb.toString();
     }
 
+    // Chức năng: Xử lý bước apiTag trong lớp HistoryImporter.
     /**
      * Nhãn API vừa dùng cho lần call 2, ví dụ "[API 2/2] ", rỗng nếu không phải rotating client.
      */
@@ -1867,6 +1909,7 @@ public final class HistoryImporter {
         return "";
     }
 
+    // Chức năng: Đọc và phân tích dữ liệu đầu vào.
     /**
      * Đọc body từ {@code HttpMessage} theo nhiều fallback. Nguyên nhân empty thường gặp: {@code
      * getResponseBody().toString()} rỗng nhưng bytes vẫn có (charset khác), hoặc body chỉ có sau
@@ -1896,6 +1939,7 @@ public final class HistoryImporter {
         }
     }
 
+    // Chức năng: Đọc và phân tích dữ liệu đầu vào.
     private static int readStatusCode(HttpMessage msg) {
         try {
             if (msg != null && msg.getResponseHeader() != null) {
@@ -1907,6 +1951,7 @@ public final class HistoryImporter {
         return 0;
     }
 
+    // Chức năng: Ghi thông tin ra kênh log hoặc giao diện.
     private static void output(String message) {
         try {
             if (View.getSingleton() != null && View.getSingleton().getOutputPanel() != null) {

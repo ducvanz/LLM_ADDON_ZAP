@@ -1,22 +1,3 @@
-/*
- * Zed Attack Proxy (ZAP) and its related class files.
- *
- * ZAP is an HTTP/HTTPS proxy for assessing web application security.
- *
- * Copyright 2026 The ZAP Development Team
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package org.zaproxy.addon.llmscan.parser;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -35,13 +16,16 @@ public final class ApiHints {
     private static final Pattern AUTH_PATH =
             Pattern.compile("(?i)/(auth|authenticate|login|signin|sign-in|token|session)s?(/|$)");
 
+    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     private ApiHints() {}
 
+    // Chức năng: Tạo đối tượng hoặc dữ liệu cho bước tiếp theo.
     /** Returns hint text to append to a prompt, or an empty string when nothing applies. */
     public static String build(String extractedApisJson) {
         return build(extractedApisJson, false);
     }
 
+    // Chức năng: Tạo đối tượng hoặc dữ liệu cho bước tiếp theo.
     /**
      * Same as {@link #build(String)}; with {@code documentedTokenField} the login hint tells the
      * model to take the token field name from the documented/observed login response instead of
@@ -109,6 +93,7 @@ public final class ApiHints {
         return sb.toString();
     }
 
+    // Chức năng: Tạo gợi ý nhận diện thông tin xác thực từ operation.
     private static String authHint(JsonNode apis, boolean documentedTokenField) {
         for (JsonNode api : apis) {
             String path = api.path("path").asText();

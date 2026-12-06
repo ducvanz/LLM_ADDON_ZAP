@@ -29,6 +29,7 @@ import org.zaproxy.addon.llmscan.parser.model.HttpRequestSpec;
 /** A positional pick from a list must give way to the id the scenario's own create returned. */
 class BolaCreatedIdTest {
 
+    // Chức năng: Tạo OpenAPI/spec mẫu dùng trong test.
     private static HttpRequestSpec spec(String method, Map<String, String> extract) {
         HttpRequestSpec spec = new HttpRequestSpec();
         spec.setMethod(method);
@@ -37,6 +38,7 @@ class BolaCreatedIdTest {
         return spec;
     }
 
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test listPositionIsReplacedByTheCreatedId.
     @Test
     void listPositionIsReplacedByTheCreatedId() {
         RequestCache cache = new RequestCache();
@@ -62,6 +64,7 @@ class BolaCreatedIdTest {
         assertEquals("43", cache.get("user_a_id"));
     }
 
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test locationHeaderIsUsedWhenTheBodyHasNoId.
     @Test
     void locationHeaderIsUsedWhenTheBodyHasNoId() {
         RequestCache cache = new RequestCache();
@@ -80,6 +83,7 @@ class BolaCreatedIdTest {
         assertEquals("77", cache.get("id"));
     }
 
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test nothingIsBoundWithoutACreateOrForOtherExtracts.
     @Test
     void nothingIsBoundWithoutACreateOrForOtherExtracts() {
         RequestCache cache = new RequestCache();

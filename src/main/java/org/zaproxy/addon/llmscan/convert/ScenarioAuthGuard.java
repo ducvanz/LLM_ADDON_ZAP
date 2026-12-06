@@ -82,6 +82,7 @@ public final class ScenarioAuthGuard {
     private final List<String> sentBodies = new ArrayList<>();
     private final List<String> failures = new ArrayList<>();
 
+    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     /**
      * @param sessionHeaders the pre-authenticated session headers of this scenario's cache
      */
@@ -90,6 +91,7 @@ public final class ScenarioAuthGuard {
                 sessionHeaders == null ? Map.of() : new LinkedHashMap<>(sessionHeaders);
     }
 
+    // Chức năng: Kiểm tra trạng thái LoginStep.
     /**
      * A request that establishes an identity for this scenario: a POST to an authentication path
      * (not a registration, logout, refresh or password change) that sends a password or extracts a
@@ -114,6 +116,7 @@ public final class ScenarioAuthGuard {
         return sendsPassword || extractsToken;
     }
 
+    // Chức năng: Kiểm tra trạng thái RegistrationStep.
     /** A POST that registers an account: a registration path that sends a password. */
     public static boolean isRegistrationStep(HttpRequestSpec spec) {
         if (spec == null || !"POST".equalsIgnoreCase(spec.getMethod())) {
@@ -125,6 +128,7 @@ public final class ScenarioAuthGuard {
                 && PASSWORD_FIELD.matcher(body).find();
     }
 
+    // Chức năng: Kiểm tra trạng thái AccountCreation.
     /**
      * A POST that sends a password and is not a login: it creates an account, whatever its path.
      */
@@ -136,6 +140,7 @@ public final class ScenarioAuthGuard {
         return body != null && PASSWORD_FIELD.matcher(body).find();
     }
 
+    // Chức năng: Xử lý bước credentialAliases trong lớp ScenarioAuthGuard.
     /**
      * Credential-like aliases among those a scenario's cache already holds when it starts (the
      * seeded session, e.g. {@code auth_token}). They are removed when the scenario's own login
@@ -153,6 +158,7 @@ public final class ScenarioAuthGuard {
         return result;
     }
 
+    // Chức năng: Kiểm tra trạng thái CredentialHeader.
     /** Header names that carry a credential (as opposed to e.g. {@code Accept} or a client id). */
     public static boolean isCredentialHeader(String name) {
         return name != null && CREDENTIAL_HEADER.matcher(name.strip()).matches();
@@ -195,6 +201,7 @@ public final class ScenarioAuthGuard {
         return headers;
     }
 
+    // Chức năng: Ghi nhận hoặc nạp dữ liệu cho các bước sau.
     /** Remembers the id the server assigned to this scenario's own account (from its response). */
     public void recordOwnAccountResponse(String responseBody) {
         if (ownId == null) {
@@ -202,6 +209,7 @@ public final class ScenarioAuthGuard {
         }
     }
 
+    // Chức năng: Ghi nhận hoặc nạp dữ liệu cho các bước sau.
     /**
      * Remembers a body this scenario sent, so a value it injected itself is not read as foreign.
      */
@@ -211,6 +219,7 @@ public final class ScenarioAuthGuard {
         }
     }
 
+    // Chức năng: Xử lý bước identityConflict trong lớp ScenarioAuthGuard.
     /**
      * A reason when the response is clearly about another account than this scenario's own: its
      * top-level {@code id} differs from the id the scenario's own registration/login returned.
@@ -230,6 +239,7 @@ public final class ScenarioAuthGuard {
         return null;
     }
 
+    // Chức năng: Ghi nhận hoặc nạp dữ liệu cho các bước sau.
     /**
      * Records the outcome of one of this scenario's own login steps.
      *
@@ -266,16 +276,19 @@ public final class ScenarioAuthGuard {
         return failure;
     }
 
+    // Chức năng: Kiểm tra sự tồn tại OwnIdentity.
     /** True when this scenario logged in as its own user and that login succeeded. */
     public boolean hasOwnIdentity() {
         return ownLoginAttempted && !ownLoginFailed;
     }
 
+    // Chức năng: Xử lý bước verificationBlocked trong lớp ScenarioAuthGuard.
     /** True once any of this scenario's own login steps failed. */
     public boolean verificationBlocked() {
         return ownLoginFailed;
     }
 
+    // Chức năng: Xử lý bước blockReason trong lớp ScenarioAuthGuard.
     /** Why verification is blocked, for logs and the confirmation report. */
     public String blockReason() {
         return "Scenario's own authentication did not succeed ("
@@ -284,6 +297,7 @@ public final class ScenarioAuthGuard {
                 + " not counted as a confirmation.";
     }
 
+    // Chức năng: Xử lý bước topLevelId trong lớp ScenarioAuthGuard.
     /** The scalar top-level id of a JSON object response, or {@code null}. */
     private static String topLevelId(String body) {
         if (body == null || body.isBlank()) {
@@ -306,6 +320,7 @@ public final class ScenarioAuthGuard {
     private static final Pattern IDENTITY_FIELD =
             Pattern.compile("(?i).*(e?mail|user|login|pass).*");
 
+    // Chức năng: Xử lý bước invalidIdentityFlow trong lớp ScenarioAuthGuard.
     /**
      * Why a scenario cannot work as written, or {@code null}: it logs in as an account that none of
      * its earlier registration steps created (made-up credentials, or {@code test_username}-style
@@ -319,6 +334,7 @@ public final class ScenarioAuthGuard {
         return invalidIdentityFlow(sequence, definedAliases, false);
     }
 
+    // Chức năng: Xử lý bước invalidIdentityFlow trong lớp ScenarioAuthGuard.
     /**
      * Same as {@link #invalidIdentityFlow(RequestSequence, Collection)}; with {@code
      * accountCreationCounts} (BOLA) a POST that sends a password to a path not named like a
@@ -352,6 +368,7 @@ public final class ScenarioAuthGuard {
         return null;
     }
 
+    // Chức năng: Xử lý bước loginProblem trong lớp ScenarioAuthGuard.
     private static String loginProblem(
             HttpRequestSpec login, List<JsonNode> registrations, Set<String> known) {
         List<String> undefined = new ArrayList<>();
@@ -391,6 +408,7 @@ public final class ScenarioAuthGuard {
                 : "logs in as an account no earlier step of the scenario registered";
     }
 
+    // Chức năng: Xử lý bước contains trong lớp ScenarioAuthGuard.
     private static boolean contains(JsonNode object, String value) {
         for (JsonNode field : object) {
             if (field.isTextual() && field.asText().equals(value)) {
@@ -400,6 +418,7 @@ public final class ScenarioAuthGuard {
         return false;
     }
 
+    // Chức năng: Phân tích dữ liệu đầu vào thành cấu trúc dữ liệu.
     private static JsonNode parseObject(String body) {
         if (body == null || body.isBlank()) {
             return null;
@@ -412,6 +431,7 @@ public final class ScenarioAuthGuard {
         }
     }
 
+    // Chức năng: Xử lý bước pathOf trong lớp ScenarioAuthGuard.
     private static String pathOf(String url) {
         if (url == null) {
             return "";

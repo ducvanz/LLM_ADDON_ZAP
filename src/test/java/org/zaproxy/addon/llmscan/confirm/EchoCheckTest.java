@@ -31,19 +31,23 @@ class EchoCheckTest {
     private static final Set<String> KNOWN =
             Set.of("firstname", "lastname", "username", "password", "name", "version");
 
+    // Chức năng: Lưu dữ liệu để sử dụng về sau.
     private static Step write(String method, String url, String body, int status) {
         return new Step(method, url, body, status, "");
     }
 
+    // Chức năng: Lưu dữ liệu để sử dụng về sau.
     private static Step writeWithResponse(
             String method, String url, String body, int status, String responseBody) {
         return new Step(method, url, body, status, responseBody);
     }
 
+    // Chức năng: Đọc và phân tích dữ liệu đầu vào.
     private static Step read(String url, int status, String body) {
         return new Step("GET", url, null, status, body);
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldConfirmClientChosenIdEvenWhenOtherInjectedFieldIsNotEchoed.
     @Test
     void shouldConfirmClientChosenIdEvenWhenOtherInjectedFieldIsNotEchoed() {
         List<Step> steps =
@@ -65,6 +69,7 @@ class EchoCheckTest {
         assertThat(finding.get().value()).isEqualTo("987654");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldNotConfirmWhenWriteFailedEvenIfReadReturnsOldRecord.
     @Test
     void shouldNotConfirmWhenWriteFailedEvenIfReadReturnsOldRecord() {
         List<Step> steps =
@@ -75,6 +80,7 @@ class EchoCheckTest {
         assertThat(EchoCheck.find(steps, KNOWN)).isEmpty();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldIgnoreValueAlreadyInUrlAndTrivialDefaults.
     @Test
     void shouldIgnoreValueAlreadyInUrlAndTrivialDefaults() {
         List<Step> steps =
@@ -92,6 +98,7 @@ class EchoCheckTest {
         assertThat(EchoCheck.find(steps, KNOWN)).isEmpty();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldNotConfirmWhenRecordIsNotFoundOrPropertyIsNotReturned.
     @Test
     void shouldNotConfirmWhenRecordIsNotFoundOrPropertyIsNotReturned() {
         List<Step> missing =
@@ -111,6 +118,7 @@ class EchoCheckTest {
         assertThat(EchoCheck.find(notReturned, KNOWN)).isEmpty();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldNotConfirmFromAnotherRecordInAListThatAlreadyHoldsTheValue.
     @Test
     void shouldNotConfirmFromAnotherRecordInAListThatAlreadyHoldsTheValue() {
         List<Step> steps =
@@ -129,6 +137,7 @@ class EchoCheckTest {
         assertThat(EchoCheck.find(steps, KNOWN)).isEmpty();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldConfirmWhenTheWrittenRecordInAListHoldsTheValue.
     @Test
     void shouldConfirmWhenTheWrittenRecordInAListHoldsTheValue() {
         List<Step> steps =
@@ -147,6 +156,7 @@ class EchoCheckTest {
         assertThat(EchoCheck.find(steps, KNOWN).orElseThrow().property()).isEqualTo("admin");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldFindPropertyInsideListResponseAndCaseInsensitively.
     @Test
     void shouldFindPropertyInsideListResponseAndCaseInsensitively() {
         List<Step> steps =
@@ -161,6 +171,7 @@ class EchoCheckTest {
         assertThat(EchoCheck.find(steps, KNOWN).orElseThrow().property()).isEqualTo("Role");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldTreatIntegerAndFloatEchoAsEqual.
     @Test
     void shouldTreatIntegerAndFloatEchoAsEqual() {
         List<Step> steps =
@@ -182,6 +193,7 @@ class EchoCheckTest {
         assertThat(finding.get().property()).isEqualTo("balance");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldExposeEchoDetectionForGenericCorroboration.
     @Test
     void shouldExposeEchoDetectionForGenericCorroboration() {
         assertThat(EchoCheck.echoesProperty("{\"balance\":987654}", "balance", "987654")).isTrue();
@@ -191,6 +203,7 @@ class EchoCheckTest {
         assertThat(EchoCheck.echoesProperty(null, "balance", "987654")).isFalse();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldConfirmFromTheWritesOwnResponseWhenThereIsNoLaterRead.
     @Test
     void shouldConfirmFromTheWritesOwnResponseWhenThereIsNoLaterRead() {
         // Many APIs return the created/updated resource directly in the write's own response - an
@@ -218,6 +231,7 @@ class EchoCheckTest {
         assertThat(finding.get().writeIndex()).isEqualTo(finding.get().readIndex());
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldDetectASecondWriteSilentlyOverwritingTheFirstByReusingItsId.
     @Test
     void shouldDetectASecondWriteSilentlyOverwritingTheFirstByReusingItsId() {
         List<Step> steps =
@@ -246,6 +260,7 @@ class EchoCheckTest {
         assertThat(finding.get().secondWriteIndex()).isEqualTo(1);
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldNotReportAnOverwriteWhenTheSecondWriteUsesADifferentId.
     @Test
     void shouldNotReportAnOverwriteWhenTheSecondWriteUsesADifferentId() {
         List<Step> steps =
@@ -268,6 +283,7 @@ class EchoCheckTest {
         assertThat(EchoCheck.findOverwrite(steps)).isEmpty();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldNotReportAnOverwriteWhenTheSecondWriteFailed.
     @Test
     void shouldNotReportAnOverwriteWhenTheSecondWriteFailed() {
         List<Step> steps =

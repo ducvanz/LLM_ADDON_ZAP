@@ -29,16 +29,12 @@ import org.zaproxy.addon.llmscan.parser.BolaModel;
 import org.zaproxy.addon.llmscan.parser.model.HttpRequestSpec;
 import org.zaproxy.addon.llmscan.parser.model.RequestSequence;
 
-/**
- * BOLA only: what the next attack round should know about this one, shared by the dialog and the
- * API. Records which object operations of the spec the round's scenarios verified (their request
- * with a "matching"), and returns memo lines with the operations still untested and the reasons the
- * round's findings were not proven.
- */
 public final class BolaRoundFacts {
 
+    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     private BolaRoundFacts() {}
 
+    // Chức năng: Chọn các facts cần tập trung cho round BOLA hiện tại.
     /**
      * The object operations this attack call should target, one per scenario: untested ones in
      * {@link BolaModel#rankedObjectOperations()} order, restricted to the batch's paths, cycling
@@ -77,6 +73,7 @@ public final class BolaRoundFacts {
         return sb.toString();
     }
 
+    // Chức năng: Tạo đối tượng hoặc dữ liệu cho bước tiếp theo.
     /**
      * @param tested accumulates "METHOD /path/{param}" across rounds (updated in place)
      */

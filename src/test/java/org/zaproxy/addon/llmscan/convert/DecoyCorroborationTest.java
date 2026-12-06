@@ -25,6 +25,7 @@ import org.junit.jupiter.api.Test;
 
 class DecoyCorroborationTest {
 
+    // Chức năng: Kiểm tra điều kiện shouldAddTheDecoyFieldToAJsonObjectBodyKeepingEverythingElse.
     @Test
     void shouldAddTheDecoyFieldToAJsonObjectBodyKeepingEverythingElse() {
         String body =
@@ -37,6 +38,7 @@ class DecoyCorroborationTest {
                 .contains("\"llmscan_decoy_1\":\"zz-decoy-1\"");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldRefuseANonObjectBodyInsteadOfGuessing.
     @Test
     void shouldRefuseANonObjectBodyInsteadOfGuessing() {
         assertThat(DecoyCorroboration.addDecoyField("[1,2,3]", "n", "v")).isNull();
@@ -45,6 +47,7 @@ class DecoyCorroborationTest {
         assertThat(DecoyCorroboration.addDecoyField(null, "n", "v")).isNull();
     }
 
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test namesAndValuesShouldBeBuiltToNeverCollideWithARealSchema.
     @Test
     void namesAndValuesShouldBeBuiltToNeverCollideWithARealSchema() {
         assertThat(DecoyCorroboration.decoyName("123")).isEqualTo("llmscan_decoy_123");

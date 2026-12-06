@@ -34,8 +34,10 @@ public final class ApiDiscovery {
     private static final int MAX_PROBES = 5;
     private static final ObjectMapper JSON = new ObjectMapper();
 
+    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     private ApiDiscovery() {}
 
+    // Chức năng: Gửi GET tới các path được trích xuất để khám phá endpoint phản hồi.
     public static List<String> probe(String apiJson, String targetUrl) {
         List<String> notes = new ArrayList<>();
         try {
@@ -81,6 +83,7 @@ public final class ApiDiscovery {
         return notes;
     }
 
+    // Chức năng: Kiểm tra và chuẩn hóa path trước khi tạo URL thăm dò.
     private static boolean safePath(String path) {
         if (path.isBlank() || path.contains("{") || path.contains("?") || path.contains("#"))
             return false;
@@ -103,6 +106,7 @@ public final class ApiDiscovery {
         return true;
     }
 
+    // Chức năng: Tóm tắt cấu trúc response để hỗ trợ nhận diện API.
     /** Reports only JSON paths and types; never forwards response values into an LLM prompt. */
     private static String shape(String body) {
         try {
@@ -117,6 +121,7 @@ public final class ApiDiscovery {
         }
     }
 
+    // Chức năng: Chuẩn bị hoặc xử lý dữ liệu cho bước sau.
     private static void collect(JsonNode node, String path, List<String> fields) {
         if (fields.size() >= 35 || node == null) return;
         if (node.isObject()) {

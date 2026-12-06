@@ -40,11 +40,14 @@ import org.zaproxy.addon.llmscan.parser.model.RequestSequence;
  */
 public final class OverpostProbeRunner {
 
+    // Chức năng: Xử lý bước Outcome trong lớp OverpostProbeRunner.
     /** What the probes did: requests sent, scenarios run and a memo fact for later LLM rounds. */
     public record Outcome(int requests, List<RequestSequence> sequences, String memoFacts) {}
 
+    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     private OverpostProbeRunner() {}
 
+    // Chức năng: Điều phối và thực hiện bước xử lý chính của pipeline.
     /**
      * @param control may be null (API runs cannot be paused or stopped)
      * @param cacheObserver receives (scenario name, cache entries) for the live monitor
@@ -143,6 +146,7 @@ public final class OverpostProbeRunner {
         return new Outcome(requests, executed, facts);
     }
 
+    // Chức năng: Điều phối và thực hiện bước xử lý chính của pipeline.
     private static int runOne(
             RequestSequence sequence,
             List<String> observations,
@@ -169,11 +173,13 @@ public final class OverpostProbeRunner {
             java.util.regex.Pattern.compile(
                     "(?s)^request=(POST|PUT|PATCH) .*responseStatus=(400|422)\\b.*");
 
+    // Chức năng: Lưu dữ liệu để sử dụng về sau.
     /** A write request of the probe was answered 400/422 (typically a rejected body shape). */
     static boolean writeRejected(List<String> observations) {
         return observations.stream().anyMatch(o -> REJECTED_WRITE.matcher(o).matches());
     }
 
+    // Chức năng: So sánh các giá trị để xác định quan hệ giữa chúng.
     private static boolean sameFirstBody(RequestSequence a, RequestSequence b) {
         return java.util.Objects.equals(
                 a.getRequests().get(0).getBody(), b.getRequests().get(0).getBody());

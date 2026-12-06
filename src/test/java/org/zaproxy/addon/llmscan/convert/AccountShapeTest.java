@@ -33,6 +33,7 @@ class AccountShapeTest {
             "{\"name\":\"LlmScanName{{run_id}}\",\"email\":\"e{{run_id}}@x.com\","
                     + "\"password\":\"P{{run_id}}\"}";
 
+    // Chức năng: Kiểm tra điều kiện shouldAddTheFieldsAnAcceptedSignupHadButTheScenarioForgot.
     @Test
     void shouldAddTheFieldsAnAcceptedSignupHadButTheScenarioForgot() {
         List<String> added = new ArrayList<>();
@@ -51,6 +52,7 @@ class AccountShapeTest {
                 .contains("\"role\":\"admin\"");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldLeaveACompleteOrUnknownBodyAlone.
     @Test
     void shouldLeaveACompleteOrUnknownBodyAlone() {
         List<String> added = new ArrayList<>();
@@ -61,6 +63,7 @@ class AccountShapeTest {
         assertThat(added).isEmpty();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldListTopLevelFieldNames.
     @Test
     void shouldListTopLevelFieldNames() {
         assertThat(AccountShape.fieldNames("{\"a\":1,\"b\":{\"c\":2}}")).containsExactly("a", "b");
@@ -68,6 +71,7 @@ class AccountShapeTest {
         assertThat(AccountShape.fieldNames(null)).isEmpty();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldRecogniseAPrivilegeClaim.
     @Test
     void shouldRecogniseAPrivilegeClaim() {
         assertThat(PrivilegeCorroboration.isPrivilegeClaim("Check user has role=admin", Set.of()))
@@ -80,6 +84,7 @@ class AccountShapeTest {
                 .isFalse();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldJudgeFromTheRepeatedDeniedReads.
     @Test
     void shouldJudgeFromTheRepeatedDeniedReads() {
         assertThat(PrivilegeCorroboration.verdict(List.of(401, 403)))

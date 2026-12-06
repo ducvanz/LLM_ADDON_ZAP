@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="org.zaproxy.addon.llmscan.confirm.ScanKnowledgeTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-15T03:48:15.056Z" hostname="VANMD-D1-U" time="0.009">
+<testsuite name="org.zaproxy.addon.llmscan.confirm.ScanKnowledgeTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-06T17:05:56.539Z" hostname="DESKTOP-2SNJ73R" time="0.052">
   <properties/>
-  <testcase name="shouldReportPropertiesSentButAlwaysReturnedEmpty()" classname="org.zaproxy.addon.llmscan.confirm.ScanKnowledgeTest" time="0.004"/>
-  <testcase name="shouldGenerateRunId()" classname="org.zaproxy.addon.llmscan.confirm.ScanKnowledgeTest" time="0.001"/>
-  <testcase name="shouldReportDeclaredFieldsThatLiveResponsesNeverReturn()" classname="org.zaproxy.addon.llmscan.confirm.ScanKnowledgeTest" time="0.003"/>
+  <testcase name="shouldReportPropertiesSentButAlwaysReturnedEmpty()" classname="org.zaproxy.addon.llmscan.confirm.ScanKnowledgeTest" time="0.008"/>
+  <testcase name="shouldSurfaceOpenEndedWriteEndpointsAsHighPriorityTargets()" classname="org.zaproxy.addon.llmscan.confirm.ScanKnowledgeTest" time="0.005"/>
+  <testcase name="shouldSteerTowardsCategoriesNotInjectedYet()" classname="org.zaproxy.addon.llmscan.confirm.ScanKnowledgeTest" time="0.002"/>
+  <testcase name="shouldRememberAcceptedAndRejectedAccountSteps()" classname="org.zaproxy.addon.llmscan.confirm.ScanKnowledgeTest" time="0.016"/>
+  <testcase name="shouldGenerateRunId()" classname="org.zaproxy.addon.llmscan.confirm.ScanKnowledgeTest" time="0.013"/>
+  <testcase name="shouldReportDeclaredFieldsThatLiveResponsesNeverReturn()" classname="org.zaproxy.addon.llmscan.confirm.ScanKnowledgeTest" time="0.006"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

@@ -25,19 +25,11 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
 
-/**
- * Deterministic part of the BOLA verdict: a finding is only about another user's object when the
- * request that shows it carries a different credential than a request that earlier wrote in the
- * same scenario (the one that created the object), or when the application uses no credential at
- * all. Reading one's own object, or confirming a check that merely says the caller's own token
- * works, is not an object-level authorization failure.
- *
- * <p>Pure logic, no ZAP dependency.
- */
 public final class BolaOwnership {
 
     private final List<String> writeIdentities = new ArrayList<>();
 
+    // Chức năng: Trích xuất thông tin định danh của actor từ dữ liệu request/response.
     /** The identity of a request: its credential headers, or an empty string when it has none. */
     public static String identityOf(Map<String, String> headers) {
         Map<String, String> credentials = new TreeMap<>();
@@ -52,6 +44,7 @@ public final class BolaOwnership {
         return credentials.toString().equals("{}") ? "" : credentials.toString();
     }
 
+    // Chức năng: Kiểm tra response có bằng chứng từ chối truy cập hay không.
     /**
      * Why a response can never prove access to another user's object, or {@code null}: the step was
      * a login or registration, the status was not a success, or a write answered with no body (so
@@ -73,11 +66,13 @@ public final class BolaOwnership {
         return null;
     }
 
+    // Chức năng: Ghi nhận hoặc nạp dữ liệu cho các bước sau.
     /** Remembers the identity of a successful write that is neither a login nor a registration. */
     public void recordWrite(String identity) {
         writeIdentities.add(identity == null ? "" : identity);
     }
 
+    // Chức năng: Nhận diện dấu hiệu response từ chối thao tác.
     /**
      * Why the finding is not proven, or {@code null} when it stands.
      *

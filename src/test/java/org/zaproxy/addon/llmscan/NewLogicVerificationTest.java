@@ -34,6 +34,7 @@ import org.zaproxy.addon.llmscan.parser.model.ImportResult;
 
 class NewLogicVerificationTest {
 
+    // Chức năng: Kiểm tra điều kiện shouldParseNewMatchingObjectForm.
     @Test
     void shouldParseNewMatchingObjectForm() {
         String raw =
@@ -51,6 +52,7 @@ class NewLogicVerificationTest {
         assertThat(r.getSequences().get(0).getRequests().get(0).getMatch()).isEmpty();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldParsePlainStringMatchingAndEmpty.
     @Test
     void shouldParsePlainStringMatchingAndEmpty() {
         String raw =
@@ -65,6 +67,7 @@ class NewLogicVerificationTest {
         assertThat(r.getSequences().get(0).getRequests().get(1).hasMatchCriteria()).isFalse();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldRotateRoundRobin.
     @Test
     void shouldRotateRoundRobin() throws Exception {
         List<LlmApiConfig> configs =
@@ -75,6 +78,7 @@ class NewLogicVerificationTest {
         List<String> usedModels = new java.util.ArrayList<>();
         LlmClient fake =
                 new LlmClient() {
+                    // Chức năng: Tạo phản hồi LLM giả lập cho request nhận được.
                     @Override
                     public String complete(LlmRequest request) throws LlmException {
                         usedModels.add(request.getModel());
@@ -90,6 +94,7 @@ class NewLogicVerificationTest {
         assertThat(usedModels).containsExactly("m1", "m2", "m3", "m1");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldParseVerifierVerdictTrueOnly.
     @Test
     void shouldParseVerifierVerdictTrueOnly() {
         assertThat(LlmVerifier.parseVerdict("true")).isTrue();
@@ -101,6 +106,7 @@ class NewLogicVerificationTest {
         assertThat(LlmVerifier.parseVerdict(null)).isFalse();
     }
 
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test promptsMustDescribeMatchingStringAndSecondCall.
     @Test
     void promptsMustDescribeMatchingStringAndSecondCall() {
         String sys =

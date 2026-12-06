@@ -76,16 +76,19 @@ public final class RequestCache {
     private final ObjectMapper mapper = new ObjectMapper();
     private final Consumer<Map<String, String>> observer;
 
+    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     public RequestCache() {
         this(null);
     }
 
+    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     /** Creates a cache that publishes a snapshot after each update. */
     public RequestCache(Consumer<Map<String, String>> observer) {
         this.observer = observer;
         publishSnapshot();
     }
 
+    // Chức năng: Cập nhật giá trị SessionHeaders.
     /**
      * Session headers (e.g. {@code Authorization: Bearer ...}) that the executor adds to every
      * request in the sequence when the request does not already set them. Empty by default.
@@ -101,6 +104,7 @@ public final class RequestCache {
         return sessionHeaders;
     }
 
+    // Chức năng: Ghi nhận hoặc nạp dữ liệu cho các bước sau.
     /**
      * Records cookies from {@code Set-Cookie} response headers so a login step can reuse them as
      * the session. Each value is parsed up to the first {@code ;} (the {@code name=value} pair).
@@ -126,6 +130,7 @@ public final class RequestCache {
         return capturedCookies;
     }
 
+    // Chức năng: Thêm dữ liệu được chỉ định vào cấu trúc đang quản lý.
     /** Registers sequence mappings so an alias can be recovered from a later matching response. */
     public void registerPendingMappings(RequestSequence sequence) {
         pendingMappings.clear();
@@ -141,6 +146,7 @@ public final class RequestCache {
         }
     }
 
+    // Chức năng: Thêm dữ liệu được chỉ định vào cấu trúc đang quản lý.
     /**
      * Stores a key-value pair in the cache. If the key already exists, the new value overwrites the
      * old one.
@@ -161,6 +167,7 @@ public final class RequestCache {
         }
     }
 
+    // Chức năng: Trả về giá trị .
     /**
      * Retrieves a value from the cache.
      *
@@ -171,6 +178,7 @@ public final class RequestCache {
         return store.get(key);
     }
 
+    // Chức năng: Kiểm tra điều kiện containsKey.
     /**
      * Checks whether the cache contains a value for the given key.
      *
@@ -181,6 +189,7 @@ public final class RequestCache {
         return store.containsKey(key);
     }
 
+    // Chức năng: Giải quyết tham chiếu hoặc placeholder trong dữ liệu.
     /**
      * Resolves all {@code {{key}}} placeholders (double curly braces) in the given string using
      * cached values. Placeholders whose keys are not found in the cache are left as-is.
@@ -206,6 +215,7 @@ public final class RequestCache {
         return sb.toString();
     }
 
+    // Chức năng: Trích xuất thông tin cần thiết từ dữ liệu nguồn.
     /**
      * Parses a JSON response body and extracts all top-level scalar fields (string, number,
      * boolean) into the cache. Nested objects and arrays are ignored - only flat key-value pairs at
@@ -221,6 +231,7 @@ public final class RequestCache {
         extractFromResponse(responseBody, null);
     }
 
+    // Chức năng: Trích xuất thông tin cần thiết từ dữ liệu nguồn.
     /**
      * Parses a JSON response body and extracts fields into the cache.
      *
@@ -320,6 +331,7 @@ public final class RequestCache {
         return deferredAliases;
     }
 
+    // Chức năng: Đọc và phân tích response body.
     /** Parses JSON; a body that is not JSON but a single token-like word is kept as text. */
     private JsonNode readBody(String body) throws java.io.IOException {
         try {
@@ -338,6 +350,7 @@ public final class RequestCache {
         }
     }
 
+    // Chức năng: Kiểm tra trạng thái Scalar.
     private static boolean isScalar(JsonNode value) {
         return value != null
                 && !value.isMissingNode()
@@ -363,6 +376,7 @@ public final class RequestCache {
         return anchors;
     }
 
+    // Chức năng: Tìm dữ liệu hoặc bằng chứng thỏa điều kiện.
     private static JsonNode findFieldIgnoreCase(JsonNode node, String fieldName) {
         if (node == null || node.isMissingNode()) return null;
         if (node.isObject()) {
@@ -387,11 +401,13 @@ public final class RequestCache {
         private final String jsonPath;
         private final Map<String, String> anchors;
 
+        // Chức năng: Xử lý bước PendingMapping trong lớp RequestCache.
         private PendingMapping(String jsonPath, Map<String, String> anchors) {
             this.jsonPath = jsonPath;
             this.anchors = Map.copyOf(anchors);
         }
 
+        // Chức năng: Tìm dữ liệu hoặc bằng chứng thỏa điều kiện.
         private JsonNode findIdentityObject(JsonNode root) {
             if (anchors.isEmpty()) return null;
             if (root != null && root.isObject()) {
@@ -416,6 +432,7 @@ public final class RequestCache {
             return null;
         }
 
+        // Chức năng: Tìm dữ liệu hoặc bằng chứng thỏa điều kiện.
         private static JsonNode findDirectFieldIgnoreCase(JsonNode object, String fieldName) {
             if (object == null || !object.isObject()) return null;
             Iterator<String> names = object.fieldNames();
@@ -427,6 +444,7 @@ public final class RequestCache {
         }
     }
 
+    // Chức năng: Giải quyết tham chiếu hoặc placeholder trong dữ liệu.
     /**
      * Resolves a simple dot-path or direct field name against a JSON tree. Supports keys with dots
      * (e.g. {@code "data.token"}, {@code "user.profile.name"}). Does NOT support array indices or
@@ -465,6 +483,7 @@ public final class RequestCache {
         return exact;
     }
 
+    // Chức năng: Duyệt JSON theo từng thành phần của JSON path.
     /**
      * Walks a dot path. Supports array steps written as {@code items[0]}, {@code items.0}, {@code
      * [0]}, {@code items[-1]} / {@code items.last} (last element) and {@code items[]} (first
@@ -502,6 +521,7 @@ public final class RequestCache {
         return current;
     }
 
+    // Chức năng: Xử lý bước field trong lớp RequestCache.
     private static JsonNode field(JsonNode node, String name) {
         if (node == null || !node.isObject()) {
             return null;
@@ -520,6 +540,7 @@ public final class RequestCache {
         return null;
     }
 
+    // Chức năng: Lấy phần tử trong mảng theo vị trí được chỉ định.
     private static JsonNode arrayItem(JsonNode node, String index) {
         if (node == null || !node.isArray() || node.isEmpty()) {
             return null;
@@ -534,11 +555,13 @@ public final class RequestCache {
         }
     }
 
+    // Chức năng: Xử lý bước size trong lớp RequestCache.
     /** Returns the number of entries currently in the cache. */
     public int size() {
         return store.size();
     }
 
+    // Chức năng: Trả về giá trị PendingAliases.
     /** Returns aliases that have not yet been resolved from a matching response. */
     public List<String> getPendingAliases() {
         return List.copyOf(pendingMappings.keySet());
@@ -549,6 +572,7 @@ public final class RequestCache {
         return Map.copyOf(store);
     }
 
+    // Chức năng: Xóa hoặc đặt lại trạng thái đang quản lý.
     /**
      * Removes one value, so a placeholder referencing it is reported as unresolved instead of
      * resolving to an older value (e.g. the seeded session token) when a step fails to refresh it.
@@ -559,6 +583,7 @@ public final class RequestCache {
         }
     }
 
+    // Chức năng: Xóa hoặc đặt lại trạng thái đang quản lý.
     /** Clears all entries from the cache. */
     public void clear() {
         store.clear();
@@ -566,6 +591,7 @@ public final class RequestCache {
         LOGGER.debug("Cache cleared");
     }
 
+    // Chức năng: Xóa hoặc đặt lại trạng thái đang quản lý.
     /**
      * Discards every value this cache resolved, once the scenario it was created for has finished
      * running. Called by the caller of a finished scenario (not by {@link #resolve} or {@link
@@ -585,6 +611,7 @@ public final class RequestCache {
         LOGGER.debug("Cache cleared after scenario finished running");
     }
 
+    // Chức năng: Gửi snapshot cache hiện tại tới observer.
     private void publishSnapshot() {
         if (observer != null) {
             try {
@@ -595,6 +622,7 @@ public final class RequestCache {
         }
     }
 
+    // Chức năng: Tạo mô tả dạng văn bản cho dữ liệu hoặc trạng thái.
     @Override
     public String toString() {
         return "RequestCache{" + store + "}";

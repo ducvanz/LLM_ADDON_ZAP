@@ -1,4 +1,22 @@
-
+/*
+ * Zed Attack Proxy (ZAP) and its related class files.
+ *
+ * ZAP is an HTTP/HTTPS proxy for assessing web application security.
+ *
+ * Copyright 2026 The ZAP Development Team
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package org.zaproxy.addon.llmscan.confirm;
 
 import java.util.LinkedHashMap;
@@ -33,6 +51,7 @@ public final class MatchReport {
     /** Toàn bộ raw text LLM lần 2 trả về (version mới), null nếu là legacy report. */
     private final String verifierRaw;
 
+    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     public MatchReport(
             String sequenceName,
             String requestLabel,
@@ -42,6 +61,7 @@ public final class MatchReport {
         this(sequenceName, requestLabel, expected, actual, null, null, null, null, confirmed);
     }
 
+    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     public MatchReport(
             String sequenceName,
             String requestLabel,
@@ -66,6 +86,7 @@ public final class MatchReport {
                 null);
     }
 
+    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     public MatchReport(
             String sequenceName,
             String requestLabel,
@@ -91,6 +112,7 @@ public final class MatchReport {
         this.verifierRaw = verifierRaw;
     }
 
+    // Chức năng: Tạo MatchReport ở định dạng dành cho verifier LLM.
     /** Tạo report cho flow LLM verify 2 bước (version mới). */
     public static MatchReport forLlmVerify(
             String sequenceName,
@@ -118,10 +140,12 @@ public final class MatchReport {
                 : new LinkedHashMap<>(source);
     }
 
+    // Chức năng: Trả về giá trị SequenceName.
     public String getSequenceName() {
         return sequenceName;
     }
 
+    // Chức năng: Trả về giá trị RequestLabel.
     public String getRequestLabel() {
         return requestLabel;
     }
@@ -135,11 +159,13 @@ public final class MatchReport {
         return actual;
     }
 
+    // Chức năng: Trả về giá trị ExpectedStatus.
     /** Expected HTTP status code, or {@code null} if not declared. */
     public Integer getExpectedStatus() {
         return expectedStatus;
     }
 
+    // Chức năng: Trả về giá trị ActualStatus.
     /** Actual HTTP status code, or {@code null} if status was not declared as a criterion. */
     public Integer getActualStatus() {
         return actualStatus;
@@ -155,26 +181,31 @@ public final class MatchReport {
         return actualHeaders;
     }
 
+    // Chức năng: Kiểm tra trạng thái Confirmed.
     /** The vulnerability confirmation flag - {@code true} when all declared criteria matched. */
     public boolean isConfirmed() {
         return confirmed;
     }
 
+    // Chức năng: Trả về giá trị Matching.
     /** Chuỗi matching mô tả (version mới), hoặc {@code null} nếu là legacy report. */
     public String getMatching() {
         return matching;
     }
 
+    // Chức năng: Trả về giá trị VerifierRaw.
     /** Toàn bộ raw text LLM lần 2 trả về (version mới), hoặc {@code null} nếu legacy. */
     public String getVerifierRaw() {
         return verifierRaw;
     }
 
+    // Chức năng: Kiểm tra trạng thái LlmVerified.
     /** {@code true} nếu report này thuộc flow LLM verify 2 bước (có matching). */
     public boolean isLlmVerified() {
         return matching != null && !matching.isBlank();
     }
 
+    // Chức năng: Tạo mô tả dạng văn bản cho dữ liệu hoặc trạng thái.
     /**
      * A single-line summary of the whole match result, including the declared criteria (expected)
      * and the matching evidence (actual). Intended for logging/output purposes.

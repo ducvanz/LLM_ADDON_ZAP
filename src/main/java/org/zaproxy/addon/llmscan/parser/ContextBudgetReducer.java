@@ -71,8 +71,10 @@ public final class ContextBudgetReducer {
         "id"
     };
 
+    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     private ContextBudgetReducer() {}
 
+    // Chức năng: Chuẩn bị hoặc xử lý dữ liệu cho bước sau.
     public static Result reduce(ArrayNode source, int budgetTokens) throws IOException {
         int budget = Math.max(1, budgetTokens);
         ArrayNode result = source.deepCopy();
@@ -158,11 +160,13 @@ public final class ContextBudgetReducer {
                         + " endpoint ít ưu tiên để vừa ngân sách.");
     }
 
+    // Chức năng: Xử lý bước result trong lớp ContextBudgetReducer.
     private static Result result(ArrayNode data, int original, int current, int tier, String note)
             throws IOException {
         return new Result(MAPPER.writeValueAsString(data), original, current, tier, note);
     }
 
+    // Chức năng: Xử lý bước stripMetadata trong lớp ContextBudgetReducer.
     private static void stripMetadata(ObjectNode api) {
         JsonNode request = api.path("requestBody");
         if (request instanceof ObjectNode) {
@@ -180,6 +184,7 @@ public final class ContextBudgetReducer {
         }
     }
 
+    // Chức năng: Xử lý bước trimFields trong lớp ContextBudgetReducer.
     private static void trimFields(JsonNode endpoint, int maxFields) {
         if (!(endpoint instanceof ObjectNode)) return;
         ObjectNode api = (ObjectNode) endpoint;
@@ -194,12 +199,14 @@ public final class ContextBudgetReducer {
         }
     }
 
+    // Chức năng: Xử lý bước trimFieldContainer trong lớp ContextBudgetReducer.
     private static void trimFieldContainer(JsonNode container, int maxFields) {
         if (container != null && container.isObject() && container.path("fields").isArray()) {
             trimArray((ArrayNode) container.path("fields"), maxFields);
         }
     }
 
+    // Chức năng: Xử lý bước trimArray trong lớp ContextBudgetReducer.
     private static void trimArray(ArrayNode array, int maxFields) {
         if (array.size() <= maxFields) return;
         List<JsonNode> ordered = new ArrayList<>();
@@ -210,6 +217,7 @@ public final class ContextBudgetReducer {
         keep.forEach(array::add);
     }
 
+    // Chức năng: Xác định mức ưu tiên hoặc nhãn phân loại.
     private static int priority(JsonNode field) {
         String name =
                 field.path("path")
@@ -225,6 +233,7 @@ public final class ContextBudgetReducer {
         return score;
     }
 
+    // Chức năng: Xử lý bước endpointPriority trong lớp ContextBudgetReducer.
     private static int endpointPriority(JsonNode endpoint) {
         String method = endpoint.path("method").asText("");
         int score = 0;
@@ -238,6 +247,7 @@ public final class ContextBudgetReducer {
         return score;
     }
 
+    // Chức năng: Chuẩn bị hoặc xử lý dữ liệu cho bước sau.
     /** Conservative estimate, not a tokenizer-specific count. */
     public static int estimateTokens(String text) {
         return (int) Math.ceil(text.length() / 2.5);
@@ -250,6 +260,7 @@ public final class ContextBudgetReducer {
         private final int tier;
         private final String note;
 
+        // Chức năng: Xử lý bước Result trong lớp ContextBudgetReducer.
         private Result(
                 String json, int originalTokens, int estimatedTokens, int tier, String note) {
             this.json = json;
@@ -259,22 +270,27 @@ public final class ContextBudgetReducer {
             this.note = note;
         }
 
+        // Chức năng: Trả về giá trị Json.
         public String getJson() {
             return json;
         }
 
+        // Chức năng: Trả về giá trị OriginalTokens.
         public int getOriginalTokens() {
             return originalTokens;
         }
 
+        // Chức năng: Trả về giá trị EstimatedTokens.
         public int getEstimatedTokens() {
             return estimatedTokens;
         }
 
+        // Chức năng: Trả về giá trị Tier.
         public int getTier() {
             return tier;
         }
 
+        // Chức năng: Trả về giá trị Note.
         public String getNote() {
             return note;
         }

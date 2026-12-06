@@ -46,6 +46,7 @@ public final class OpenAiCompatibleClient implements LlmClient {
 
     private final ObjectMapper mapper = new ObjectMapper();
 
+    // Chức năng: Tạo phản hồi LLM giả lập cho request nhận được.
     @Override
     public String complete(LlmRequest req) throws LlmException {
         try {
@@ -144,6 +145,7 @@ public final class OpenAiCompatibleClient implements LlmClient {
                     "try again in\\s+(?:(\\d+)h)?(?:(\\d+)m(?!s))?(?:([\\d.]+)s)?(?:([\\d.]+)ms)?",
                     java.util.regex.Pattern.CASE_INSENSITIVE);
 
+    // Chức năng: Phân tích dữ liệu đầu vào thành cấu trúc dữ liệu.
     /**
      * Reads the server's retry hint: the {@code Retry-After} header (seconds) or the provider
      * message "Please try again in 4.9s / 1m30s / 850ms". Returns -1 when none is present.
@@ -174,10 +176,12 @@ public final class OpenAiCompatibleClient implements LlmClient {
         return -1;
     }
 
+    // Chức năng: Rút gọn nội dung để không vượt giới hạn đầu vào.
     private String truncate(String s) {
         return s == null ? "" : (s.length() > 500 ? s.substring(0, 500) + "..." : s);
     }
 
+    // Chức năng: Trích xuất thông tin cần thiết từ dữ liệu nguồn.
     /**
      * Trích content message theo nhiều dạng provider (string / null / array content-blocks /
      * object). Trả về "" khi không lấy được text nào.

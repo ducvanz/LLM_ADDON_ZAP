@@ -29,6 +29,7 @@ import org.zaproxy.addon.llmscan.parser.model.HttpRequestSpec;
 
 class ScenarioAuthGuardTest {
 
+    // Chức năng: Tạo request LLM mẫu dùng trong test.
     private static HttpRequestSpec request(
             String method, String url, String body, Map<String, String> extract) {
         HttpRequestSpec spec = new HttpRequestSpec();
@@ -55,6 +56,7 @@ class ScenarioAuthGuardTest {
         return headers;
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldRecogniseLoginStepsButNotRegistrationOrOtherWrites.
     @Test
     void shouldRecogniseLoginStepsButNotRegistrationOrOtherWrites() {
         assertThat(
@@ -95,6 +97,7 @@ class ScenarioAuthGuardTest {
                 .isFalse();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldInjectThePreAuthenticatedSessionUntilTheScenarioLogsInItself.
     @Test
     void shouldInjectThePreAuthenticatedSessionUntilTheScenarioLogsInItself() {
         ScenarioAuthGuard guard = new ScenarioAuthGuard(headerModeSession());
@@ -103,6 +106,7 @@ class ScenarioAuthGuardTest {
         assertThat(guard.verificationBlocked()).isFalse();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldStopInjectingTypedCredentialsAndBlockVerificationWhenOwnLoginFails.
     @Test
     void shouldStopInjectingTypedCredentialsAndBlockVerificationWhenOwnLoginFails() {
         ScenarioAuthGuard guard = new ScenarioAuthGuard(headerModeSession());
@@ -116,6 +120,7 @@ class ScenarioAuthGuardTest {
         assertThat(guard.blockReason()).contains("401");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldStopInjectingCurlSessionCookieButKeepNonCredentialHeadersWhenOwnLoginFails.
     @Test
     void shouldStopInjectingCurlSessionCookieButKeepNonCredentialHeadersWhenOwnLoginFails() {
         ScenarioAuthGuard guard = new ScenarioAuthGuard(loginCurlSession());
@@ -128,6 +133,7 @@ class ScenarioAuthGuardTest {
         assertThat(guard.verificationBlocked()).isTrue();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldTreatA2xxLoginThatDidNotDeliverItsTokenAsFailed.
     @Test
     void shouldTreatA2xxLoginThatDidNotDeliverItsTokenAsFailed() {
         ScenarioAuthGuard guard = new ScenarioAuthGuard(headerModeSession());
@@ -138,6 +144,7 @@ class ScenarioAuthGuardTest {
         assertThat(guard.headersToInject()).doesNotContainKey("Authorization");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldUseTheScenariosOwnCookiesAfterASuccessfulCookieLogin.
     @Test
     void shouldUseTheScenariosOwnCookiesAfterASuccessfulCookieLogin() {
         ScenarioAuthGuard guard = new ScenarioAuthGuard(loginCurlSession());
@@ -152,6 +159,7 @@ class ScenarioAuthGuardTest {
                 .containsEntry("x-request-from", "internal");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldNotFallBackToTheSeededTokenAfterASuccessfulBearerLogin.
     @Test
     void shouldNotFallBackToTheSeededTokenAfterASuccessfulBearerLogin() {
         ScenarioAuthGuard guard = new ScenarioAuthGuard(headerModeSession());
@@ -164,6 +172,7 @@ class ScenarioAuthGuardTest {
         assertThat(guard.headersToInject()).isEmpty();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldKeepVerificationBlockedIfALaterLoginSucceedsAfterAnEarlierOneFailed.
     @Test
     void shouldKeepVerificationBlockedIfALaterLoginSucceedsAfterAnEarlierOneFailed() {
         ScenarioAuthGuard guard = new ScenarioAuthGuard(headerModeSession());
@@ -174,6 +183,7 @@ class ScenarioAuthGuardTest {
         assertThat(guard.verificationBlocked()).isTrue();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldPickTheSeededCredentialAliasesToDropWhenOwnLoginFails.
     @Test
     void shouldPickTheSeededCredentialAliasesToDropWhenOwnLoginFails() {
         assertThat(
@@ -182,6 +192,7 @@ class ScenarioAuthGuardTest {
                 .containsExactly("auth_token");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldClassifyCredentialHeaders.
     @Test
     void shouldClassifyCredentialHeaders() {
         assertThat(ScenarioAuthGuard.isCredentialHeader("Authorization")).isTrue();
@@ -192,6 +203,7 @@ class ScenarioAuthGuardTest {
         assertThat(ScenarioAuthGuard.isCredentialHeader("Accept")).isFalse();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldNotInjectCredentialsIntoOwnRegistrationOrLoginSteps.
     @Test
     void shouldNotInjectCredentialsIntoOwnRegistrationOrLoginSteps() {
         ScenarioAuthGuard guard = new ScenarioAuthGuard(loginCurlSession());
@@ -207,6 +219,7 @@ class ScenarioAuthGuardTest {
         assertThat(guard.headersToInject(read)).isEqualTo(loginCurlSession());
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldFlagAResponseThatBelongsToAnotherAccount.
     @Test
     void shouldFlagAResponseThatBelongsToAnotherAccount() {
         ScenarioAuthGuard guard = new ScenarioAuthGuard(loginCurlSession());
@@ -221,6 +234,7 @@ class ScenarioAuthGuardTest {
         assertThat(guard.identityConflict("[{\"id\":\"5\"}]")).isNull();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldNotFlagAnIdTheScenarioInjectedItself.
     @Test
     void shouldNotFlagAnIdTheScenarioInjectedItself() {
         ScenarioAuthGuard guard = new ScenarioAuthGuard(headerModeSession());
@@ -231,6 +245,7 @@ class ScenarioAuthGuardTest {
         assertThat(guard.identityConflict("{\"id\":\"202955\"}")).contains("202955");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldTreatAdminUserCreationAsNeitherLoginNorRegistration.
     @Test
     void shouldTreatAdminUserCreationAsNeitherLoginNorRegistration() {
         HttpRequestSpec add =
@@ -242,6 +257,7 @@ class ScenarioAuthGuardTest {
                 .isEqualTo(headerModeSession());
     }
 
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test sequence.
     private static org.zaproxy.addon.llmscan.parser.model.RequestSequence sequence(
             HttpRequestSpec... steps) {
         org.zaproxy.addon.llmscan.parser.model.RequestSequence sequence =
@@ -250,6 +266,7 @@ class ScenarioAuthGuardTest {
         return sequence;
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldAcceptALoginForAnAccountTheScenarioRegistered.
     @Test
     void shouldAcceptALoginForAnAccountTheScenarioRegistered() {
         String creds = "{\"email\":\"a{{run_id}}@x.com\",\"password\":\"P{{run_id}}\"}";
@@ -263,6 +280,7 @@ class ScenarioAuthGuardTest {
                 .isNull();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldRejectALoginForAnAccountNobodyRegistered.
     @Test
     void shouldRejectALoginForAnAccountNobodyRegistered() {
         assertThat(
@@ -287,6 +305,7 @@ class ScenarioAuthGuardTest {
                 .contains("test_username");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldNotJudgeAScenarioThatNeverLogsIn.
     @Test
     void shouldNotJudgeAScenarioThatNeverLogsIn() {
         assertThat(
@@ -296,6 +315,7 @@ class ScenarioAuthGuardTest {
                 .isNull();
     }
 
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test accountCreationOnAnyPathCountsAsRegistrationOnlyWhenRequested.
     @Test
     void accountCreationOnAnyPathCountsAsRegistrationOnlyWhenRequested() {
         String creds = "{\"userName\":\"a{{run_id}}\",\"password\":\"P{{run_id}}\"}";
@@ -312,6 +332,7 @@ class ScenarioAuthGuardTest {
                 .isNull();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldKnowWhetherTheScenarioHasItsOwnIdentity.
     @Test
     void shouldKnowWhetherTheScenarioHasItsOwnIdentity() {
         ScenarioAuthGuard guard = new ScenarioAuthGuard(Map.of());

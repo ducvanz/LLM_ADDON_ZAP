@@ -25,18 +25,21 @@ import org.junit.jupiter.api.Test;
 
 class TokenLocatorTest {
 
+    // Chức năng: Kiểm tra điều kiện shouldFindTopLevelTokenByName.
     @Test
     void shouldFindTopLevelTokenByName() {
         assertThat(TokenLocator.locate("{\"status\":\"ok\",\"auth_token\":\"abc123\"}"))
                 .isEqualTo("auth_token");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldFindNestedTokenByName.
     @Test
     void shouldFindNestedTokenByName() {
         assertThat(TokenLocator.locate("{\"data\":{\"token\":\"abc\"},\"ok\":true}"))
                 .isEqualTo("data.token");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldFindJwtValueWhenFieldNameIsUnusual.
     @Test
     void shouldFindJwtValueWhenFieldNameIsUnusual() {
         String jwt = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.c2ln";
@@ -44,6 +47,7 @@ class TokenLocatorTest {
                 .isEqualTo("result.sessionKey");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldFallBackToDefaultsWhenNothingLooksLikeAToken.
     @Test
     void shouldFallBackToDefaultsWhenNothingLooksLikeAToken() {
         assertThat(TokenLocator.locate("{\"message\":\"ok\"}"))

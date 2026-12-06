@@ -1,22 +1,3 @@
-/*
- * Zed Attack Proxy (ZAP) and its related class files.
- *
- * ZAP is an HTTP/HTTPS proxy for assessing web application security.
- *
- * Copyright 2026 The ZAP Development Team
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package org.zaproxy.addon.llmscan.parser;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -34,35 +15,12 @@ import java.util.Map;
 public final class ApiTagChunker {
     private static final ObjectMapper MAPPER = new ObjectMapper();
 
-    /**
-     * Combined input + reserved-output token budget a single LLM call must stay under, matching the
-     * smallest known free-tier provider limit seen in practice (Groq's {@code openai/gpt-oss-120b},
-     * 8000 tokens per minute, which also rejects any ONE request already bigger than this as HTTP
-     * 413 "Request too large" rather than merely throttling it). Lower this if a configured
-     * provider's limit is smaller; a larger limit only ever wastes headroom the batches below could
-     * have used, so it is deliberately not raised just because a given provider allows more -
-     * staying under the smallest limit keeps every provider working.
-     */
     private static final int TOTAL_TOKEN_CEILING = 8000;
-
-    /**
-     * Characters assumed per token when no real tokenizer is available. 4 (roughly right for plain
-     * English prose) undercounts JSON-heavy, punctuation-dense, part-Vietnamese content like these
-     * prompts: measured against the real token-limit failures this undercounting caused, 3 is the
-     * conservative ratio that actually keeps calls under {@link #TOTAL_TOKEN_CEILING}.
-     */
     private static final int CHARS_PER_TOKEN = 3;
 
     /** Covers whatever the char/token estimate still misses (URLs, JSON escaping, etc.). */
     private static final int SAFETY_MARGIN_TOKENS = 300;
 
-    /**
-     * Chars of the fixed system+user-template prompt text itself - never part of the batch - for
-     * whichever vulnerability type's prompt pair is the larger of the two the add-on sends,
-     * measured directly from {@link org.zaproxy.addon.llmscan.PromptTemplates} so this adapts
-     * automatically if those prompts change size again, instead of silently drifting out of date
-     * the way a hand-guessed constant did (the direct cause of the HTTP 413s this was fixed for).
-     */
     private static final int PROMPT_TEMPLATE_CHARS =
             Math.max(
                     org.zaproxy.addon.llmscan.PromptTemplates.MASS_ASSIGNMENT_SYSTEM_PROMPT.length()
@@ -73,10 +31,8 @@ public final class ApiTagChunker {
                             + org.zaproxy.addon.llmscan.PromptTemplates.BOLA_USER_PROMPT_TEMPLATE
                                     .length());
 
-    /** Never below this, so one (possibly compacted) operation can always still go out. */
     private static final int MIN_BATCH_CHARS = 200;
 
-    /** Tokens actually left for batch operations + memo once the fixed prompt text is paid for. */
     private static final int REMAINING_TOKENS_FOR_BATCH_AND_MEMO =
             TOTAL_TOKEN_CEILING
                     - (PROMPT_TEMPLATE_CHARS / CHARS_PER_TOKEN)
@@ -100,6 +56,7 @@ public final class ApiTagChunker {
     private static final int MAX_AUTH_MEMO_CHARS = MAX_BATCH_MEMO_CHARS * 8 / 10;
     private static final int MAX_BATCH_FACTS_CHARS = MAX_BATCH_MEMO_CHARS - MAX_AUTH_MEMO_CHARS;
 
+    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     private ApiTagChunker() {}
 
     public static Map<String, String> chunk(String extractedApis) {
@@ -206,6 +163,7 @@ public final class ApiTagChunker {
         }
     }
 
+    // Chức năng: Rút gọn mô tả operation để phù hợp giới hạn context.
     private static JsonNode compactOperation(JsonNode operation) {
         if (!operation.isObject()) return operation;
         com.fasterxml.jackson.databind.node.ObjectNode compact =
@@ -220,6 +178,7 @@ public final class ApiTagChunker {
         return compact;
     }
 
+    // Chức năng: Thêm dữ liệu được chỉ định vào cấu trúc đang quản lý.
     private static void putBatch(
             Map<String, String> batches,
             int number,
@@ -232,6 +191,7 @@ public final class ApiTagChunker {
                 operations.toString());
     }
 
+    // Chức năng: Tạo memo ngữ cảnh cho batch API đang xử lý.
     /**
      * Selects only observations that mention paths in this batch; never repeats full scan history.
      */
@@ -281,6 +241,7 @@ public final class ApiTagChunker {
         }
     }
 
+    // Chức năng: Trích xuất thông tin cần thiết từ dữ liệu nguồn.
     private static String extractAuthMemo(String memo) {
         String marker =
                 "AUTH ENDPOINTS (exact extracted method/path/schema; reusable across all tags):";
@@ -294,6 +255,7 @@ public final class ApiTagChunker {
         return auth.length() <= MAX_AUTH_MEMO_CHARS ? auth : auth.substring(0, MAX_AUTH_MEMO_CHARS);
     }
 
+    // Chức năng: Chuẩn bị hoặc xử lý dữ liệu cho bước sau.
     /** Omits operations explicitly marked as security-protected until a token is available. */
     public static String filterProtectedOperations(String batchJson, boolean authenticated) {
         if (authenticated) return batchJson;
@@ -311,10 +273,12 @@ public final class ApiTagChunker {
         }
     }
 
+    // Chức năng: Tạo mô tả dạng văn bản cho dữ liệu hoặc trạng thái.
     public static String describeAuthApis(String extractedApis) {
         return describeAuthApis(extractedApis, false);
     }
 
+    // Chức năng: Tạo mô tả dạng văn bản cho dữ liệu hoặc trạng thái.
     /**
      * Describes the authentication operations for the shared memo. With {@code documentedResponses}
      * (BOLA) the operations keep their response schema and the memo tells the model to take the
@@ -345,6 +309,7 @@ public final class ApiTagChunker {
         }
     }
 
+    // Chức năng: Rút gọn operation đăng nhập/đăng ký nhưng giữ field cần thiết.
     private static JsonNode compactAuthOperation(JsonNode operation, boolean keepResponseBody) {
         if (!operation.isObject()) return operation;
         com.fasterxml.jackson.databind.node.ObjectNode compact =
@@ -355,6 +320,7 @@ public final class ApiTagChunker {
         return compact;
     }
 
+    // Chức năng: Kiểm tra trạng thái Auth.
     private static boolean isAuth(JsonNode api) {
         String method = api.path("method").asText("").toUpperCase(Locale.ROOT);
         if (!method.equals("GET") && !method.equals("POST") && !method.equals("PUT")) return false;
@@ -369,6 +335,7 @@ public final class ApiTagChunker {
                 ".*\\b(login|log-in|signin|sign-in|authenticate|authentication|authorization|authorize|auth|token|oauth|session|refresh|register|signup|sign-up|password-reset|reset-password|forgot-password|verification|verify)\\b.*");
     }
 
+    // Chức năng: Xác định mức ưu tiên hoặc nhãn phân loại.
     private static int priority(String json) {
         try {
             JsonNode operations = MAPPER.readTree(json);

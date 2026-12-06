@@ -1,4 +1,22 @@
-
+/*
+ * Zed Attack Proxy (ZAP) and its related class files.
+ *
+ * ZAP is an HTTP/HTTPS proxy for assessing web application security.
+ *
+ * Copyright 2026 The ZAP Development Team
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package org.zaproxy.addon.llmscan.confirm;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -30,7 +48,8 @@ public final class ScanKnowledge {
 
     private final Set<String> usedRunIds = new LinkedHashSet<>();
     private final Set<String> knownGoodWrites = new LinkedHashSet<>();
-    private final List<EchoCheck.Step> baselineSteps = new ArrayList<>(); // danh sach cac req res baseline
+    private final List<EchoCheck.Step> baselineSteps =
+            new ArrayList<>(); // danh sach cac req res baseline
     private JsonNode apis;
 
     /** Registration/login requests the live API accepted, as reusable templates (kind+url key). */
@@ -59,6 +78,7 @@ public final class ScanKnowledge {
     private static final Pattern TOKEN_VALUE =
             Pattern.compile("(?i)(\"(?:token|access_token|jwt)\"\\s*:\\s*\")[^\"]{8,}");
 
+    // Chức năng: Tạo đối tượng hoặc dữ liệu cho bước tiếp theo.
     /**
      * A fresh value for the {@code run_id} cache alias, never given out before in this scan. Each
      * scenario gets its own, so accounts and objects it creates cannot collide with the ones of an
@@ -75,6 +95,7 @@ public final class ScanKnowledge {
     private String specJson;
     private org.zaproxy.addon.llmscan.parser.BolaModel bolaModel;
 
+    // Chức năng: Trả về mô hình BOLA được tạo từ dữ liệu scan.
     /** Who owns what according to the spec (built once from the extracted APIs), or null. */
     public synchronized org.zaproxy.addon.llmscan.parser.BolaModel bolaModel() {
         if (bolaModel == null && specJson != null) {
@@ -83,6 +104,7 @@ public final class ScanKnowledge {
         return bolaModel;
     }
 
+    // Chức năng: Cập nhật giá trị Spec.
     public void setSpec(String extractedApisJson) {
         this.specJson = extractedApisJson;
         try {
@@ -93,6 +115,7 @@ public final class ScanKnowledge {
         addDeclaredRequestProperties();
     }
 
+    // Chức năng: Thêm dữ liệu được chỉ định vào cấu trúc đang quản lý.
     /**
      * Properties the spec documents in request bodies are ordinary input, so sending them proves
      * nothing. Identifier-like names stay out so a client-chosen id is still tested.
@@ -125,11 +148,13 @@ public final class ScanKnowledge {
         }
     }
 
+    // Chức năng: Trả về giá trị KnownGoodWrites.
     /** Lower-case property names that ordinary successful writes sent. */
     public Set<String> getKnownGoodWrites() {
         return knownGoodWrites;
     }
 
+    // Chức năng: Ghi nhận hoặc nạp dữ liệu cho các bước sau.
     /** Records steps of an ordinary (baseline) scenario. */
     public void recordBaseline(List<EchoCheck.Step> steps) {
         for (EchoCheck.Step step : steps) {
@@ -148,6 +173,7 @@ public final class ScanKnowledge {
         }
     }
 
+    // Chức năng: Ghi nhận hoặc nạp dữ liệu cho các bước sau.
     /**
      * Records the outcome of one registration or login request of any scenario so later scenarios
      * (and the LLM, through {@link #describe()}) reuse the shape that worked and avoid the shapes
@@ -192,6 +218,7 @@ public final class ScanKnowledge {
         }
     }
 
+    // Chức năng: Ghi nhận hoặc nạp dữ liệu cho các bước sau.
     /**
      * Counts the properties a scenario injected, by category (ordinary account/known-good writes
      * are not injections), so {@link #describe()} can steer the next scenarios to the categories
@@ -209,6 +236,7 @@ public final class ScanKnowledge {
         }
     }
 
+    // Chức năng: Tạo mô tả dạng văn bản cho dữ liệu hoặc trạng thái.
     private String describeCoverage() {
         if (probedCategories.isEmpty()) {
             return "";
@@ -237,11 +265,13 @@ public final class ScanKnowledge {
                 + "\n";
     }
 
+    // Chức năng: Lấy template đã chấp nhận cho loại scenario tương ứng.
     /** The accepted body of an earlier registration/login of this endpoint, or {@code null}. */
     public synchronized String acceptedTemplate(String kind, String method, String url) {
         return acceptedTemplates.get(kind + " " + method + " " + url);
     }
 
+    // Chức năng: Ghi nhận hoặc nạp dữ liệu cho các bước sau.
     /** Remembers a GET the server denied (401/403) so it can later serve as a privilege oracle. */
     public synchronized void recordDeniedRead(String url) {
         if (url != null && !url.contains("{{") && deniedReads.size() < MAX_DENIED_READS) {
@@ -249,11 +279,13 @@ public final class ScanKnowledge {
         }
     }
 
+    // Chức năng: Trả về các URL đọc dữ liệu đã bị từ chối.
     /** Up to {@code limit} reads that were denied to an ordinary user, oldest first. */
     public synchronized List<String> deniedReads(int limit) {
         return deniedReads.stream().limit(limit).toList();
     }
 
+    // Chức năng: Ghi nhận hoặc nạp dữ liệu cho các bước sau.
     /** A scenario dropped before sending because it could not possibly authenticate. */
     public synchronized void recordScenarioRejected(String scenario, String reason) {
         if (failedAccountSteps.size() < MAX_FAILED_LESSONS) {
@@ -267,6 +299,7 @@ public final class ScanKnowledge {
         }
     }
 
+    // Chức năng: Rút gọn nội dung dài để đưa vào mô tả knowledge.
     private static String abbreviate(String body) {
         if (body == null) {
             return "";
@@ -275,6 +308,7 @@ public final class ScanKnowledge {
         return text.length() <= 200 ? text : text.substring(0, 200) + "...";
     }
 
+    // Chức năng: Tạo mô tả dạng văn bản cho dữ liệu hoặc trạng thái.
     /** Prompt text with the facts above; empty when nothing was learned. */
     public synchronized String describe() {
         StringBuilder sb = new StringBuilder();
@@ -334,6 +368,7 @@ public final class ScanKnowledge {
 
     // ------------------------------------------------------------------
 
+    // Chức năng: Tìm field được khai báo nhưng chưa xuất hiện trong response.
     private List<String> declaredButNeverReturned() {
         List<String> result = new ArrayList<>();
         if (apis == null || !apis.isArray()) {
@@ -362,6 +397,7 @@ public final class ScanKnowledge {
         return result;
     }
 
+    // Chức năng: Lấy các key đã quan sát cho operation tương ứng.
     /** Keys seen in real 200 JSON responses for the endpoint, or null if it was never observed. */
     private Set<String> observedKeysFor(String method, String template) {
         Pattern pattern =
@@ -392,6 +428,7 @@ public final class ScanKnowledge {
         return keys;
     }
 
+    // Chức năng: Tìm field luôn nhận giá trị null trong các response đã ghi nhận.
     /** Properties ordinary writes sent with a value that every live response returned empty. */
     private Set<String> alwaysNull() {
         Set<String> sent = new LinkedHashSet<>();
@@ -423,6 +460,7 @@ public final class ScanKnowledge {
         return result;
     }
 
+    // Chức năng: Chuẩn bị hoặc xử lý dữ liệu cho bước sau.
     private static void collectKeys(JsonNode node, Set<String> keys, String unused, int depth) {
         if (depth > 4 || node == null) {
             return;
@@ -439,6 +477,7 @@ public final class ScanKnowledge {
         }
     }
 
+    // Chức năng: Chuẩn bị hoặc xử lý dữ liệu cho bước sau.
     /** name -> whether any live response gave it a non-null, non-empty value. */
     private static void collectValues(JsonNode node, Map<String, Boolean> out, int depth) {
         if (depth > 4 || node == null) {
@@ -461,11 +500,13 @@ public final class ScanKnowledge {
         }
     }
 
+    // Chức năng: Lấy thành phần cuối của path.
     private static String lastSegment(String path) {
         String p = path.replaceAll("\\[.*?\\]", "");
         return p.substring(p.lastIndexOf('.') + 1);
     }
 
+    // Chức năng: Phân tích dữ liệu đầu vào thành cấu trúc dữ liệu.
     private static JsonNode parse(String json) {
         if (json == null || json.isBlank()) {
             return null;

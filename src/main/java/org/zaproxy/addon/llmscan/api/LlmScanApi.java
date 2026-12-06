@@ -73,6 +73,7 @@ public class LlmScanApi extends ApiImplementor {
 
     private final ExtensionLlmScan extension;
 
+    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     public LlmScanApi(ExtensionLlmScan extension) {
         this.extension = extension;
         addApiAction(
@@ -87,11 +88,13 @@ public class LlmScanApi extends ApiImplementor {
                         }));
     }
 
+    // Chức năng: Trả về giá trị Prefix.
     @Override
     public String getPrefix() {
         return PREFIX;
     }
 
+    // Chức năng: Ghi thông tin ra kênh log hoặc giao diện.
     private static void output(String message) {
         try {
             if (View.getSingleton() != null && View.getSingleton().getOutputPanel() != null) {
@@ -104,6 +107,7 @@ public class LlmScanApi extends ApiImplementor {
         }
     }
 
+    // Chức năng: Đọc số lượt gọi LLM đã thực hiện.
     private static int llmCallCount(LlmClient client) {
         try {
             if (client instanceof org.zaproxy.addon.llmscan.llm.RotatingLlmClient rotating) {
@@ -115,6 +119,7 @@ public class LlmScanApi extends ApiImplementor {
         return -1;
     }
 
+    // Chức năng: Tiếp nhận và xử lý thao tác được yêu cầu.
     @Override
     public ApiResponse handleApiAction(String name, JSONObject params) throws ApiException {
         if (!ACTION_IMPORT_FILE.equals(name)) {
@@ -161,7 +166,6 @@ public class LlmScanApi extends ApiImplementor {
                     ApiTagChunker.describeAuthApis(
                             extractedApis, vulnType == VulnerabilityType.BOLA);
 
-                            
             java.util.List<org.zaproxy.addon.llmscan.llm.LlmApiConfig> apis =
                     extension.getParam().getUsableApiConfigs();
             output("[llmscan] Số API LLM cấu hình: " + apis.size() + " (xoay vòng round-robin)");
@@ -589,7 +593,6 @@ public class LlmScanApi extends ApiImplementor {
                             + " confirmed="
                             + vulnerabilityConfirmed);
             output("[llmscan] ===== SUMMARY - END =====");
-
 
             long elapsedMs = System.currentTimeMillis() - startTime;
             output("[llmscan] Thời gian chạy: " + elapsedMs + " ms");

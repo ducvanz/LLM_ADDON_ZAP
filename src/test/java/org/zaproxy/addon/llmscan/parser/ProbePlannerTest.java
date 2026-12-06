@@ -29,12 +29,14 @@ import org.zaproxy.addon.llmscan.parser.model.HttpRequestSpec;
 
 class ProbePlannerTest {
 
+    // Chức năng: Đọc fixture kiểm thử làm đầu vào cho planner.
     private static String toggle() throws IOException {
         try (var in = ProbePlannerTest.class.getResourceAsStream("toggle-apis.json")) {
             return new String(in.readAllBytes(), StandardCharsets.UTF_8);
         }
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldRegisterThenLoginWithoutSamplingUnrelatedOperations.
     @Test
     void shouldRegisterThenLoginWithoutSamplingUnrelatedOperations() throws Exception {
         ProbePlanner.Plan plan = ProbePlanner.plan(toggle(), "http://localhost:5000/", "123456");
@@ -55,6 +57,7 @@ class ProbePlannerTest {
         assertThat(steps).hasSize(2);
     }
 
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test doesNotBlindlyProbeCollectionsBeforeTheLlmHasAnAuthenticatedSession.
     @Test
     void doesNotBlindlyProbeCollectionsBeforeTheLlmHasAnAuthenticatedSession() throws Exception {
         ProbePlanner.Plan plan = ProbePlanner.plan(toggle(), "http://h", "1");
@@ -64,12 +67,14 @@ class ProbePlannerTest {
         assertThat(urls).containsExactly("POST http://h/api/User", "POST http://h/api/User/auth");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldReturnNullWithoutLoginEndpoint.
     @Test
     void shouldReturnNullWithoutLoginEndpoint() {
         assertThat(ProbePlanner.plan("[{\"method\":\"GET\",\"path\":\"/x\"}]", "http://h", "1"))
                 .isNull();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldLeaveArraysEmptyWhenAskedAndFillThemOtherwise.
     @Test
     void shouldLeaveArraysEmptyWhenAskedAndFillThemOtherwise() throws Exception {
         var api =
@@ -85,6 +90,7 @@ class ProbePlannerTest {
                 .hasSize(1);
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldSendFormBodyWhenSpecDeclaresFormLogin.
     @Test
     void shouldSendFormBodyWhenSpecDeclaresFormLogin() throws IOException {
         String apis =
@@ -101,6 +107,7 @@ class ProbePlannerTest {
         assertThat(login.getBody()).isEqualTo("username=llmscan_7&password=LlmScan%237" + "9a");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldPreferPlainLoginOverTemplatedAuthCallback.
     @Test
     void shouldPreferPlainLoginOverTemplatedAuthCallback() {
         String apis =
@@ -120,6 +127,7 @@ class ProbePlannerTest {
         assertThat(login.path("path").asText()).isEqualTo("/login");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldFillUuidAndSkipServerManagedFields.
     @Test
     void shouldFillUuidAndSkipServerManagedFields() throws Exception {
         String apis =

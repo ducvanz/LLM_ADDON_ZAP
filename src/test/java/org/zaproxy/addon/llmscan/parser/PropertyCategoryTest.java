@@ -25,6 +25,7 @@ import org.junit.jupiter.api.Test;
 
 class PropertyCategoryTest {
 
+    // Chức năng: Kiểm tra điều kiện shouldGroupPropertiesByWhatTheyLetAnAttackerChange.
     @Test
     void shouldGroupPropertiesByWhatTheyLetAnAttackerChange() {
         assertThat(PropertyCategory.of("is_admin", "boolean"))

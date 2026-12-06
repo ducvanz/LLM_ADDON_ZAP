@@ -33,6 +33,7 @@ class ApiHintsTest {
                     + "{\"path\":\"password\",\"type\":\"string\"}]}},"
                     + "{\"method\":\"GET\",\"path\":\"/api/Service\",\"auth\":[\"Bearer\"]}]";
 
+    // Chức năng: Kiểm tra điều kiện shouldDetectLoginEndpointAndEmptyCreateResponses.
     @Test
     void shouldDetectLoginEndpointAndEmptyCreateResponses() {
         String hints = ApiHints.build(TOGGLE);
@@ -41,12 +42,14 @@ class ApiHintsTest {
         assertThat(hints).contains("CREATE HINT").contains("/api/User");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldReturnEmptyForUnparseableInput.
     @Test
     void shouldReturnEmptyForUnparseableInput() {
         assertThat(ApiHints.build("not json")).isEmpty();
         assertThat(ApiHints.build("{}")).isEmpty();
     }
 
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test tokenFieldWordingChangesOnlyWhenRequested.
     @Test
     void tokenFieldWordingChangesOnlyWhenRequested() {
         String unchanged = ApiHints.build(TOGGLE);

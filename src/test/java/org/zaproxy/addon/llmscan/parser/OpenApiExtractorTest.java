@@ -31,11 +31,13 @@ class OpenApiExtractorTest {
     private final ObjectMapper mapper = new ObjectMapper();
     private OpenApiExtractor extractor;
 
+    // Chức năng: Cập nhật giá trị Up.
     @BeforeEach
     void setUp() {
         extractor = new OpenApiExtractor();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldExtractFieldsFromArrayResponse.
     @Test
     void shouldExtractFieldsFromArrayResponse() throws Exception {
         String spec =
@@ -78,6 +80,7 @@ class OpenApiExtractorTest {
         assertThat(names).contains("id", "role");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldExtractSimpleGetEndpoint.
     @Test
     void shouldExtractSimpleGetEndpoint() throws Exception {
         String spec =
@@ -108,6 +111,7 @@ class OpenApiExtractorTest {
         assertThat(params.get(0).get("type").asText()).isEqualTo("integer");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldExtractPostEndpointWithBody.
     @Test
     void shouldExtractPostEndpointWithBody() throws Exception {
         String spec =
@@ -151,6 +155,7 @@ class OpenApiExtractorTest {
         assertThat(fields.get(1).get("type").asText()).isEqualTo("string(email)");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldResolveRefAndExtract.
     @Test
     void shouldResolveRefAndExtract() throws Exception {
         String spec =
@@ -188,6 +193,7 @@ class OpenApiExtractorTest {
         assertThat(params.get(0).get("required").asBoolean()).isTrue();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldUseResponseFieldsForParameterlessGet.
     @Test
     void shouldUseResponseFieldsForParameterlessGet() throws Exception {
         String spec =
@@ -234,6 +240,7 @@ class OpenApiExtractorTest {
         assertThat(fields200.get(1).get("type").asText()).isEqualTo("string");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldHandleMultipleMethodsOnSamePath.
     @Test
     void shouldHandleMultipleMethodsOnSamePath() throws Exception {
         String spec =
@@ -270,6 +277,7 @@ class OpenApiExtractorTest {
         assertThat(fields.get(0).get("type").asText()).isEqualTo("string");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldExtractEnumInTypeString.
     @Test
     void shouldExtractEnumInTypeString() throws Exception {
         String spec =
@@ -292,6 +300,7 @@ class OpenApiExtractorTest {
                 .isEqualTo("string[enum:active,inactive]");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldExtractCommonParameters.
     @Test
     void shouldExtractCommonParameters() throws Exception {
         String spec =
@@ -319,12 +328,14 @@ class OpenApiExtractorTest {
         assertThat(params.get(0).get("required").asBoolean()).isTrue();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldHandleEmptyOrInvalidSpec.
     @Test
     void shouldHandleEmptyOrInvalidSpec() throws Exception {
         assertThat(extractor.extractAsNode("{\"paths\":{}}").size()).isZero();
         assertThat(extractor.extractAsNode("{}").size()).isZero();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldHandleNestedObjectProperties.
     @Test
     void shouldHandleNestedObjectProperties() throws Exception {
         String spec =
@@ -364,6 +375,7 @@ class OpenApiExtractorTest {
         assertThat(fields.get(0).get("type").asText()).isEqualTo("boolean");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldExtractArraySchema.
     @Test
     void shouldExtractArraySchema() throws Exception {
         String spec =
@@ -386,6 +398,7 @@ class OpenApiExtractorTest {
         assertThat(typeValue.asText()).isEqualTo("[string]");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldReturnCompactJsonString.
     @Test
     void shouldReturnCompactJsonString() throws Exception {
         String spec =
@@ -406,6 +419,7 @@ class OpenApiExtractorTest {
         assertThat(parsed.get(0).get("method").asText()).isEqualTo("GET");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldUseCompactTypeWhenNoExample.
     @Test
     void shouldUseCompactTypeWhenNoExample() throws Exception {
         String spec =
@@ -427,6 +441,7 @@ class OpenApiExtractorTest {
         assertThat(apis.get(0).get("params").get(0).get("type").asText()).isEqualTo("string");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldExtractDescriptionFromParam.
     @Test
     void shouldExtractDescriptionFromParam() throws Exception {
         String spec =
@@ -449,6 +464,7 @@ class OpenApiExtractorTest {
                 .isEqualTo("Search query");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldExtractMeaningfulFormat.
     @Test
     void shouldExtractMeaningfulFormat() throws Exception {
         String spec =
@@ -470,6 +486,7 @@ class OpenApiExtractorTest {
         assertThat(apis.get(0).get("params").get(0).get("type").asText()).isEqualTo("string(uuid)");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldExtractRequiredBodyFieldAsFlag.
     @Test
     void shouldExtractRequiredBodyFieldAsFlag() throws Exception {
         String spec =
@@ -515,6 +532,7 @@ class OpenApiExtractorTest {
         assertThat(bioField.has("required")).isFalse();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldNotIncludeNon2xxInResponseBody.
     @Test
     void shouldNotIncludeNon2xxInResponseBody() throws Exception {
         String spec =
@@ -537,6 +555,7 @@ class OpenApiExtractorTest {
         assertThat(apis.get(0).has("responseBody")).isFalse();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldHandleSwagger2BodyParam.
     @Test
     void shouldHandleSwagger2BodyParam() throws Exception {
         String spec =
@@ -570,6 +589,7 @@ class OpenApiExtractorTest {
         assertThat(body.get("fields").get(0).get("type").asText()).isEqualTo("string");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldHandleSwagger2ResponseSchema.
     @Test
     void shouldHandleSwagger2ResponseSchema() throws Exception {
         // Swagger 2.0 puts the schema directly on the response, not under content/<mediaType>
@@ -608,6 +628,7 @@ class OpenApiExtractorTest {
         assertThat(names).containsExactlyInAnyOrder("id", "role");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldHandleSwagger2ArrayResponseSchema.
     @Test
     void shouldHandleSwagger2ArrayResponseSchema() throws Exception {
         String spec =
@@ -642,6 +663,7 @@ class OpenApiExtractorTest {
         assertThat(fields.get(0).get("path").asText()).isEqualTo("role");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldExtractAuthFromOperation.
     @Test
     void shouldExtractAuthFromOperation() throws Exception {
         String spec =
@@ -667,6 +689,7 @@ class OpenApiExtractorTest {
         assertThat(auth.get(0).asText()).isEqualTo("bearerAuth");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldExtractAuthFromSpecLevel.
     @Test
     void shouldExtractAuthFromSpecLevel() throws Exception {
         String spec =
@@ -690,6 +713,7 @@ class OpenApiExtractorTest {
         assertThat(auth.get(0).asText()).isEqualTo("apiKey");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldNotIncludeAuthWhenNoneDefined.
     @Test
     void shouldNotIncludeAuthWhenNoneDefined() throws Exception {
         String spec =
@@ -709,6 +733,7 @@ class OpenApiExtractorTest {
         assertThat(apis.get(0).has("auth")).isFalse();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldSupportAllOfSchema.
     @Test
     void shouldSupportAllOfSchema() throws Exception {
         String spec =
@@ -745,6 +770,7 @@ class OpenApiExtractorTest {
         assertThat(fields.get(1).get("type").asText()).isEqualTo("string(email)");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldPreserveReadOnlyAndWriteOnly.
     @Test
     void shouldPreserveReadOnlyAndWriteOnly() throws Exception {
         String spec =
@@ -795,6 +821,7 @@ class OpenApiExtractorTest {
         assertThat(nameField.has("writeOnly")).isFalse();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldOnlyInclude2xxResponses.
     @Test
     void shouldOnlyInclude2xxResponses() throws Exception {
         String spec =
@@ -827,6 +854,7 @@ class OpenApiExtractorTest {
         assertThat(responseBody.get(1).get("status").asText()).isEqualTo("201");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldExtractAuthSortedAlphabetically.
     @Test
     void shouldExtractAuthSortedAlphabetically() throws Exception {
         String spec =
@@ -852,6 +880,7 @@ class OpenApiExtractorTest {
         assertThat(auth.get(2).asText()).isEqualTo("oauth2");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldResolveAnyOfOptionalFieldsToTheirRealType.
     @Test
     void shouldResolveAnyOfOptionalFieldsToTheirRealType() throws Exception {
         // Pydantic/FastAPI's way of writing Optional[bool] etc. in OpenAPI 3.1.

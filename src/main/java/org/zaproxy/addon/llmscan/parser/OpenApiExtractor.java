@@ -75,6 +75,7 @@ public final class OpenApiExtractor {
 
     private final ObjectMapper mapper = new ObjectMapper();
 
+    // Chức năng: Trích xuất thông tin cần thiết từ dữ liệu nguồn.
     /**
      * Parses the given OpenAPI JSON string and returns a compact array of API summaries.
      *
@@ -88,6 +89,7 @@ public final class OpenApiExtractor {
         return mapper.writeValueAsString(apis);
     }
 
+    // Chức năng: Trích xuất thông tin cần thiết từ dữ liệu nguồn.
     /**
      * Parses the given OpenAPI JSON string and returns the compact API summaries as a {@link
      * JsonNode}.
@@ -105,6 +107,7 @@ public final class OpenApiExtractor {
     // Main extraction loop
     // -----------------------------------------------------------------------
 
+    // Chức năng: Trích xuất thông tin cần thiết từ dữ liệu nguồn.
     /**
      * Iterates all paths/methods in the spec and returns an array of extracted API entries.
      *
@@ -184,6 +187,7 @@ public final class OpenApiExtractor {
     // $ref resolution against the full spec root
     // -----------------------------------------------------------------------
 
+    // Chức năng: Giải quyết tham chiếu hoặc placeholder trong dữ liệu.
     /**
      * Resolves a {@code $ref} reference against the spec root node. Follows RFC 6901 JSON Pointer
      * encoding ({@code ~1} &rarr; {@code /}, {@code ~0} &rarr; {@code ~}).
@@ -221,6 +225,7 @@ public final class OpenApiExtractor {
     // 1) simplify_schema - intermediate tree preserving readOnly / writeOnly
     // -----------------------------------------------------------------------
 
+    // Chức năng: Xử lý bước simplifySchema trong lớp OpenApiExtractor.
     /**
      * Builds an intermediate tree from an OpenAPI/Swagger schema. Objects produce {@code
      * {"type":"object","properties":{name:{"required","readOnly","writeOnly","node":<sub>}}}}.
@@ -369,6 +374,7 @@ public final class OpenApiExtractor {
     // 2) type_label - compact type string from simplified schema node
     // -----------------------------------------------------------------------
 
+    // Chức năng: Xử lý bước typeLabel trong lớp OpenApiExtractor.
     /**
      * Returns a compact human-readable type label such as {@code "string(email)"}, {@code
      * "[string]"} or {@code "string[enum:a,b]"}.
@@ -408,6 +414,7 @@ public final class OpenApiExtractor {
     // 3) flatten_fields - object tree -> flat dot-path field list
     // -----------------------------------------------------------------------
 
+    // Chức năng: Xử lý bước flattenFields trong lớp OpenApiExtractor.
     /**
      * Flattens an intermediate object schema tree into a list of dot-path field entries. Each entry
      * carries {@code path}, {@code type} (via {@link #typeLabel}), {@code required}, {@code
@@ -464,6 +471,7 @@ public final class OpenApiExtractor {
     // 4) compact_field - strip false/empty keys for minimal output
     // -----------------------------------------------------------------------
 
+    // Chức năng: Xử lý bước compactField trong lớp OpenApiExtractor.
     /**
      * Produces a compact field entry keeping only {@code path}, {@code type} and any truthy flags
      * ({@code required}, {@code readOnly}, {@code writeOnly}).
@@ -488,6 +496,7 @@ public final class OpenApiExtractor {
     // 5) typeFromExample + flatten_example - derive fields from example data
     // -----------------------------------------------------------------------
 
+    // Chức năng: Xử lý bước typeFromExample trong lớp OpenApiExtractor.
     private String typeFromExample(JsonNode value) {
         if (value.isBoolean()) {
             return "boolean";
@@ -510,6 +519,7 @@ public final class OpenApiExtractor {
         return "any";
     }
 
+    // Chức năng: Xử lý bước flattenExample trong lớp OpenApiExtractor.
     /**
      * Flattens an example JSON value into dot-path entries (fallback when the spec has no schema).
      */
@@ -545,6 +555,7 @@ public final class OpenApiExtractor {
     // 6) build_body_fields - merge schema + example, return {fields, src?}
     // -----------------------------------------------------------------------
 
+    // Chức năng: Tạo đối tượng hoặc dữ liệu cho bước tiếp theo.
     private ObjectNode buildBodyFields(JsonNode spec, JsonNode mediaObj) {
         JsonNode rawSchema = mediaObj.path("schema");
         if (rawSchema != null && !rawSchema.isNull() && !rawSchema.isMissingNode()) {
@@ -613,6 +624,7 @@ public final class OpenApiExtractor {
     // 7) extract_parameters - path/query/header params (not body)
     // -----------------------------------------------------------------------
 
+    // Chức năng: Trích xuất thông tin cần thiết từ dữ liệu nguồn.
     /**
      * Extracts parameter metadata from the merged path-level and operation-level parameters
      * (excluding Swagger 2.0 {@code in:body} parameters). Each entry contains {@code name}, {@code
@@ -681,6 +693,7 @@ public final class OpenApiExtractor {
     // 8) extract_request_body - Swagger2 in:body + OpenAPI3 requestBody
     // -----------------------------------------------------------------------
 
+    // Chức năng: Trích xuất thông tin cần thiết từ dữ liệu nguồn.
     /**
      * Extracts the request body, handling both Swagger 2.0 ({@code in:body} parameters) and OpenAPI
      * 3.x ({@code requestBody}). Returns an object with {@code fields} (flat array), optional
@@ -756,6 +769,7 @@ public final class OpenApiExtractor {
     // 9) extract_response_body - only 2xx, array of {status, fields}
     // -----------------------------------------------------------------------
 
+    // Chức năng: Trích xuất thông tin cần thiết từ dữ liệu nguồn.
     /**
      * Extracts response body fields for all 2xx status codes. Each entry is {@code {"status":"200",
      * "fields":[...]}}. Non-2xx and bodyless responses are skipped.
@@ -816,6 +830,7 @@ public final class OpenApiExtractor {
     // 10) extract_auth - security scheme names applying to operation
     // -----------------------------------------------------------------------
 
+    // Chức năng: Trích xuất thông tin cần thiết từ dữ liệu nguồn.
     /**
      * Returns the sorted names of security schemes that apply to the given operation (checking
      * operation-level, then path-level, then spec-level {@code security}). Returns {@code null}

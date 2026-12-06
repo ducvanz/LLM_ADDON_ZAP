@@ -33,6 +33,7 @@ class PromptTemplatesTest {
             "LIVE API FACTS (from real responses, not the spec):\n"
                     + "- Property categories already injected so far: privilege/role x1.";
 
+    // Chức năng: Kiểm tra điều kiện shouldCarryTheLiveApiFactsBlockForwardInsteadOfDroppingItLikeFreeFormText.
     @Test
     void shouldCarryTheLiveApiFactsBlockForwardInsteadOfDroppingItLikeFreeFormText() {
         String memo = PromptTemplates.updateMemo("", "BASELINE LIVE OBSERVATIONS:\n" + LIVE_FACTS);
@@ -43,6 +44,7 @@ class PromptTemplatesTest {
         assertThat(memo).doesNotContain("BASELINE LIVE OBSERVATIONS");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldKeepTheLiveApiFactsBlockAcrossLaterRoundsEvenWithoutANewOne.
     @Test
     void shouldKeepTheLiveApiFactsBlockAcrossLaterRoundsEvenWithoutANewOne() {
         String memo = PromptTemplates.updateMemo("", "BASELINE LIVE OBSERVATIONS:\n" + LIVE_FACTS);
@@ -53,6 +55,7 @@ class PromptTemplatesTest {
         assertThat(next).contains(LIVE_FACTS).contains("round=1, tag=users");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldReplaceTheLiveApiFactsBlockWhenAFreshOneArrives.
     @Test
     void shouldReplaceTheLiveApiFactsBlockWhenAFreshOneArrives() {
         String memo = PromptTemplates.updateMemo("", "BASELINE LIVE OBSERVATIONS:\n" + LIVE_FACTS);
@@ -66,6 +69,7 @@ class PromptTemplatesTest {
         assertThat(next).contains("financial values x1").doesNotContain("privilege/role x1.");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldKeepBothAuthEndpointsAndLiveApiFactsTogether.
     @Test
     void shouldKeepBothAuthEndpointsAndLiveApiFactsTogether() {
         String memo = PromptTemplates.updateMemo(AUTH, LIVE_FACTS);
@@ -73,6 +77,7 @@ class PromptTemplatesTest {
         assertThat(memo).startsWith(AUTH).contains(LIVE_FACTS);
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldStillFilterOrdinaryRoundFactsToTheCompactShapeOnly.
     @Test
     void shouldStillFilterOrdinaryRoundFactsToTheCompactShapeOnly() {
         String memo =
@@ -84,12 +89,14 @@ class PromptTemplatesTest {
         assertThat(memo).doesNotContain("secret").doesNotContain("liveResults");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldReturnEmptyForNoInput.
     @Test
     void shouldReturnEmptyForNoInput() {
         assertThat(PromptTemplates.updateMemo(null, null)).isEmpty();
         assertThat(PromptTemplates.updateMemo("", "")).isEmpty();
     }
 
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test verifierAndPromptRulesAreBolaOnly.
     @Test
     void verifierAndPromptRulesAreBolaOnly() {
         assertThat(PromptTemplates.getVerifySystemPrompt(VulnerabilityType.MASS_ASSIGNMENT))
@@ -108,6 +115,7 @@ class PromptTemplatesTest {
         assertThat(PromptTemplates.BOLA_SYSTEM_PROMPT).contains("exact token field name");
     }
 
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test bolaVerifierRejectsChecksThatDescribeSecureBehaviour.
     @Test
     void bolaVerifierRejectsChecksThatDescribeSecureBehaviour() {
         assertThat(PromptTemplates.getVerifySystemPrompt(VulnerabilityType.BOLA))

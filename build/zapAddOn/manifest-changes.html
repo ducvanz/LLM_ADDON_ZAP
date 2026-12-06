@@ -1,24 +1,98 @@
 <h3>Added</h3>
 <ul>
-<li>Initial version: import an OpenAPI file, analyze it with a fully custom LLM prompt, manually
+<li>
+<p>BOLA flow (Mass Assignment untouched): deterministic object-access scenarios (<code>BolaPlanner</code>, <code>BolaCheck</code>, <code>BolaProbeRunner</code>) that create their own object, take its id from the create response and are judged by code; spec-derived ownership model (<code>BolaModel</code>) that labels findings as object-level, function-level (alert &quot;Broken Function Level Authorization&quot;) or missing identity control, and withholds public reads and collection listings; scenarios with unresolved placeholders are no longer sent; positional list picks (<code>[-1].id</code>) are bound to the id the scenario's own create returned; <code>Content-Type: application/json</code> and <code>{{random}}</code> are supplied for BOLA requests.</p>
+</li>
+<li>
+<p>Initial version: import an OpenAPI file, analyze it with a fully custom LLM prompt, manually
 parse the returned JSON into HTTP request sequences, and feed them into ZAP's History /
 Sites Tree for scanning. Fully isolated from the official <code>llm</code> add-on (no shared code or
-dependency).</li>
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
->>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
->>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
-<li>Vulnerability confirmation: the LLM declares a <code>match</code> map (plus optional <code>match_status</code> and
+dependency).</p>
+</li>
+<li>
+<p>Vulnerability confirmation: the LLM declares a <code>match</code> map (plus optional <code>match_status</code> and
 <code>match_headers</code>) per request; after executing a sequence the add-on evaluates every criterion
 against the actual response body/status/headers and sets a confirmation flag. Report creation
-and ZAP rule mapping are not yet implemented.</li>
+and ZAP rule mapping are not yet implemented.</p>
+</li>
+<li>
+<p>Defaults file <code>llmscan.env</code> (endpoint, model, multiple API keys) loaded at ZAP start; searched in <code>$LLMSCAN_ENV_FILE</code>, the ZAP home, the working directory and <code>~/.ZAP</code>.</p>
+</li>
+<li>
+<p>Deterministic Mass Assignment probes planned from the spec (privileged response fields missing from write bodies, e.g. an undocumented <code>admin</code> flag), run before the LLM rounds in both the dialog and the API.</p>
+</li>
+<li>
+<p>&quot;-&quot; button on the scan dialog to hide it (non-modal) while the scan keeps running.</p>
+</li>
 </ul>
-<<<<<<< HEAD
 <h3>Changed</h3>
 <ul>
+<li>
+<p><code>OpenApiExtractor</code> resolves <code>anyOf</code>/<code>oneOf</code> schemas (OpenAPI 3.1's way of writing <code>Optional[T]</code>, e.g. Pydantic/FastAPI) to their real, non-null branch instead of a generic &quot;any&quot; type; previously every optional boolean/array/object field in a spec silently fell back to &quot;any&quot;, which made the deterministic planner fill it with a plain string and get many writes rejected (422) for reasons unrelated to the property actually under test.</p>
+</li>
+<li>
+<p>New deterministic probe type: an id-collision check. For any write whose own schema lets the client set an &quot;id&quot;-like field, two independent writes claim the same id with a different value in some other declared field; if a later read shows the SECOND write's value, nothing enforced that the id was unique or owned by whoever sent the first write - a stronger, more general Mass Assignment signal than a single write's property merely being echoed, and the one that catches a write silently overwriting someone else's resource. Confirmed through a new <code>EchoCheck.findOverwrite</code>, corroborated by the same decoy check as every other finding.</p>
+</li>
+<li>
+<p><code>EchoCheck.find</code> also accepts the write's own 2xx response as evidence, not only a later GET: many APIs return the created/updated resource directly, and unlike a later read this cannot be defeated by a read that happens to be scoped to &quot;my own records&quot; (and so stops showing the record once its ownership field has been overwritten).</p>
+</li>
+<li>
+<p>Within a property category, a field that records WHO performed or owns a record (<code>user_id</code>, <code>author_id</code>, <code>submitted_by</code>...) is now tried before one that merely references another resource (<code>model_id</code>, <code>category_id</code>...): the former is a direct identity-spoofing signal, the latter rarely is.</p>
+</li>
+<li>
+<p>A resource whose write schema structurally accepts arbitrary extra fields (<code>additionalProperties:true</code>) gets more than the usual one deterministic-probe slot per pass, since that signal alone already marks it as unusually likely to be vulnerable; a probe's reader search also tries more same-resource GET endpoints (not just the first couple), since an admin-only or ownership-scoped listing can fail for the session a probe runs as while a sibling listing of the very same resource would not.</p>
+</li>
+<li>
+<p>Headers a scenario's own auth guard injects are now ALL kept as that scenario's &quot;credential headers&quot; for corroboration replay, not only ones whose name looks like a credential: some apps route authentication on a plain marker header (e.g. Flowise's <code>x-request-from: internal</code>, which switches its check from a public API-key path to the UI's own cookie session) that a name-based filter would otherwise drop, silently weakening corroboration to &quot;inconclusive&quot;.</p>
+</li>
+<li>
+<p>Generic anti-false-positive check for every Mass Assignment confirmation (deterministic echo and LLM-verified alike): the same successful write is repeated with one extra, impossible-to-collide property (&quot;decoy&quot;); if the decoy also comes back on read-back, the endpoint merely echoes arbitrary input and the finding is downgraded, regardless of which property or application is involved. A privilege claim is still, additionally, corroborated by replaying a read that was denied to an ordinary user.</p>
+</li>
+<li>
+<p><code>additionalProperties: true</code> (Pydantic <code>extra=&quot;allow&quot;</code>/FastAPI free-form bodies, and any equivalent open JSON Schema) is now kept through extraction instead of discarded. The deterministic planner visits such a write's resource before the probe budget can run out on a large spec, and the live-facts memo names these endpoints to the LLM as high-priority Mass Assignment targets (an endpoint whose schema structurally accepts any field name, independent of whether a response happens to echo one).</p>
+</li>
+<li>
+<p>Mass Assignment prompts no longer put privilege/admin first: scenarios are spread over privilege, identity (id, user_id, owner_id), financial (balance, credit, price, quota), workflow state and audit fields, with at most one privilege scenario per response. The live-facts memo reports which property categories were already injected and which are still missing.</p>
+</li>
+<li>
+<p>Deterministic probes pick candidates round-robin across property categories (new <code>PropertyCategory</code>) and also test a client-chosen identifier unique per scenario.</p>
+</li>
+<li>
+<p>Each scenario now draws its own <code>run_id</code>, constant inside the scenario, so accounts and objects created by different scenarios never collide.</p>
+</li>
+<li>
+<p>A scenario's own registration/login no longer carries the shared pre-authenticated session's credentials; credential aliases it extracts (e.g. <code>auth_token</code>) are renamed per scenario (<code>auth_token_&lt;run_id&gt;</code>) so they cannot be confused with the shared session. A failed own login blocks verification of the scenario.</p>
+</li>
+<li>
+<p>Verification is blocked when the response belongs to another account than the scenario's own (unless the id was one the scenario itself injected).</p>
+</li>
+<li>
+<p>Scenarios that log in as an account they never registered, or with undefined placeholders such as <code>{{test_username}}</code>, are dropped before anything is sent.</p>
+</li>
+<li>
+<p>The accepted/rejected registration and login request shapes learned during the scan are added to the live-facts memo sent with every LLM call; a registration that omits a field an accepted signup required is completed with it.</p>
+</li>
+<li>
+<p>A confirmed privilege finding (role/admin/permission...) is downgraded unless a read that was denied to an ordinary user succeeds with the scenario's own credentials.</p>
+</li>
+<li>
+<p>The generated recon registration uses a valid URL for image/avatar/url fields; <code>test_username</code> falls back to the email when the registration has no username.</p>
+</li>
+<li>
+<p>Response parsing no longer aborts the scan when Jackson cannot build a parse exception (<code>NoClassDefFoundError</code> after an add-on hot replace).</p>
+</li>
+<li>
+<p>Prompts now require the final <code>matching</code> to describe evidence of the vulnerability and forbid &quot;safe outcome&quot; checks (404, ignored, rejected); the verifier answers <code>fail</code> for such checks. Prevents scenarios whose success would raise a false alert (and whose failure would hide a real one).</p>
+</li>
+<li>
+<p>Mass Assignment confirmation ignores properties the spec documents in request bodies and only accepts a match inside a list when the record belongs to the written one; prompts no longer discourage testing <code>admin</code>.</p>
+</li>
+<li>
+<p>Large OpenAPI scans now prioritize authentication operations in the first LLM batches and bound each endpoint batch to a conservative 5,400-token input budget, leaving room for system instructions, memo, and output within the requested 8,000-token limit.</p>
+</li>
+<li>
+<p>Shared scan memo updates now retain only compact round/tag counters and confirmation state; live response bodies, headers, credentials, tokens, and verbose result details are excluded. Per-batch memo includes the compact reusable auth endpoints/schema and the verified session/cache placeholder guidance so protected endpoints can be exercised without repeating credentials.</p>
+</li>
 <li>
 <p>LLM response parser is now tolerant to format drift (needed for specs such as Toggle API):
 relative URLs are resolved against the scan target, alternative key names are accepted
@@ -76,13 +150,39 @@ no dataset-specific examples.</p>
 </ul>
 <h3>Fixed</h3>
 <ul>
+<li>A scenario whose own registration/login failed kept sending the pre-authenticated user's
+credentials (the seeded <code>auth_token</code>, and the session headers from the user's login curl or
+typed auth headers were added to every request without its own), so it could be confirmed
+while acting as the wrong user. New <code>ScenarioAuthGuard</code>: once a scenario performs its own login
+step, credential headers of the pre-authenticated session (<code>Authorization</code>, <code>Cookie</code>, API-key/
+token-like headers) are no longer added implicitly (non-credential headers such as
+<code>x-request-from</code> are kept), a successful cookie login becomes the scenario's own cookie
+session, the login's <code>extract</code> aliases are cleared before it is sent (so a failed login leaves
+<code>{{auth_token}}</code> unresolved instead of resolving to the seeded token), and if any own login
+fails, the scenario's checks are reported as not confirmed and the seeded credential aliases
+(e.g. <code>auth_token</code>) are removed from its cache, so an explicit <code>{{auth_token}}</code> cannot stand in
+for the failed login either. The add-on's <code>HttpSender</code> no longer uses ZAP's global HTTP state,
+so cookies from another login are not attached. Works for both the login-curl and the
+typed-header authentication modes. Prompts tell the LLM to store a scenario user's token
+under a new alias and send it explicitly.</li>
+<li>Each attack/verification scenario's <code>RequestCache</code> is now explicitly discarded
+(<code>RequestCache#clearAfterSequence</code>) once the scenario finishes running, instead of only ever
+being replaced by a fresh instance for the next one. This closes off any path (now or after a
+future refactor) for a value one scenario extracted to be read by a different, unrelated
+scenario that happens to declare an <code>extract</code> alias with the same name for a different object,
+which could otherwise make a later scenario silently confirm a vulnerability against the wrong
+object. Baseline/auth sequences (whose caller reads the token/cookies out of the cache right
+after it returns) are unaffected. Prompts (BOLA and Mass Assignment) now also explicitly tell
+the LLM that every sequence runs with its own cache and must create/extract everything it needs
+itself, never assuming or reusing another sequence's alias.</li>
+<li>Deterministic over-posting probes no longer fail on APIs that reject sample array elements
+(e.g. <code>rentedBook: [&quot;1&quot;]</code> answered with 400, so no probe ever wrote anything): probes now send
+empty arrays first and retry once with one-element arrays when a write is answered 400/422.</li>
+<li><code>EchoCheck</code> compares numbers numerically, so an injected <code>balance: 987654</code> read back as
+<code>987654.0</code> is confirmed.</li>
 <li>Confirmed Mass Assignment/BOLA findings never produced a ZAP alert: ZAP rejected the alert
 reference (<code>llmscan-1</code>) because it must start with the plugin id. References are now <code>60000-1</code>
 and <code>60001-1</code>.</li>
-=======
-<h3>Fixed</h3>
-<ul>
->>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
 <li>Preserve the request body when the LLM emits it as a JSON object (or array) instead of a string;
 previously the body was silently dropped (empty body), causing logins and other requests to fail
 and preventing values from being extracted into the request cache.</li>
@@ -90,12 +190,4 @@ and preventing values from being extracted into the request cache.</li>
 Output panel on every request that declares confirmation criteria, so the flag that confirms the
 vulnerability is clearly visible in the logs. Removed verbose dumps (whole spec / request cache)
 and fixed the LLM response size log that previously printed the entire response body.</li>
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
->>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
->>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
 </ul>

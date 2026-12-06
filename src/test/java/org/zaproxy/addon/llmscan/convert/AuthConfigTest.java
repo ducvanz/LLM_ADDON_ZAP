@@ -25,6 +25,7 @@ import org.junit.jupiter.api.Test;
 
 class AuthConfigTest {
 
+    // Chức năng: Kiểm tra điều kiện shouldParseMultipleHeaderLinesIntoOrderedMap.
     @Test
     void shouldParseMultipleHeaderLinesIntoOrderedMap() {
         AuthConfig auth =
@@ -43,6 +44,7 @@ class AuthConfigTest {
                 .hasSize(3);
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldReturnNoneWhenNothingUseful.
     @Test
     void shouldReturnNoneWhenNothingUseful() {
         assertThat(AuthConfig.fromHeaderText("").mode()).isEqualTo(AuthConfig.Mode.NONE);
@@ -51,6 +53,7 @@ class AuthConfigTest {
         assertThat(AuthConfig.none().isEnabled()).isFalse();
     }
 
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test fromShouldPreferLoginCurlOverHeaders.
     @Test
     void fromShouldPreferLoginCurlOverHeaders() {
         AuthConfig auth = AuthConfig.from("X: y", "curl http://h/login -d x=1", "{}");

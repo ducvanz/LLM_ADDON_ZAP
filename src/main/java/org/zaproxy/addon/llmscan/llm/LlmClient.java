@@ -29,5 +29,6 @@ package org.zaproxy.addon.llmscan.llm;
  */
 public interface LlmClient {
 
+    // Chức năng: Gửi yêu cầu tới LLM và trả về nội dung phản hồi dạng văn bản.
     String complete(LlmRequest request) throws LlmException;
 }

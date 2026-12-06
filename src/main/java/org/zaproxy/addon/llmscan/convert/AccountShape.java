@@ -41,8 +41,10 @@ public final class AccountShape {
 
     private static final ObjectMapper MAPPER = new ObjectMapper();
 
+    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     private AccountShape() {}
 
+    // Chức năng: Lấy tên các field ở cấp ngoài cùng của JSON body.
     /** Names of the top-level fields of a JSON object body; empty for anything else. */
     public static List<String> fieldNames(String body) {
         List<String> names = new ArrayList<>();
@@ -60,6 +62,7 @@ public final class AccountShape {
         return names;
     }
 
+    // Chức năng: Bổ sung các field còn thiếu theo body đăng ký mà server đã chấp nhận.
     /**
      * @param body the scenario's request body (JSON object text)
      * @param acceptedTemplate the body of a registration the server accepted, or {@code null}

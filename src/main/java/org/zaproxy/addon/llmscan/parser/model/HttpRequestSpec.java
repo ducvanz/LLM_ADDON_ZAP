@@ -58,18 +58,22 @@ public final class HttpRequestSpec {
     private Integer matchStatus;
     private Map<String, String> matchHeaders = new LinkedHashMap<>();
 
+    // Chức năng: Trả về giá trị Method.
     public String getMethod() {
         return method;
     }
 
+    // Chức năng: Cập nhật giá trị Method.
     public void setMethod(String method) {
         this.method = method == null ? "GET" : method.toUpperCase();
     }
 
+    // Chức năng: Trả về giá trị Url.
     public String getUrl() {
         return url;
     }
 
+    // Chức năng: Cập nhật giá trị Url.
     public void setUrl(String url) {
         this.url = url;
     }
@@ -78,22 +82,27 @@ public final class HttpRequestSpec {
         return headers;
     }
 
+    // Chức năng: Cập nhật giá trị Headers.
     public void setHeaders(Map<String, String> headers) {
         this.headers = headers == null ? new LinkedHashMap<>() : headers;
     }
 
+    // Chức năng: Trả về giá trị Body.
     public String getBody() {
         return body;
     }
 
+    // Chức năng: Cập nhật giá trị Body.
     public void setBody(String body) {
         this.body = body;
     }
 
+    // Chức năng: Trả về giá trị Note.
     public String getNote() {
         return note;
     }
 
+    // Chức năng: Cập nhật giá trị Note.
     public void setNote(String note) {
         this.note = note;
     }
@@ -102,6 +111,7 @@ public final class HttpRequestSpec {
         return extract;
     }
 
+    // Chức năng: Cập nhật giá trị Extract.
     public void setExtract(Map<String, String> extract) {
         this.extract = extract == null ? new LinkedHashMap<>() : extract;
     }
@@ -110,10 +120,12 @@ public final class HttpRequestSpec {
         return match;
     }
 
+    // Chức năng: Cập nhật giá trị Match.
     public void setMatch(Map<String, String> match) {
         this.match = match == null ? new LinkedHashMap<>() : match;
     }
 
+    // Chức năng: Trả về giá trị Matching.
     /**
      * Chuỗi mô tả cách xác nhận lỗ hổng (version mới). Ví dụ: "Kiểm tra tài khoản test1@gmail.com
      * có trạng thái admin=true".
@@ -122,20 +134,24 @@ public final class HttpRequestSpec {
         return matching;
     }
 
+    // Chức năng: Cập nhật giá trị Matching.
     public void setMatching(String matching) {
         this.matching = (matching == null || matching.isBlank()) ? null : matching.trim();
     }
 
+    // Chức năng: Kiểm tra sự tồn tại Matching.
     /** Có chuỗi matching mô tả (flow xác nhận bằng LLM lần 2) hay không. */
     public boolean hasMatching() {
         return matching != null && !matching.isBlank();
     }
 
+    // Chức năng: Trả về giá trị MatchStatus.
     /** Expected HTTP response status code for vulnerability confirmation, or {@code null}. */
     public Integer getMatchStatus() {
         return matchStatus;
     }
 
+    // Chức năng: Cập nhật giá trị MatchStatus.
     public void setMatchStatus(Integer matchStatus) {
         this.matchStatus = matchStatus;
     }
@@ -148,10 +164,12 @@ public final class HttpRequestSpec {
         return matchHeaders;
     }
 
+    // Chức năng: Cập nhật giá trị MatchHeaders.
     public void setMatchHeaders(Map<String, String> matchHeaders) {
         this.matchHeaders = matchHeaders == null ? new LinkedHashMap<>() : matchHeaders;
     }
 
+    // Chức năng: Kiểm tra sự tồn tại MatchCriteria.
     /**
      * Whether this request declares any vulnerability confirmation criterion: version mới là {@code
      * matching} (chuỗi mô tả để LLM verify lần 2); legacy là response body {@code match}, {@code
@@ -166,6 +184,7 @@ public final class HttpRequestSpec {
                 || (matchHeaders != null && !matchHeaders.isEmpty());
     }
 
+    // Chức năng: Kiểm tra trạng thái Valid.
     /**
      * Basic sanity check performed before this spec is trusted / converted into a ZAP HttpMessage.
      * The LLM output is never trusted blindly - every request must pass this before it is allowed
@@ -204,10 +223,12 @@ public final class HttpRequestSpec {
         }
     }
 
+    // Chức năng: Kiểm tra điều kiện containsPlaceholder.
     private static boolean containsPlaceholder(String input) {
         return input != null && PLACEHOLDER.matcher(input).find();
     }
 
+    // Chức năng: Giải quyết tham chiếu hoặc placeholder trong dữ liệu.
     /**
      * Resolves all {@code {{key}}} placeholders (double curly braces) in this request's URL,
      * headers, body, and matching description using the provided values map. This method mutates
@@ -234,6 +255,7 @@ public final class HttpRequestSpec {
         }
     }
 
+    // Chức năng: Giải quyết tham chiếu hoặc placeholder trong dữ liệu.
     private static String resolveString(String input, Map<String, String> values) {
         Matcher m = PLACEHOLDER.matcher(input);
         StringBuilder sb = new StringBuilder();
@@ -248,6 +270,7 @@ public final class HttpRequestSpec {
         return sb.toString();
     }
 
+    // Chức năng: Trả về giá trị UnresolvedPlaceholders.
     /**
      * Returns the list of unresolved placeholder variable names (e.g. {@code {"alice_token"}}) that
      * remain in the URL, headers, or body after resolution. Placeholders that were successfully
@@ -269,6 +292,7 @@ public final class HttpRequestSpec {
         return unresolved;
     }
 
+    // Chức năng: Trả về giá trị UnresolvedMatchingPlaceholders.
     /**
      * Returns unresolved placeholders in the verification description, independently of request
      * data.
@@ -277,6 +301,7 @@ public final class HttpRequestSpec {
         return findUnresolved(matching);
     }
 
+    // Chức năng: Tìm dữ liệu hoặc bằng chứng thỏa điều kiện.
     private static List<String> findUnresolved(String input) {
         List<String> result = new ArrayList<>();
         if (input == null) {
@@ -289,6 +314,7 @@ public final class HttpRequestSpec {
         return result;
     }
 
+    // Chức năng: Tạo mô tả dạng văn bản cho dữ liệu hoặc trạng thái.
     @Override
     public String toString() {
         return method + " " + url;

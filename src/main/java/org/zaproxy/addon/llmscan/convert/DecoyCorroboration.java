@@ -57,18 +57,22 @@ public final class DecoyCorroboration {
         INCONCLUSIVE
     }
 
+    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     private DecoyCorroboration() {}
 
+    // Chức năng: Tạo tên decoy để phân biệt dữ liệu thật với dữ liệu đối chứng.
     /** A property name no real schema declares, unique to this check. */
     public static String decoyName(String seed) {
         return "llmscan_decoy_" + seed;
     }
 
+    // Chức năng: Tạo giá trị decoy dùng làm dữ liệu đối chứng.
     /** The value sent under {@link #decoyName(String)}. */
     public static String decoyValue(String seed) {
         return "zz-decoy-" + seed;
     }
 
+    // Chức năng: Thêm dữ liệu được chỉ định vào cấu trúc đang quản lý.
     /**
      * Adds the decoy field to a JSON object write body, keeping every field the scenario already
      * sends (a required field must still be present for the decoy write to be accepted on its own

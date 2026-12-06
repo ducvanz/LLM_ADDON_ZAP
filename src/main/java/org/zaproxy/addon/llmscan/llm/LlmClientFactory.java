@@ -28,12 +28,15 @@ import java.util.List;
  */
 public final class LlmClientFactory {
 
+    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     private LlmClientFactory() {}
 
+    // Chức năng: Tạo đối tượng hoặc dữ liệu cho bước tiếp theo.
     public static LlmClient create() {
         return new OpenAiCompatibleClient();
     }
 
+    // Chức năng: Tạo đối tượng hoặc dữ liệu cho bước tiếp theo.
     /**
      * Tạo client xoay vòng qua N API configs (version mới). Nếu danh sách rỗng/null thì fallback về
      * single client.

@@ -24,8 +24,10 @@ public final class RequestPacer {
     private static final long MIN_INTERVAL_MILLIS = 500L;
     private static long lastPermitMillis;
 
+    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     private RequestPacer() {}
 
+    // Chức năng: Chờ lượt gửi tiếp theo để giữ khoảng cách request theo pacing.
     /** Waits until at least 500 ms have elapsed since the previous request was permitted. */
     public static synchronized void awaitPermit() throws InterruptedException {
         long now = System.currentTimeMillis();

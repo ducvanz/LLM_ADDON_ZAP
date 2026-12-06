@@ -24,14 +24,17 @@ public class LlmException extends Exception {
 
     private static final long serialVersionUID = 1L;
 
+    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     public LlmException(String message) {
         super(message);
     }
 
+    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     public LlmException(String message, Throwable cause) {
         super(message, cause);
     }
 
+    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     /** Failure reported by the endpoint with an HTTP status (and optional server retry hint). */
     public LlmException(String message, int statusCode, long retryAfterMillis) {
         super(message);
@@ -42,16 +45,19 @@ public class LlmException extends Exception {
     private int statusCode;
     private long retryAfterMillis = -1;
 
+    // Chức năng: Trả về giá trị StatusCode.
     /** HTTP status of the failed call, or 0 when the failure was not an HTTP error. */
     public int getStatusCode() {
         return statusCode;
     }
 
+    // Chức năng: Trả về giá trị RetryAfterMillis.
     /** Server hint (ms) of when a retry may succeed, or -1 if none was given. */
     public long getRetryAfterMillis() {
         return retryAfterMillis;
     }
 
+    // Chức năng: Kiểm tra trạng thái Retryable.
     /** Rate limits, timeouts and transient server errors are worth retrying. */
     public boolean isRetryable() {
         return statusCode == 429 || statusCode == 408 || statusCode >= 500 || statusCode == 0;

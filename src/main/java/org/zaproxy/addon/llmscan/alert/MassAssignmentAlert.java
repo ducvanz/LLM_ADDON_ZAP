@@ -48,8 +48,10 @@ public final class MassAssignmentAlert {
 
     private static final String ALERT_REF = PLUGIN_ID + "-1";
 
+    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     private MassAssignmentAlert() {}
 
+    // Chức năng: Tạo alert ZAP từ bằng chứng phát hiện và thông tin scenario.
     /**
      * Builds and raises the Mass Assignment alert, attached to the given message/history reference,
      * via {@link ExtensionAlert}.
@@ -64,6 +66,7 @@ public final class MassAssignmentAlert {
         raise(message, historyRef, evidence, otherInfo, "");
     }
 
+    // Chức năng: Tạo alert ZAP từ bằng chứng phát hiện và thông tin scenario.
     /** Raises the alert and appends the executed scenario to its description for ZAP reports. */
     public static void raise(
             HttpMessage message,
@@ -97,6 +100,7 @@ public final class MassAssignmentAlert {
         }
     }
 
+    // Chức năng: Bổ sung thông tin scenario vào nội dung alert.
     private static String withScenarioDetails(String scenarioDetails) {
         String description = Constant.messages.getString("llmscan.alert.massassignment.desc");
         return scenarioDetails == null || scenarioDetails.isBlank()
@@ -104,6 +108,7 @@ public final class MassAssignmentAlert {
                 : description + "\n\nConfirmed scenario:\n" + scenarioDetails;
     }
 
+    // Chức năng: Trả về giá trị ExampleAlert.
     /**
      * Returns an example alert (no message/history reference attached) used to describe the alert
      * in documentation and tests.
@@ -114,6 +119,7 @@ public final class MassAssignmentAlert {
         return baseBuilder().build();
     }
 
+    // Chức năng: Tạo Alert.Builder với các trường cơ bản dùng chung.
     private static Alert.Builder baseBuilder() {
         return Alert.builder()
                 .setPluginId(PLUGIN_ID)

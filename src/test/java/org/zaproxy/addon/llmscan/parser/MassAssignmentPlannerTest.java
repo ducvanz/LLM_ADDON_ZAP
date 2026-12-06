@@ -77,6 +77,7 @@ class MassAssignmentPlannerTest {
             ]
             """;
 
+    // Chức năng: Kiểm tra điều kiện shouldInjectUndocumentedAdminFlagIntoSignUpAndReadItBackAsTheNewUser.
     @Test
     void shouldInjectUndocumentedAdminFlagIntoSignUpAndReadItBackAsTheNewUser() {
         List<RequestSequence> plan =
@@ -96,6 +97,7 @@ class MassAssignmentPlannerTest {
                 .containsEntry("Authorization", "Bearer {{probe_token}}");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldInjectEnumRoleIntoCreateAndReadBackFromListEndpoint.
     @Test
     void shouldInjectEnumRoleIntoCreateAndReadBackFromListEndpoint() {
         List<RequestSequence> plan =
@@ -112,6 +114,7 @@ class MassAssignmentPlannerTest {
                 .isEqualTo("GET http://h:8081/users");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldNotInjectFieldsFromAnotherResource.
     @Test
     void shouldNotInjectFieldsFromAnotherResource() {
         List<RequestSequence> plan = MassAssignmentPlanner.plan(OWASP, "http://h", "1", false, 12);
@@ -133,6 +136,7 @@ class MassAssignmentPlannerTest {
                 .allSatisfy(r -> assertThat(r.getBody()).doesNotContain("\"price\""));
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldNotInjectFieldsTheWriteEndpointDocuments.
     @Test
     void shouldNotInjectFieldsTheWriteEndpointDocuments() {
         List<RequestSequence> plan = MassAssignmentPlanner.plan(APIS, "http://h", "1", true, 12);
@@ -143,6 +147,7 @@ class MassAssignmentPlannerTest {
                 .allSatisfy(r -> assertThat(r.getBody()).doesNotContain("\"email\":true"));
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldSkipWritesThatNeedASessionWhenNotAuthenticated.
     @Test
     void shouldSkipWritesThatNeedASessionWhenNotAuthenticated() {
         List<RequestSequence> plan = MassAssignmentPlanner.plan(APIS, "http://h", "1", false, 12);
@@ -152,6 +157,7 @@ class MassAssignmentPlannerTest {
                 .noneMatch(r -> r.getUrl().endsWith("/books/v1") && "POST".equals(r.getMethod()));
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldRespectMaximumAndIgnoreInvalidInput.
     @Test
     void shouldRespectMaximumAndIgnoreInvalidInput() {
         assertThat(MassAssignmentPlanner.plan(APIS, "http://h", "1", true, 1)).hasSize(1);
@@ -159,6 +165,7 @@ class MassAssignmentPlannerTest {
         assertThat(MassAssignmentPlanner.plan(APIS, "", "1", true, 5)).isEmpty();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldRankPrivilegeFlagsAheadOfOtherCandidates.
     @Test
     void shouldRankPrivilegeFlagsAheadOfOtherCandidates() {
         assertThat(MassAssignmentPlanner.priority("admin", "boolean"))
@@ -167,6 +174,7 @@ class MassAssignmentPlannerTest {
         assertThat(MassAssignmentPlanner.priority("isVerified", "string")).isEqualTo(1);
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldSpreadBudgetAcrossManyResourcesInsteadOfExhaustingItOnTheFirstOne.
     @Test
     void shouldSpreadBudgetAcrossManyResourcesInsteadOfExhaustingItOnTheFirstOne() {
         // 30 independent resources, each with a GET (array response exposing "role") and a POST
@@ -199,6 +207,7 @@ class MassAssignmentPlannerTest {
         assertThat(resourcesTouched).hasSize(10);
     }
 
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test resourceKeyUsesFirstMeaningfulSegment.
     @Test
     void resourceKeyUsesFirstMeaningfulSegment() {
         assertThat(MassAssignmentPlanner.resourceKey("/users/{id}")).isEqualTo("users");
@@ -208,6 +217,7 @@ class MassAssignmentPlannerTest {
                 .isEqualTo("document-store");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldSpreadProbesOverCategoriesInsteadOfOnlyPrivilegeFlags.
     @Test
     void shouldSpreadProbesOverCategoriesInsteadOfOnlyPrivilegeFlags() {
         StringBuilder apis = new StringBuilder("[");
@@ -249,6 +259,7 @@ class MassAssignmentPlannerTest {
                 .isLessThanOrEqualTo(2);
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldSendAClientChosenIdentifierThatIsUniquePerScenario.
     @Test
     void shouldSendAClientChosenIdentifierThatIsUniquePerScenario() {
         List<RequestSequence> plan =
@@ -265,6 +276,7 @@ class MassAssignmentPlannerTest {
         assertThat(plan.get(0).getRequests().get(0).getBody()).contains("llmscan-id-{{run_id}}");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldNeverSkipAnOpenEndedResourceEvenFarDownAHugeSpec.
     @Test
     void shouldNeverSkipAnOpenEndedResourceEvenFarDownAHugeSpec() {
         // 30 ordinary resources come first in the spec, then one resource whose write schema
@@ -301,6 +313,7 @@ class MassAssignmentPlannerTest {
                 .anyMatch(sequence -> sequence.getRequests().get(0).getUrl().contains("/feedback"));
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldRecogniseAdditionalPropertiesTrueAsOpenEnded.
     @Test
     void shouldRecogniseAdditionalPropertiesTrueAsOpenEnded() {
         com.fasterxml.jackson.databind.JsonNode openEnded =
@@ -316,6 +329,7 @@ class MassAssignmentPlannerTest {
         assertThat(MassAssignmentPlanner.isOpenEnded(closed)).isFalse();
     }
 
+    // Chức năng: Phân tích dữ liệu đầu vào thành cấu trúc dữ liệu.
     private static com.fasterxml.jackson.databind.JsonNode parseFirst(String apisJson) {
         try {
             return new com.fasterxml.jackson.databind.ObjectMapper().readTree(apisJson).get(0);
@@ -324,6 +338,7 @@ class MassAssignmentPlannerTest {
         }
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldGenerateAnIdCollisionProbeWhenTheWriteAcceptsAClientChosenId.
     @Test
     void shouldGenerateAnIdCollisionProbeWhenTheWriteAcceptsAClientChosenId() {
         String apis =
@@ -352,6 +367,7 @@ class MassAssignmentPlannerTest {
                                 .replaceAll(".*\"id\":(\"[^\"]+\").*", "$1"));
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldNotGenerateAnIdCollisionProbeWithoutAClientSettableIdOrAMarkerField.
     @Test
     void shouldNotGenerateAnIdCollisionProbeWithoutAClientSettableIdOrAMarkerField() {
         String noId =
@@ -367,6 +383,7 @@ class MassAssignmentPlannerTest {
                 .noneMatch(s -> s.getName().startsWith("det-idcollision-"));
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldPreferARecordOwnershipIdentityFieldOverAPlainForeignKeyReference.
     @Test
     void shouldPreferARecordOwnershipIdentityFieldOverAPlainForeignKeyReference() {
         // Both "user_id" (who performed this action) and "model_id" (which other resource this

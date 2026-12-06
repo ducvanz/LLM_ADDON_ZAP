@@ -77,11 +77,13 @@ public final class MassAssignmentPlanner {
     private static final Pattern MARKER_EXCLUDE =
             Pattern.compile("(?i)id|.*password.*|.*token.*|email|.*secret.*");
 
+    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     private MassAssignmentPlanner() {}
 
     /** A property worth injecting, with the value to send. */
     record Candidate(String name, Object value, int priority) {}
 
+    // Chức năng: Lập kế hoạch cho bước xử lý tiếp theo.
     /**
      * @param authenticated whether a session token ({@code {{auth_token}}}) is available
      * @param max upper bound on the number of probes returned
@@ -95,6 +97,7 @@ public final class MassAssignmentPlanner {
         return plan(extractedApisJson, baseUrl, suffix, authenticated, max, true);
     }
 
+    // Chức năng: Lập kế hoạch cho bước xử lý tiếp theo.
     /** As above; {@code fillArrays} selects empty or one-element sample arrays in write bodies. */
     public static List<RequestSequence> plan(
             String extractedApisJson,
@@ -147,9 +150,11 @@ public final class MassAssignmentPlanner {
         return sequences;
     }
 
+    // Chức năng: Xử lý bước Task trong lớp MassAssignmentPlanner.
     /** One write endpoint paired with one candidate property to inject into it. */
     private record Task(JsonNode write, Candidate candidate) {}
 
+    // Chức năng: Xử lý bước tasksRoundRobinByResource trong lớp MassAssignmentPlanner.
     /**
      * Orders (write, candidate) tasks so every resource is visited once before any resource is
      * visited twice. Without this, a spec with many resources but few writes-per-resource would
@@ -222,6 +227,7 @@ public final class MassAssignmentPlanner {
         return ordered;
     }
 
+    // Chức năng: Xử lý bước pollLeastUsed trong lớp MassAssignmentPlanner.
     /** Removes and returns the task whose priority tier has been dispatched the fewest times. */
     private static Task pollLeastUsed(
             java.util.ArrayDeque<Task> queue, Map<Integer, Integer> used) {
@@ -240,6 +246,7 @@ public final class MassAssignmentPlanner {
 
     // ------------------------------------------------------------------
 
+    // Chức năng: Tạo đối tượng hoặc dữ liệu cho bước tiếp theo.
     private static RequestSequence build(
             JsonNode apis,
             JsonNode write,
@@ -295,6 +302,7 @@ public final class MassAssignmentPlanner {
         return sequence;
     }
 
+    // Chức năng: Xử lý bước declaresClientId trong lớp MassAssignmentPlanner.
     /** Whether the write's own schema declares a client-settable, top-level {@code id} field. */
     private static boolean declaresClientId(JsonNode write) {
         for (JsonNode field : write.path("requestBody").path("fields")) {
@@ -306,6 +314,7 @@ public final class MassAssignmentPlanner {
         return false;
     }
 
+    // Chức năng: Xử lý bước firstMarkerField trong lớp MassAssignmentPlanner.
     /**
      * A plain, free-text string field (not {@code id} itself, a credential, an enum, a uuid or a
      * date) the write's own schema declares, to use as a distinguishing marker between two writes
@@ -331,6 +340,7 @@ public final class MassAssignmentPlanner {
         return null;
     }
 
+    // Chức năng: Tạo đối tượng hoặc dữ liệu cho bước tiếp theo.
     /**
      * Two independent writes that both claim the same client-chosen {@code id}, then one read: if
      * the record now shows the SECOND write's marker value, the id was never checked for uniqueness
@@ -407,6 +417,7 @@ public final class MassAssignmentPlanner {
         return sequence;
     }
 
+    // Chức năng: Đọc và phân tích dữ liệu đầu vào.
     /** GET operations that return {@code property} and whose path parameters can be filled. */
     private static List<HttpRequestSpec> readers(
             JsonNode apis,
@@ -448,6 +459,7 @@ public final class MassAssignmentPlanner {
         return readers;
     }
 
+    // Chức năng: Giải quyết tham chiếu hoặc placeholder trong dữ liệu.
     /**
      * Fills path parameters from the values the probe itself sent (a parameter named like a body
      * field), or with the session user for user-like parameters; null when one cannot be filled.
@@ -479,6 +491,7 @@ public final class MassAssignmentPlanner {
         return url.append(template.substring(last)).toString();
     }
 
+    // Chức năng: Xử lý bước lookup trong lớp MassAssignmentPlanner.
     private static Object lookup(Map<String, Object> body, String name) {
         for (Map.Entry<String, Object> entry : body.entrySet()) {
             if (entry.getKey().equalsIgnoreCase(name)) {
@@ -488,6 +501,7 @@ public final class MassAssignmentPlanner {
         return null;
     }
 
+    // Chức năng: Xử lý bước returns trong lớp MassAssignmentPlanner.
     private static boolean returns(JsonNode api, String property) {
         for (JsonNode response : api.path("responseBody")) {
             for (JsonNode field : response.path("fields")) {
@@ -499,6 +513,7 @@ public final class MassAssignmentPlanner {
         return false;
     }
 
+    // Chức năng: Kiểm tra khả năng didatesFor.
     /**
      * Candidate privileged fields for a write: taken only from responses of the SAME resource (the
      * write's own path, ignoring path parameters), excluding the fields the write already
@@ -540,6 +555,7 @@ public final class MassAssignmentPlanner {
         return chosen;
     }
 
+    // Chức năng: Xử lý bước resourceKey trong lớp MassAssignmentPlanner.
     /**
      * Resource key of a path: its first meaningful segment, skipping path parameters and common
      * prefixes (api, rest, public, internal, version tags). So {@code /users}, {@code /users/{id}}
@@ -595,10 +611,12 @@ public final class MassAssignmentPlanner {
         return outputs;
     }
 
+    // Chức năng: Xác định mức ưu tiên hoặc nhãn phân loại.
     static int priority(String name, String type) {
         return PropertyCategory.of(name, type).priority();
     }
 
+    // Chức năng: Xử lý bước value trong lớp MassAssignmentPlanner.
     private static Object value(String name, String type) {
         // Honour a declared enum: pick the most privileged-looking allowed value (e.g. ROLE_ADMIN)
         // so the server accepts and persists it, otherwise fall back to the last listed value.
@@ -640,6 +658,7 @@ public final class MassAssignmentPlanner {
                 : "llmscan-" + name.toLowerCase(Locale.ROOT);
     }
 
+    // Chức năng: Kiểm tra trạng thái OpenEnded.
     /**
      * The write's body schema declared {@code additionalProperties: true} (Pydantic extra="allow"
      * or an equivalent open-ended JSON Schema object): it structurally accepts field names it never
@@ -649,11 +668,13 @@ public final class MassAssignmentPlanner {
         return write.path("requestBody").path("additionalProperties").asBoolean(false);
     }
 
+    // Chức năng: Kiểm tra trạng thái Write.
     private static boolean isWrite(JsonNode api) {
         String method = method(api);
         return "POST".equals(method) || "PUT".equals(method) || "PATCH".equals(method);
     }
 
+    // Chức năng: Kiểm tra trạng thái Injectable.
     /** A JSON-object body that is not a login or password operation. */
     private static boolean isInjectable(JsonNode api) {
         if (api.path("requestBody").path("fields").isEmpty()) {
@@ -666,6 +687,7 @@ public final class MassAssignmentPlanner {
                 || api.path("requestBody").path("mediaType").asText("").contains("multipart"));
     }
 
+    // Chức năng: Tạo đối tượng hoặc dữ liệu cho bước tiếp theo.
     private static boolean createsUser(JsonNode api) {
         return "POST".equals(method(api))
                 && CREATES_USER.matcher(path(api)).find()
@@ -679,6 +701,7 @@ public final class MassAssignmentPlanner {
                 && !ProbePlanner.isAuthPath(path(api));
     }
 
+    // Chức năng: Kiểm tra sự tồn tại ExactIdentityField.
     /** A field that names the account itself (not e.g. {@code new_email} of an existing one). */
     private static boolean hasExactIdentityField(JsonNode api) {
         for (JsonNode field : api.path("requestBody").path("fields")) {
@@ -692,6 +715,7 @@ public final class MassAssignmentPlanner {
         return false;
     }
 
+    // Chức năng: Kiểm tra sự tồn tại Field.
     private static boolean hasField(JsonNode api, String part) {
         for (JsonNode field : api.path("requestBody").path("fields")) {
             if (field.path("path").asText().toLowerCase(Locale.ROOT).contains(part)) {
@@ -701,19 +725,23 @@ public final class MassAssignmentPlanner {
         return false;
     }
 
+    // Chức năng: Xử lý bước method trong lớp MassAssignmentPlanner.
     private static String method(JsonNode api) {
         return api.path("method").asText().toUpperCase(Locale.ROOT);
     }
 
+    // Chức năng: Xử lý bước path trong lớp MassAssignmentPlanner.
     private static String path(JsonNode api) {
         return api.path("path").asText();
     }
 
+    // Chức năng: Lấy thành phần cuối của path.
     private static String lastSegment(String path) {
         String p = path.replaceAll("\\[.*?\\]", "");
         return p.substring(p.lastIndexOf('.') + 1);
     }
 
+    // Chức năng: Xử lý bước json trong lớp MassAssignmentPlanner.
     private static String json(Map<String, Object> body) {
         try {
             return MAPPER.writeValueAsString(body);

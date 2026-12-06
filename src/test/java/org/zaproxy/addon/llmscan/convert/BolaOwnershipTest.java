@@ -26,11 +26,13 @@ import org.junit.jupiter.api.Test;
 
 class BolaOwnershipTest {
 
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test id.
     private static String id(String token) {
         return BolaOwnership.identityOf(
                 Map.of("Authorization", "Bearer " + token, "Content-Type", "application/json"));
     }
 
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test identityIgnoresNonCredentialHeaders.
     @Test
     void identityIgnoresNonCredentialHeaders() {
         assertThat(BolaOwnership.identityOf(Map.of("Content-Type", "application/json"))).isEmpty();
@@ -38,6 +40,7 @@ class BolaOwnershipTest {
         assertThat(id("a")).isNotEqualTo(id("b")).contains("authorization");
     }
 
+    // Chức năng: Đọc và phân tích dữ liệu đầu vào.
     @Test
     void readerWithAnotherCredentialThanTheCreatorIsAFinding() {
         BolaOwnership ownership = new BolaOwnership();
@@ -46,6 +49,7 @@ class BolaOwnershipTest {
         assertThat(ownership.denial(id("bob"))).isNull();
     }
 
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test ownerReadingOwnObjectIsNotAFinding.
     @Test
     void ownerReadingOwnObjectIsNotAFinding() {
         BolaOwnership ownership = new BolaOwnership();
@@ -54,11 +58,13 @@ class BolaOwnershipTest {
         assertThat(ownership.denial(id("alice"))).contains("same credential");
     }
 
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test aCheckWithoutAnyEarlierWriteIsNotAFinding.
     @Test
     void aCheckWithoutAnyEarlierWriteIsNotAFinding() {
         assertThat(new BolaOwnership().denial(id("bob"))).contains("no earlier request");
     }
 
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test anApplicationWithoutCredentialsIsJudgedOnTheCreationAlone.
     @Test
     void anApplicationWithoutCredentialsIsJudgedOnTheCreationAlone() {
         BolaOwnership ownership = new BolaOwnership();
@@ -68,6 +74,7 @@ class BolaOwnershipTest {
         assertThat(ownership.denial(id("bob"))).isNull();
     }
 
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test responsesThatCanNeverProveAccessAreDenied.
     @Test
     void responsesThatCanNeverProveAccessAreDenied() {
         assertThat(BolaOwnership.responseDenial("POST", 200, "{\"token\":\"x\"}", true))

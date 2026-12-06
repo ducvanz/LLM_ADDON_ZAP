@@ -30,11 +30,6 @@ import org.zaproxy.addon.llmscan.confirm.ScanKnowledge;
 import org.zaproxy.addon.llmscan.parser.ProbePlanner;
 import org.zaproxy.addon.llmscan.parser.model.RequestSequence;
 
-/**
- * Runs the deterministic reconnaissance planned by {@link ProbePlanner} through ZAP (so the traffic
- * shows in History) and keeps what it learned: the response observations for the LLM, and the
- * authenticated session values that every later scenario can use without logging in again.
- */
 public final class BaselineProbe {
 
     private final List<String> observations = new ArrayList<>();
@@ -43,8 +38,10 @@ public final class BaselineProbe {
     private boolean usable;
     private final ScanKnowledge knowledge = new ScanKnowledge();
 
+    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     private BaselineProbe() {}
 
+    // Chức năng: Lập và chạy auth probe từ OpenAPI, thu observation và seed token nếu có.
     /** Runs the probe; {@link #isUsable()} is false when the spec has no login/register pair. */
     public static BaselineProbe run(
             String extractedApis,
@@ -54,6 +51,7 @@ public final class BaselineProbe {
         return run(extractedApis, targetUrl, timeoutSeconds, cacheObserver, null);
     }
 
+    // Chức năng: Lập và chạy auth probe từ OpenAPI, thu observation và seed token nếu có.
     public static BaselineProbe run(
             String extractedApis,
             String targetUrl,
@@ -92,6 +90,7 @@ public final class BaselineProbe {
         return probe;
     }
 
+    // Chức năng: Ghi nhận hoặc nạp dữ liệu cho các bước sau.
     /**
      * Seeds a bearer token supplied by the user (APIs that use a static API key instead of a login
      * endpoint). Marks the scan as authenticated so protected operations are not filtered out, and
@@ -106,6 +105,7 @@ public final class BaselineProbe {
         }
     }
 
+    // Chức năng: Ghi nhận hoặc nạp dữ liệu cho các bước sau.
     /**
      * Seeds an arbitrary session header (e.g. {@code x-api-key}) sent on every request. Marks the
      * scan as authenticated so protected operations are not filtered out.
@@ -117,19 +117,23 @@ public final class BaselineProbe {
         }
     }
 
+    // Chức năng: Kiểm tra trạng thái Usable.
     /** A probe ran (its observations replace the LLM-generated baseline). */
     public boolean isUsable() {
         return usable;
     }
 
+    // Chức năng: Kiểm tra trạng thái Authenticated.
     public boolean isAuthenticated() {
         return seeded.containsKey(ProbePlanner.TOKEN_ALIAS) || !sessionHeaders.isEmpty();
     }
 
+    // Chức năng: Trả về giá trị Observations.
     public List<String> getObservations() {
         return observations;
     }
 
+    // Chức năng: Tạo cache scenario mới và nạp token, run_id cùng session header đã thu được.
     /** A fresh cache pre-loaded with the session values learned by the probe. */
     public RequestCache newCache(Consumer<Map<String, String>> observer) {
         RequestCache cache = new RequestCache(observer);
@@ -139,15 +143,18 @@ public final class BaselineProbe {
         return cache;
     }
 
+    // Chức năng: Trả về ScanKnowledge chứa hiểu biết tích lũy từ các request.
     /** What the scan learned about the live API from ordinary requests (see ScanKnowledge). */
     public ScanKnowledge knowledge() {
         return knowledge;
     }
 
+    // Chức năng: Tạo mô tả dạng văn bản cho dữ liệu hoặc trạng thái.
     public String describeKnowledge() {
         return knowledge.describe();
     }
 
+    // Chức năng: Tạo mô tả dạng văn bản cho dữ liệu hoặc trạng thái.
     /** Text appended to the observations so the LLM knows what is already in the cache. */
     public String describeSeededCache() {
         String runId =

@@ -26,6 +26,7 @@ import org.zaproxy.addon.llmscan.parser.model.HttpRequestSpec;
 
 class CurlParserTest {
 
+    // Chức năng: Kiểm tra điều kiện shouldParseMethodUrlHeadersAndBody.
     @Test
     void shouldParseMethodUrlHeadersAndBody() {
         HttpRequestSpec spec =
@@ -43,6 +44,7 @@ class CurlParserTest {
         assertThat(spec.getBody()).contains("\"username\":\"name1\"");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldDefaultToPostWhenDataPresentAndGetOtherwise.
     @Test
     void shouldDefaultToPostWhenDataPresentAndGetOtherwise() {
         assertThat(CurlParser.parse("curl http://h/api --data 'x=1'").getMethod())
@@ -50,6 +52,7 @@ class CurlParserTest {
         assertThat(CurlParser.parse("curl http://h/api").getMethod()).isEqualTo("GET");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldHandleBareUrlAndLineContinuations.
     @Test
     void shouldHandleBareUrlAndLineContinuations() {
         HttpRequestSpec spec =
@@ -63,6 +66,7 @@ class CurlParserTest {
         assertThat(spec.getMethod()).isEqualTo("POST");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldFoldCookieFlagIntoHeader.
     @Test
     void shouldFoldCookieFlagIntoHeader() {
         HttpRequestSpec spec =
@@ -72,6 +76,7 @@ class CurlParserTest {
         assertThat(spec.getMethod()).isEqualTo("DELETE");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldParseWindowsCmdCaretEscapedCurl.
     @Test
     void shouldParseWindowsCmdCaretEscapedCurl() {
         String cmd =
@@ -89,6 +94,7 @@ class CurlParserTest {
         assertThat(spec.getBody()).isEqualTo("{\"email\":\"a@b.com\"}");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldReturnNullWhenNoUrl.
     @Test
     void shouldReturnNullWhenNoUrl() {
         assertThat(CurlParser.parse("curl -X POST -H 'A: b'")).isNull();

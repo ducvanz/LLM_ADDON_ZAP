@@ -1,22 +1,3 @@
-/*
- * Zed Attack Proxy (ZAP) and its related class files.
- *
- * ZAP is an HTTP/HTTPS proxy for assessing web application security.
- *
- * Copyright 2026 The ZAP Development Team
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package org.zaproxy.addon.llmscan.llm;
 
 import java.util.ArrayList;
@@ -48,10 +29,12 @@ public final class RotatingLlmClient implements LlmClient {
     private volatile int lastUsedIndex = -1;
     private final LlmClient delegate;
 
+    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     public RotatingLlmClient(List<LlmApiConfig> configs) {
         this(configs, new OpenAiCompatibleClient());
     }
 
+    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     public RotatingLlmClient(List<LlmApiConfig> configs, LlmClient delegate) {
         if (configs == null || configs.isEmpty()) {
             throw new IllegalArgumentException("RotatingLlmClient cần ít nhất 1 API config.");
@@ -74,22 +57,26 @@ public final class RotatingLlmClient implements LlmClient {
         this.delegate = delegate == null ? new OpenAiCompatibleClient() : delegate;
     }
 
+    // Chức năng: Xử lý bước peekNext trong lớp RotatingLlmClient.
     /** API sẽ được dùng cho lần gọi kế tiếp (không tiến con trỏ). */
     public LlmApiConfig peekNext() {
         int idx = Math.floorMod(cursor.get(), configs.size());
         return configs.get(idx).copy();
     }
 
+    // Chức năng: Xử lý bước size trong lớp RotatingLlmClient.
     /** Chỉ số vòng hiện tại (để log/debug). */
     public int size() {
         return configs.size();
     }
 
+    // Chức năng: Trả về giá trị TotalCalls.
     /** Tổng số lần đã gọi qua client xoay vòng (gồm cả lần 1 sinh kịch bản + các lần verify). */
     public int getTotalCalls() {
         return totalCalls.get();
     }
 
+    // Chức năng: Trả về giá trị CallStats.
     /** Per-entry attempt/result counts, suitable for scan summary logging. */
     public List<String> getCallStats() {
         List<String> stats = new ArrayList<>();
@@ -113,10 +100,12 @@ public final class RotatingLlmClient implements LlmClient {
         return stats;
     }
 
+    // Chức năng: Đếm dữ liệu theo tiêu chí countAttemptsFor.
     private int countAttemptsFor(int index) {
         return attempts.get(index);
     }
 
+    // Chức năng: Trả về giá trị LastUsedIndex.
     /** Index 0-based của API vừa dùng gần nhất, -1 nếu chưa gọi lần nào. */
     public int getLastUsedIndex() {
         return lastUsedIndex;
@@ -139,12 +128,14 @@ public final class RotatingLlmClient implements LlmClient {
 
     private volatile long lastCallStart;
 
+    // Chức năng: Cập nhật giá trị Pacing.
     /** Sets the pacing range; {@code 0, 0} disables it (used by tests). */
     void setPacing(long minMillis, long maxMillis) {
         this.minGapMillis = minMillis;
         this.maxGapMillis = Math.max(minMillis, maxMillis);
     }
 
+    // Chức năng: Xử lý bước pace trong lớp RotatingLlmClient.
     private void pace() {
         if (maxGapMillis <= 0 || lastCallStart == 0) {
             return;
@@ -170,10 +161,12 @@ public final class RotatingLlmClient implements LlmClient {
         void sleep(long millis) throws InterruptedException;
     }
 
+    // Chức năng: Cập nhật giá trị Sleeper.
     void setSleeper(Sleeper sleeper) {
         this.sleeper = sleeper;
     }
 
+    // Chức năng: Tạo phản hồi LLM giả lập cho request nhận được.
     @Override
     public String complete(LlmRequest request) throws LlmException {
         int maxAttempts = configs.size() * ATTEMPTS_PER_API;
@@ -210,6 +203,7 @@ public final class RotatingLlmClient implements LlmClient {
         throw last != null ? last : new LlmException("LLM call not attempted");
     }
 
+    // Chức năng: Xử lý bước pickApi trong lớp RotatingLlmClient.
     /** Next API in round-robin order, preferring one that is not currently rate limited. */
     private int pickApi() {
         long now = System.currentTimeMillis();
@@ -230,10 +224,12 @@ public final class RotatingLlmClient implements LlmClient {
         return best;
     }
 
+    // Chức năng: Xử lý bước waitFor trong lớp RotatingLlmClient.
     private long waitFor(int idx) {
         return blockedUntil[idx] - System.currentTimeMillis();
     }
 
+    // Chức năng: Gọi hoặc gửi thông tin tới thành phần đích.
     private String callApi(int idx, LlmRequest request) throws LlmException {
         pace();
         lastCallStart = System.currentTimeMillis();

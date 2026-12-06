@@ -66,20 +66,24 @@ public enum PropertyCategory {
 
     private final String label;
 
+    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     PropertyCategory(String label) {
         this.label = label;
     }
 
+    // Chức năng: Xác định mức ưu tiên hoặc nhãn phân loại.
     /** Human readable name used in prompts and logs. */
     public String label() {
         return label;
     }
 
+    // Chức năng: Xác định mức ưu tiên hoặc nhãn phân loại.
     /** Lower is probed earlier; {@link #OTHER} is 9 and is never probed. */
     public int priority() {
         return this == OTHER ? 9 : ordinal();
     }
 
+    // Chức năng: Kiểm tra trạng thái ActorIdentity.
     /**
      * Whether {@code name} looks like it records WHO performed or owns this specific record (e.g.
      * {@code user_id}, {@code author_id}, {@code submitted_by}), as opposed to a plain reference to
@@ -94,6 +98,7 @@ public enum PropertyCategory {
         return ACTOR_IDENTITY_NAME.matcher(name).matches();
     }
 
+    // Chức năng: Xử lý bước of trong lớp PropertyCategory.
     /** Category of a property given its declared type (may be empty). */
     public static PropertyCategory of(String name, String type) {
         String lowerType = type == null ? "" : type.toLowerCase(Locale.ROOT);

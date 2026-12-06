@@ -41,6 +41,7 @@ public final class ScanOutputBudget {
      */
     public static final int BOLA_ATTACK_COMPLETION_LIMIT = 6000;
 
+    // Chức năng: Xử lý bước attackCompletionLimit trong lớp ScanOutputBudget.
     /** Completion limit for an attack call of the given vulnerability type. */
     public static int attackCompletionLimit(boolean bola) {
         return bola ? BOLA_ATTACK_COMPLETION_LIMIT : ATTACK_MAX_OUTPUT_TOKENS;
@@ -61,14 +62,17 @@ public final class ScanOutputBudget {
     private static final int JSON_AND_PROMPT_TAIL_RESERVE = 500;
     private static final int ESTIMATED_TOKENS_PER_SCENARIO = 1000;
 
+    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     private ScanOutputBudget() {}
 
+    // Chức năng: Xử lý bước maxScenarios trong lớp ScanOutputBudget.
     public static int maxScenarios(int maxOutputTokens) {
         return Math.max(
                 1,
                 (maxOutputTokens - JSON_AND_PROMPT_TAIL_RESERVE) / ESTIMATED_TOKENS_PER_SCENARIO);
     }
 
+    // Chức năng: Xử lý bước enforceScenarioLimit trong lớp ScanOutputBudget.
     /** Drops parsed extras defensively if the model ignores its stated scenario limit. */
     public static int enforceScenarioLimit(ImportResult result, int maxOutputTokens) {
         int limit = maxScenarios(maxOutputTokens);

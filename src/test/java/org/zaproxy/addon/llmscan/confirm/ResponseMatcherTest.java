@@ -26,6 +26,7 @@ import org.junit.jupiter.api.Test;
 
 class ResponseMatcherTest {
 
+    // Chức năng: Kiểm tra điều kiện shouldConfirmWhenAllExpectedValuesMatch.
     @Test
     void shouldConfirmWhenAllExpectedValuesMatch() {
         String response = "{\"id\": 1, \"admin\": true, \"role\": \"admin\"}";
@@ -38,6 +39,7 @@ class ResponseMatcherTest {
         assertThat(report.getActual()).containsEntry("admin", "true");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldConfirmNestedFieldWithDotPath.
     @Test
     void shouldConfirmNestedFieldWithDotPath() {
         String response = "{\"data\": {\"admin\": true}}";
@@ -50,6 +52,7 @@ class ResponseMatcherTest {
         assertThat(report.getActual()).containsEntry("data.admin", "true");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldConfirmNumericAndStringValues.
     @Test
     void shouldConfirmNumericAndStringValues() {
         String response = "{\"price\": 0, \"role\": \"admin\"}";
@@ -64,6 +67,7 @@ class ResponseMatcherTest {
         assertThat(report.isConfirmed()).isTrue();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldNotConfirmWhenValueDiffers.
     @Test
     void shouldNotConfirmWhenValueDiffers() {
         String response = "{\"admin\": false}";
@@ -76,6 +80,7 @@ class ResponseMatcherTest {
         assertThat(report.getActual()).isEmpty();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldNotConfirmWhenFieldIsMissing.
     @Test
     void shouldNotConfirmWhenFieldIsMissing() {
         String response = "{\"id\": 1}";
@@ -87,6 +92,7 @@ class ResponseMatcherTest {
         assertThat(report.isConfirmed()).isFalse();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldNotConfirmWhenOnlySomeExpectedValuesMatch.
     @Test
     void shouldNotConfirmWhenOnlySomeExpectedValuesMatch() {
         String response = "{\"admin\": true, \"role\": \"user\"}";
@@ -102,6 +108,7 @@ class ResponseMatcherTest {
         assertThat(report.getActual()).containsEntry("admin", "true");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldNotConfirmWithEmptyOrNullMatch.
     @Test
     void shouldNotConfirmWithEmptyOrNullMatch() {
         assertThat(
@@ -116,6 +123,7 @@ class ResponseMatcherTest {
                 .isFalse();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldNotConfirmWhenResponseIsNotJsonOrBlank.
     @Test
     void shouldNotConfirmWhenResponseIsNotJsonOrBlank() {
         assertThat(
@@ -138,6 +146,7 @@ class ResponseMatcherTest {
                 .isFalse();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldNotConfirmWhenPathIsNestedInsideNonObject.
     @Test
     void shouldNotConfirmWhenPathIsNestedInsideNonObject() {
         String response = "{\"data\": [1, 2, 3]}";
@@ -149,6 +158,7 @@ class ResponseMatcherTest {
         assertThat(report.isConfirmed()).isFalse();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldConfirmWhenOnlyStatusMatches.
     @Test
     void shouldConfirmWhenOnlyStatusMatches() {
         MatchReport report =
@@ -167,6 +177,7 @@ class ResponseMatcherTest {
         assertThat(report.getActualStatus()).isEqualTo(200);
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldNotConfirmWhenStatusDiffers.
     @Test
     void shouldNotConfirmWhenStatusDiffers() {
         MatchReport report =
@@ -176,6 +187,7 @@ class ResponseMatcherTest {
         assertThat(report.isConfirmed()).isFalse();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldConfirmWhenOnlyHeadersMatch.
     @Test
     void shouldConfirmWhenOnlyHeadersMatch() {
         Map<String, String> actualHeaders = Map.of("content-type", "application/json");
@@ -194,6 +206,7 @@ class ResponseMatcherTest {
         assertThat(report.getActualHeaders()).containsEntry("Content-Type", "application/json");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldCompareHeaderNamesAndValuesCaseInsensitively.
     @Test
     void shouldCompareHeaderNamesAndValuesCaseInsensitively() {
         Map<String, String> actualHeaders = Map.of("x-api-key", "SecretValue");
@@ -211,6 +224,7 @@ class ResponseMatcherTest {
         assertThat(report.isConfirmed()).isTrue();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldNotConfirmWhenHeaderIsMissing.
     @Test
     void shouldNotConfirmWhenHeaderIsMissing() {
         MatchReport report =
@@ -227,6 +241,7 @@ class ResponseMatcherTest {
         assertThat(report.isConfirmed()).isFalse();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldNotConfirmWhenHeaderValueDiffers.
     @Test
     void shouldNotConfirmWhenHeaderValueDiffers() {
         Map<String, String> actualHeaders = Map.of("x-debug", "false");
@@ -244,6 +259,7 @@ class ResponseMatcherTest {
         assertThat(report.isConfirmed()).isFalse();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldConfirmWhenAllCriteriaMatch.
     @Test
     void shouldConfirmWhenAllCriteriaMatch() {
         Map<String, String> actualHeaders = Map.of("content-type", "application/json");
@@ -263,6 +279,7 @@ class ResponseMatcherTest {
         assertThat(report.getActualHeaders()).containsEntry("Content-Type", "application/json");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldNotConfirmWhenOnlyOneCombinedCriterionFails.
     @Test
     void shouldNotConfirmWhenOnlyOneCombinedCriterionFails() {
         Map<String, String> actualHeaders = Map.of("content-type", "text/plain");
@@ -280,6 +297,7 @@ class ResponseMatcherTest {
         assertThat(report.isConfirmed()).isFalse();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldNotConfirmWhenNoCriterionDeclared.
     @Test
     void shouldNotConfirmWhenNoCriterionDeclared() {
         MatchReport report =

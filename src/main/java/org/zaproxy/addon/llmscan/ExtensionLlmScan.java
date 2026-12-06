@@ -39,21 +39,25 @@ public class ExtensionLlmScan extends ExtensionAdaptor {
     private ZapMenuItem menuImport;
     private ImportOpenApiWithLlmDialog importDialog;
 
+    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     public ExtensionLlmScan() {
         super(NAME);
         setI18nPrefix(PREFIX);
     }
 
+    // Chức năng: Khởi tạo giao diện và thành phần tích hợp của addon.
     @Override
     public void init() {
         super.init();
         param = new LlmScanParam();
     }
 
+    // Chức năng: Trả về giá trị Param.
     public LlmScanParam getParam() {
         return param;
     }
 
+    // Chức năng: Đăng ký menu, API và thành phần giao diện vào ZAP.
     @Override
     public void hook(ExtensionHook extensionHook) {
         super.hook(extensionHook);
@@ -67,6 +71,7 @@ public class ExtensionLlmScan extends ExtensionAdaptor {
         }
     }
 
+    // Chức năng: Trả về giá trị MenuImport.
     private ZapMenuItem getMenuImport() {
         if (menuImport == null) {
             menuImport = new ZapMenuItem(PREFIX + ".topmenu.import.importllm");
@@ -75,6 +80,7 @@ public class ExtensionLlmScan extends ExtensionAdaptor {
         return menuImport;
     }
 
+    // Chức năng: Trả về giá trị ImportDialog.
     private ImportOpenApiWithLlmDialog getImportDialog() {
         if (importDialog == null) {
             importDialog = new ImportOpenApiWithLlmDialog(param);
@@ -82,16 +88,19 @@ public class ExtensionLlmScan extends ExtensionAdaptor {
         return importDialog;
     }
 
+    // Chức năng: Trả về giá trị Author.
     @Override
     public String getAuthor() {
         return "Duc Van";
     }
 
+    // Chức năng: Trả về giá trị Description.
     @Override
     public String getDescription() {
         return Constant.messages.getString("llmscan.desc");
     }
 
+    // Chức năng: Kiểm tra khả năng Unload.
     @Override
     public boolean canUnload() {
         return true;

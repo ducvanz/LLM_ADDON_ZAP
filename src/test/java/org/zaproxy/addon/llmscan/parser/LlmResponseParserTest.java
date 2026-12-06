@@ -32,6 +32,7 @@ class LlmResponseParserTest {
 
     private final LlmResponseParser parser = new LlmResponseParser();
 
+    // Chức năng: Kiểm tra điều kiện shouldParseFencedJsonWithSequences.
     @Test
     void shouldParseFencedJsonWithSequences() {
         String raw =
@@ -50,6 +51,7 @@ class LlmResponseParserTest {
         assertThat(result.getRejected()).isEmpty();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldRejectRequestsWithoutAbsoluteUrl.
     @Test
     void shouldRejectRequestsWithoutAbsoluteUrl() {
         String raw = "{\"requests\":[{\"method\":\"GET\",\"url\":\"/relative/path\"}]}";
@@ -60,6 +62,7 @@ class LlmResponseParserTest {
         assertThat(result.getRejected()).hasSize(1);
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldAcceptBareArrayShape.
     @Test
     void shouldAcceptBareArrayShape() {
         String raw = "[{\"method\":\"GET\",\"url\":\"https://api.example.com/ping\"}]";
@@ -69,6 +72,7 @@ class LlmResponseParserTest {
         assertThat(result.totalRequestCount()).isEqualTo(1);
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldHandleGarbageGracefully.
     @Test
     void shouldHandleGarbageGracefully() {
         ImportResult result = parser.parse("not json at all, sorry, I can't help with that");
@@ -77,6 +81,7 @@ class LlmResponseParserTest {
         assertThat(result.getRejected()).isNotEmpty();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldRejectUnsupportedScheme.
     @Test
     void shouldRejectUnsupportedScheme() {
         String raw = "[{\"method\":\"GET\",\"url\":\"ftp://example.com/x\"}]";
@@ -86,6 +91,7 @@ class LlmResponseParserTest {
         assertThat(result.totalRequestCount()).isZero();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldParseExtractField.
     @Test
     void shouldParseExtractField() {
         String raw =
@@ -107,6 +113,7 @@ class LlmResponseParserTest {
         assertThat(seq.getRequests().get(1).getExtract()).isEmpty();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldHandleMissingExtractField.
     @Test
     void shouldHandleMissingExtractField() {
         String raw = "[{\"method\":\"GET\",\"url\":\"https://api.example.com/data\"}]";
@@ -117,6 +124,7 @@ class LlmResponseParserTest {
         assertThat(result.getSequences().get(0).getRequests().get(0).getExtract()).isEmpty();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldPopulateCacheFromExtractAndResolveSubsequentRequest.
     @Test
     void shouldPopulateCacheFromExtractAndResolveSubsequentRequest() {
         String raw =
@@ -147,6 +155,7 @@ class LlmResponseParserTest {
         assertThat(inject.getHeaders().get("Authorization")).isEqualTo("Bearer 1234567");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldParseRegisterAndLoginSequencesAndCacheTokenForLaterRequest.
     @Test
     void shouldParseRegisterAndLoginSequencesAndCacheTokenForLaterRequest() {
         String raw =
@@ -200,6 +209,7 @@ class LlmResponseParserTest {
         assertThat(me.getUnresolvedPlaceholders()).isEmpty();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldParseMatchField.
     @Test
     void shouldParseMatchField() {
         String raw =
@@ -226,6 +236,7 @@ class LlmResponseParserTest {
                 .containsEntry("data.role", "admin");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldParseMatchStatusAndMatchHeaders.
     @Test
     void shouldParseMatchStatusAndMatchHeaders() {
         String raw =
@@ -247,6 +258,7 @@ class LlmResponseParserTest {
         assertThat(spec.hasMatchCriteria()).isTrue();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldParseStringMatchStatus.
     @Test
     void shouldParseStringMatchStatus() {
         String raw =
@@ -261,6 +273,7 @@ class LlmResponseParserTest {
         assertThat(spec.getMatchStatus()).isEqualTo(403);
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldIgnoreInvalidMatchStatus.
     @Test
     void shouldIgnoreInvalidMatchStatus() {
         String raw =
@@ -275,6 +288,7 @@ class LlmResponseParserTest {
         assertThat(spec.getMatchStatus()).isNull();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldDefaultMatchStatusAndHeadersWhenMissing.
     @Test
     void shouldDefaultMatchStatusAndHeadersWhenMissing() {
         String raw = "[{\"method\":\"GET\",\"url\":\"https://api.example.com/ping\"}]";
@@ -287,6 +301,7 @@ class LlmResponseParserTest {
         assertThat(spec.hasMatchCriteria()).isFalse();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldKeepBodyWhenBodyIsAJsonObject.
     @Test
     void shouldKeepBodyWhenBodyIsAJsonObject() {
         String raw =
@@ -304,6 +319,7 @@ class LlmResponseParserTest {
         assertThat(body).contains("\"username\":\"testuser\"", "\"password\":\"P@ssw0rd!\"");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldCacheLoginTokenWhenLoginSucceeds.
     @Test
     void shouldCacheLoginTokenWhenLoginSucceeds() {
         String raw =
@@ -358,6 +374,7 @@ class LlmResponseParserTest {
 
     private static final String BASE = "http://localhost:5002";
 
+    // Chức năng: Kiểm tra điều kiện shouldResolveRelativeUrlAgainstBase.
     @Test
     void shouldResolveRelativeUrlAgainstBase() {
         String raw = "{\"requests\":[{\"method\":\"GET\",\"url\":\"/api/Service/{id}\"}]}";
@@ -369,6 +386,7 @@ class LlmResponseParserTest {
                 .isEqualTo("http://localhost:5002/api/Service/{{id}}");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldNotDuplicateBasePath.
     @Test
     void shouldNotDuplicateBasePath() {
         String raw = "[{\"method\":\"GET\",\"url\":\"/api/Toggle\"}]";
@@ -379,6 +397,7 @@ class LlmResponseParserTest {
                 .isEqualTo("http://localhost:5002/api/Toggle");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldAcceptAlternativeKeyNames.
     @Test
     void shouldAcceptAlternativeKeyNames() {
         String raw =
@@ -397,6 +416,7 @@ class LlmResponseParserTest {
         assertThat(spec.getExtract()).containsEntry("tok", "token");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldRecoverTruncatedJson.
     @Test
     void shouldRecoverTruncatedJson() {
         String raw =
@@ -411,6 +431,7 @@ class LlmResponseParserTest {
                 .isEqualTo("http://h/x");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldTolerateCommentsTrailingCommasAndProse.
     @Test
     void shouldTolerateCommentsTrailingCommasAndProse() {
         String raw =
@@ -422,6 +443,7 @@ class LlmResponseParserTest {
         assertThat(result.totalRequestCount()).isEqualTo(1);
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldSkipThinkBlocksAndNormalizePlaceholders.
     @Test
     void shouldSkipThinkBlocksAndNormalizePlaceholders() {
         String raw =
@@ -435,6 +457,7 @@ class LlmResponseParserTest {
         assertThat(spec.getHeaders()).containsEntry("Authorization", "Bearer {{tok}}");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldParseSingleRequestObjectAndSplitMergedMethodUrl.
     @Test
     void shouldParseSingleRequestObjectAndSplitMergedMethodUrl() {
         String raw = "{\"method\":\"DELETE /api/User/3\"}";

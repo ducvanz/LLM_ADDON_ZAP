@@ -1,3 +1,22 @@
+/*
+ * Zed Attack Proxy (ZAP) and its related class files.
+ *
+ * ZAP is an HTTP/HTTPS proxy for assessing web application security.
+ *
+ * Copyright 2026 The ZAP Development Team
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package org.zaproxy.addon.llmscan.confirm;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -12,8 +31,10 @@ public final class ResponseMatcher {
     private static final Logger LOGGER = LogManager.getLogger(ResponseMatcher.class);
     private static final ObjectMapper MAPPER = new ObjectMapper();
 
+    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     private ResponseMatcher() {}
 
+    // Chức năng: Đánh giá response theo điều kiện match đã khai báo.
     /**
      * Evaluates the expected {@code match} entries against a JSON response body only (backward
      * compatible, no status/header criteria).
@@ -33,6 +54,7 @@ public final class ResponseMatcher {
                 responseBody, 0, Map.of(), expectedMatch, null, null, sequenceName, requestLabel);
     }
 
+    // Chức năng: Đánh giá response theo điều kiện match đã khai báo.
     /**
      * Evaluates all declared criteria ({@code match}, {@code matchStatus} and {@code matchHeaders})
      * against the actual HTTP response.
@@ -87,6 +109,7 @@ public final class ResponseMatcher {
                 confirmed);
     }
 
+    // Chức năng: Đối chiếu response body với tiêu chí của request.
     private static boolean evaluateBody(
             String responseBody, Map<String, String> expectedMatch, Map<String, String> actual) {
         if (responseBody == null || responseBody.isBlank()) {
@@ -116,6 +139,7 @@ public final class ResponseMatcher {
         }
     }
 
+    // Chức năng: Đối chiếu response headers với tiêu chí của request.
     private static boolean evaluateHeaders(
             Map<String, String> actualHeaders,
             Map<String, String> expectedHeaders,
@@ -139,6 +163,7 @@ public final class ResponseMatcher {
         return true;
     }
 
+    // Chức năng: Giải quyết tham chiếu hoặc placeholder trong dữ liệu.
     /**
      * Resolves a dot-path or direct field name against a JSON tree (e.g. {@code "admin"} or {@code
      * "data.admin"}). Does NOT support array indices.

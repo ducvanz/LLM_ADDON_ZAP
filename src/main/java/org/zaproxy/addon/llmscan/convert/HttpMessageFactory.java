@@ -37,8 +37,10 @@ import org.zaproxy.zap.network.HttpRequestBody;
  */
 public final class HttpMessageFactory {
 
+    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     private HttpMessageFactory() {}
 
+    // Chức năng: Chuyển HttpRequestSpec thành HttpMessage để ZAP gửi request.
     public static HttpMessage toHttpMessage(HttpRequestSpec spec)
             throws HttpMalformedHeaderException {
         if (!spec.isValid()) {

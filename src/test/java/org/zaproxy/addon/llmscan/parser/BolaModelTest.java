@@ -32,12 +32,14 @@ import org.zaproxy.addon.llmscan.parser.BolaModel.Kind;
 /** Ownership classification of the BOLA flow. */
 class BolaModelTest {
 
+    // Chức năng: Trích xuất thông tin cần thiết từ dữ liệu nguồn.
     private static String extract(String file) throws Exception {
         Path path = Path.of("simulator", file);
         assumeTrue(Files.exists(path));
         return new OpenApiExtractor().extract(Files.readString(path));
     }
 
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test libraryApiHasNoLoginAndBooksHaveNoOwner.
     @Test
     void libraryApiHasNoLoginAndBooksHaveNoOwner() throws Exception {
         BolaModel model = BolaModel.from(extract("owasp.json"));
@@ -51,6 +53,7 @@ class BolaModelTest {
         assertEquals(Kind.FUNCTION_LEVEL, model.classify("DELETE", "http://h/books/3").kind());
     }
 
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test vampiBookReadStaysObjectLevel.
     @Test
     void vampiBookReadStaysObjectLevel() throws Exception {
         BolaModel model = BolaModel.from(extract("openapi_vampi.json"));
@@ -62,6 +65,7 @@ class BolaModelTest {
         assertEquals(Kind.OBJECT_LEVEL, model.classify("GET", "http://h/users/v1/alice").kind());
     }
 
+    // Chức năng: Chuẩn bị hoặc xử lý dữ liệu cho bước sau.
     @Test
     void collectionListingIsNotObjectAccess() throws Exception {
         BolaModel model = BolaModel.from(extract("owasp.json"));
@@ -72,6 +76,7 @@ class BolaModelTest {
         assertEquals(Kind.NO_IDENTITY, model.classify("GET", "http://h/users/7/books").kind());
     }
 
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test urlOutsideTheSpecKeepsTheObjectLevelDefault.
     @Test
     void urlOutsideTheSpecKeepsTheObjectLevelDefault() throws Exception {
         BolaModel model = BolaModel.from(extract("openapi_vampi.json"));
@@ -79,6 +84,7 @@ class BolaModelTest {
         assertEquals(Kind.OBJECT_LEVEL, model.classify("GET", "http://h/other/9").kind());
     }
 
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test ownershipFactsTellTheModelWhatNotToAssume.
     @Test
     void ownershipFactsTellTheModelWhatNotToAssume() throws Exception {
         String facts = BolaModel.from(extract("owasp.json")).describeOwnership();
@@ -88,6 +94,7 @@ class BolaModelTest {
         assertTrue(facts.contains("NO login"), facts);
     }
 
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test coverageListsOnlyObjectOperationsNotYetVerified.
     @Test
     void coverageListsOnlyObjectOperationsNotYetVerified() throws Exception {
         BolaModel model = BolaModel.from(extract("openapi_vampi.json"));
@@ -104,6 +111,7 @@ class BolaModelTest {
         assertTrue(before.stream().noneMatch(o -> o.contains("login")), before.toString());
     }
 
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test coverageSkipsPublicCatalogueAndFunctionLevelOperations.
     @Test
     void coverageSkipsPublicCatalogueAndFunctionLevelOperations() throws Exception {
         java.util.List<String> ops =
@@ -114,6 +122,7 @@ class BolaModelTest {
         assertFalse(ops.contains("DELETE /books/{id}"), ops.toString());
     }
 
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test bolaMemoLinesSurviveTheMemoFilter.
     @Test
     void bolaMemoLinesSurviveTheMemoFilter() {
         String facts =

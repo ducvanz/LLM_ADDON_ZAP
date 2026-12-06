@@ -28,6 +28,7 @@ import org.zaproxy.addon.llmscan.parser.model.HttpRequestSpec;
 
 class HttpRequestSpecTest {
 
+    // Chức năng: Kiểm tra điều kiện shouldResolvePlaceholdersInUrl.
     @Test
     void shouldResolvePlaceholdersInUrl() {
         HttpRequestSpec spec = new HttpRequestSpec();
@@ -40,6 +41,7 @@ class HttpRequestSpecTest {
         assertThat(spec.getUrl()).isEqualTo("https://api.example.com/users/42/posts/7");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldResolvePlaceholdersInBody.
     @Test
     void shouldResolvePlaceholdersInBody() {
         HttpRequestSpec spec = new HttpRequestSpec();
@@ -53,6 +55,7 @@ class HttpRequestSpecTest {
         assertThat(spec.getBody()).isEqualTo("{\"token\": \"abc123\", \"name\": \"test\"}");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldResolvePlaceholdersInHeaders.
     @Test
     void shouldResolvePlaceholdersInHeaders() {
         HttpRequestSpec spec = new HttpRequestSpec();
@@ -71,6 +74,7 @@ class HttpRequestSpecTest {
         assertThat(spec.getHeaders().get("X-Request-Id")).isEqualTo("req-001");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldResolveMixedPlaceholders.
     @Test
     void shouldResolveMixedPlaceholders() {
         HttpRequestSpec spec = new HttpRequestSpec();
@@ -90,6 +94,7 @@ class HttpRequestSpecTest {
         assertThat(spec.getHeaders().get("Authorization")).isEqualTo("Bearer mytoken");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldLeaveUnresolvedPlaceholders.
     @Test
     void shouldLeaveUnresolvedPlaceholders() {
         HttpRequestSpec spec = new HttpRequestSpec();
@@ -102,6 +107,7 @@ class HttpRequestSpecTest {
         assertThat(spec.getUrl()).isEqualTo("https://api.example.com/resolved/{{unknown}}");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldHandleNullValues.
     @Test
     void shouldHandleNullValues() {
         HttpRequestSpec spec = new HttpRequestSpec();
@@ -113,6 +119,7 @@ class HttpRequestSpecTest {
         assertThat(spec.getUrl()).isEqualTo("https://api.example.com/{{token}}");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldHandleEmptyValues.
     @Test
     void shouldHandleEmptyValues() {
         HttpRequestSpec spec = new HttpRequestSpec();
@@ -124,6 +131,7 @@ class HttpRequestSpecTest {
         assertThat(spec.getUrl()).isEqualTo("https://api.example.com/{{token}}");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldReportUnresolvedPlaceholders.
     @Test
     void shouldReportUnresolvedPlaceholders() {
         HttpRequestSpec spec = new HttpRequestSpec();
@@ -142,6 +150,7 @@ class HttpRequestSpecTest {
         assertThat(unresolved).contains("id", "auth_token", "token");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldHaveEmptyUnresolvedWhenAllResolved.
     @Test
     void shouldHaveEmptyUnresolvedWhenAllResolved() {
         HttpRequestSpec spec = new HttpRequestSpec();
@@ -153,6 +162,7 @@ class HttpRequestSpecTest {
         assertThat(spec.getUnresolvedPlaceholders()).isEmpty();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldNotHaveMatchCriteriaByDefault.
     @Test
     void shouldNotHaveMatchCriteriaByDefault() {
         HttpRequestSpec spec = new HttpRequestSpec();
@@ -162,6 +172,7 @@ class HttpRequestSpecTest {
         assertThat(spec.hasMatchCriteria()).isFalse();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldDetectMatchCriteriaForBody.
     @Test
     void shouldDetectMatchCriteriaForBody() {
         HttpRequestSpec spec = new HttpRequestSpec();
@@ -170,6 +181,7 @@ class HttpRequestSpecTest {
         assertThat(spec.hasMatchCriteria()).isTrue();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldDetectMatchCriteriaForStatus.
     @Test
     void shouldDetectMatchCriteriaForStatus() {
         HttpRequestSpec spec = new HttpRequestSpec();
@@ -178,6 +190,7 @@ class HttpRequestSpecTest {
         assertThat(spec.hasMatchCriteria()).isTrue();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldDetectMatchCriteriaForHeaders.
     @Test
     void shouldDetectMatchCriteriaForHeaders() {
         HttpRequestSpec spec = new HttpRequestSpec();
@@ -186,6 +199,7 @@ class HttpRequestSpecTest {
         assertThat(spec.hasMatchCriteria()).isTrue();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldValidateUrlWithPlaceholder.
     @Test
     void shouldValidateUrlWithPlaceholder() {
         HttpRequestSpec spec = new HttpRequestSpec();
@@ -195,6 +209,7 @@ class HttpRequestSpecTest {
         assertThat(spec.isValid()).isTrue();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldValidateUrlWithPlaceholderAtStart.
     @Test
     void shouldValidateUrlWithPlaceholderAtStart() {
         HttpRequestSpec spec = new HttpRequestSpec();
@@ -204,6 +219,7 @@ class HttpRequestSpecTest {
         assertThat(spec.isValid()).isTrue();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldValidateUrlWithMultiplePlaceholders.
     @Test
     void shouldValidateUrlWithMultiplePlaceholders() {
         HttpRequestSpec spec = new HttpRequestSpec();
@@ -213,6 +229,7 @@ class HttpRequestSpecTest {
         assertThat(spec.isValid()).isTrue();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldRejectInvalidUrlEvenWithPlaceholder.
     @Test
     void shouldRejectInvalidUrlEvenWithPlaceholder() {
         HttpRequestSpec spec = new HttpRequestSpec();
@@ -222,6 +239,7 @@ class HttpRequestSpecTest {
         assertThat(spec.isValid()).isFalse();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldRejectUrlWithoutSchemeEvenWithPlaceholder.
     @Test
     void shouldRejectUrlWithoutSchemeEvenWithPlaceholder() {
         HttpRequestSpec spec = new HttpRequestSpec();
@@ -231,6 +249,7 @@ class HttpRequestSpecTest {
         assertThat(spec.isValid()).isFalse();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldRejectInvalidUrl.
     @Test
     void shouldRejectInvalidUrl() {
         HttpRequestSpec spec = new HttpRequestSpec();
@@ -240,6 +259,7 @@ class HttpRequestSpecTest {
         assertThat(spec.isValid()).isFalse();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldRejectEmptyUrl.
     @Test
     void shouldRejectEmptyUrl() {
         HttpRequestSpec spec = new HttpRequestSpec();
@@ -249,6 +269,7 @@ class HttpRequestSpecTest {
         assertThat(spec.isValid()).isFalse();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldValidateValidUrlWithoutPlaceholder.
     @Test
     void shouldValidateValidUrlWithoutPlaceholder() {
         HttpRequestSpec spec = new HttpRequestSpec();

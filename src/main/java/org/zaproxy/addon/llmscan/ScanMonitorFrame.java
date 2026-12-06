@@ -1,22 +1,3 @@
-/*
- * Zed Attack Proxy (ZAP) and its related class files.
- *
- * ZAP is an HTTP/HTTPS proxy for assessing web application security.
- *
- * Copyright 2026 The ZAP Development Team
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package org.zaproxy.addon.llmscan;
 
 import java.awt.Font;
@@ -55,10 +36,12 @@ public final class ScanMonitorFrame {
     private boolean closed;
     private Runnable stopAction;
 
+    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     public ScanMonitorFrame(String title) {
         SwingUtilities.invokeLater(() -> createFrame(title));
     }
 
+    // Chức năng: Cập nhật nội dung cache đang hiển thị trên monitor.
     public void updateCache(String sequenceName, Map<String, String> entries) {
         synchronized (this) {
             caches.put(sequenceName, new LinkedHashMap<>(entries));
@@ -66,6 +49,7 @@ public final class ScanMonitorFrame {
         refresh();
     }
 
+    // Chức năng: Tạo chỉ dẫn để cập nhật memo qua các round.
     public void updateMemo(String updatedMemo) {
         synchronized (this) {
             memo = updatedMemo == null || updatedMemo.isBlank() ? "(empty)" : updatedMemo;
@@ -73,6 +57,7 @@ public final class ScanMonitorFrame {
         refresh();
     }
 
+    // Chức năng: Đánh dấu tác vụ scan đã hoàn tất.
     public void markComplete() {
         SwingUtilities.invokeLater(
                 () -> {
@@ -80,6 +65,7 @@ public final class ScanMonitorFrame {
                 });
     }
 
+    // Chức năng: Cập nhật giá trị StopAction.
     public void setStopAction(Runnable action) {
         synchronized (this) {
             stopAction = action;
@@ -87,6 +73,7 @@ public final class ScanMonitorFrame {
         SwingUtilities.invokeLater(this::addStopButton);
     }
 
+    // Chức năng: Thêm dữ liệu được chỉ định vào cấu trúc đang quản lý.
     private void addStopButton() {
         if (frame == null || closed || stopAction == null) return;
         JButton stop = new JButton(Constant.messages.getString("llmscan.monitor.stop"));
@@ -104,12 +91,14 @@ public final class ScanMonitorFrame {
         frame.revalidate();
     }
 
+    // Chức năng: Tạo đối tượng hoặc dữ liệu cho bước tiếp theo.
     private void createFrame(String title) {
         if (GraphicsEnvironment.isHeadless()) return;
         frame = new JFrame(title);
         frame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
         frame.addWindowListener(
                 new WindowAdapter() {
+                    // Chức năng: Xử lý sự kiện đóng cửa sổ monitor.
                     @Override
                     public void windowClosed(WindowEvent event) {
                         synchronized (ScanMonitorFrame.this) {
@@ -135,6 +124,7 @@ public final class ScanMonitorFrame {
         render();
     }
 
+    // Chức năng: Tạo đối tượng hoặc dữ liệu cho bước tiếp theo.
     private static JTextArea createTextArea() {
         JTextArea area = new JTextArea();
         area.setEditable(false);
@@ -144,10 +134,12 @@ public final class ScanMonitorFrame {
         return area;
     }
 
+    // Chức năng: Làm mới nội dung giao diện từ trạng thái hiện tại.
     private void refresh() {
         SwingUtilities.invokeLater(this::render);
     }
 
+    // Chức năng: Dựng phần hiển thị của monitor.
     private void render() {
         if (closed || cacheArea == null || memoArea == null) return;
         StringBuilder cacheText = new StringBuilder();
@@ -183,12 +175,14 @@ public final class ScanMonitorFrame {
         memoArea.setCaretPosition(0);
     }
 
+    // Chức năng: Kiểm tra trạng thái SensitiveKey.
     private static boolean isSensitiveKey(String key) {
         return key != null
                 && key.matches(
                         "(?i).*token.*|.*password.*|.*secret.*|.*authorization.*|.*cookie.*|.*api[_-]?key.*");
     }
 
+    // Chức năng: Che thông tin nhạy cảm trong memo trước khi hiển thị.
     private static String redactMemo(String text) {
         String redacted = JWT.matcher(text).replaceAll("[REDACTED JWT]");
         redacted = BEARER_TOKEN.matcher(redacted).replaceAll("$1[REDACTED]");

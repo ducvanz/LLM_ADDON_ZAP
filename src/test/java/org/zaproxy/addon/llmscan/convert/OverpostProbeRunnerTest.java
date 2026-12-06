@@ -26,6 +26,7 @@ import org.junit.jupiter.api.Test;
 
 class OverpostProbeRunnerTest {
 
+    // Chức năng: Kiểm tra điều kiện shouldDetectRejectedWriteBodies.
     @Test
     void shouldDetectRejectedWriteBodies() {
         assertThat(
@@ -40,6 +41,7 @@ class OverpostProbeRunnerTest {
                 .isTrue();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldNotRetryOnSuccessReadsOrAuthErrors.
     @Test
     void shouldNotRetryOnSuccessReadsOrAuthErrors() {
         assertThat(

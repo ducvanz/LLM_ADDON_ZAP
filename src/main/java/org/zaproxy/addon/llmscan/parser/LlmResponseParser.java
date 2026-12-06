@@ -92,11 +92,13 @@ public final class LlmResponseParser {
                     .enable(JsonReadFeature.ALLOW_BACKSLASH_ESCAPING_ANY_CHARACTER)
                     .build();
 
+    // Chức năng: Phân tích dữ liệu đầu vào thành cấu trúc dữ liệu.
     /** Parses an LLM response; relative URLs are rejected because no base URL is known. */
     public ImportResult parse(String rawLlmText) {
         return parse(rawLlmText, null);
     }
 
+    // Chức năng: Phân tích dữ liệu đầu vào thành cấu trúc dữ liệu.
     /**
      * Parses an LLM response. Relative URLs (e.g. {@code /api/Service/1}) are resolved against
      * {@code baseUrl} (the scan target) when it is given, since small models often drop the host.
@@ -161,6 +163,7 @@ public final class LlmResponseParser {
         return result;
     }
 
+    // Chức năng: Xử lý bước logParseSummary trong lớp LlmResponseParser.
     private void logParseSummary(ImportResult result) {
         int totalRequests = result.totalRequestCount();
         LOGGER.info(
@@ -183,10 +186,12 @@ public final class LlmResponseParser {
         }
     }
 
+    // Chức năng: Rút gọn nội dung để không vượt giới hạn đầu vào.
     private String truncate(String s) {
         return s == null ? "" : (s.length() > 500 ? s.substring(0, 500) + "..." : s);
     }
 
+    // Chức năng: Phân tích dữ liệu đầu vào thành cấu trúc dữ liệu.
     private RequestSequence parseSequence(JsonNode seqNode, ImportResult result, String baseUrl) {
         RequestSequence seq = new RequestSequence();
         seq.setName(
@@ -203,6 +208,7 @@ public final class LlmResponseParser {
         return seq;
     }
 
+    // Chức năng: Xử lý bước populateRequests trong lớp LlmResponseParser.
     private void populateRequests(
             JsonNode arrayNode, RequestSequence seq, ImportResult result, String baseUrl) {
         for (JsonNode reqNode : arrayNode) {
@@ -279,6 +285,7 @@ public final class LlmResponseParser {
         }
     }
 
+    // Chức năng: Phân tích dữ liệu đầu vào thành cấu trúc dữ liệu.
     /**
      * Parses the new {@code match} description form: {@code {"matching": "<mô tả>"}} hoặc plain
      * string. Trả về {@code null} nếu không có mô tả (ví dụ {@code {}} hoặc legacy map thuần).
@@ -301,6 +308,7 @@ public final class LlmResponseParser {
         return null;
     }
 
+    // Chức năng: Phân tích dữ liệu đầu vào thành cấu trúc dữ liệu.
     /**
      * Parses the optional {@code match_status} field. Accepts a JSON number or a numeric string
      * (e.g. {@code 200} or {@code "200"}); anything non-numeric is ignored.
@@ -344,6 +352,7 @@ public final class LlmResponseParser {
         return matchHeaders;
     }
 
+    // Chức năng: Xử lý bước bodyAsString trong lớp LlmResponseParser.
     /**
      * Extracts the request body as a raw string. The LLM may emit {@code body} either as a JSON
      * string (already escaped) or as a JSON object/array. For non-string bodies the node is
@@ -364,6 +373,7 @@ public final class LlmResponseParser {
     // Lenient JSON reading
     // ------------------------------------------------------------------
 
+    // Chức năng: Đọc và phân tích dữ liệu đầu vào.
     /**
      * Finds and parses the JSON value inside free-form LLM text. Handles markdown fences, leading
      * and trailing prose, {@code <think>} blocks, comments, trailing commas, single quotes and
@@ -398,6 +408,7 @@ public final class LlmResponseParser {
         return null;
     }
 
+    // Chức năng: Phân tích dữ liệu đầu vào thành cấu trúc dữ liệu.
     private JsonNode parseCandidate(String candidate) {
         int start = Math.min(indexOfOrMax(candidate, '{'), indexOfOrMax(candidate, '['));
         if (start == Integer.MAX_VALUE) {
@@ -414,6 +425,7 @@ public final class LlmResponseParser {
         return repairTruncated(fromStart);
     }
 
+    // Chức năng: Xử lý bước tryRead trong lớp LlmResponseParser.
     private JsonNode tryRead(String json) {
         try {
             return mapper.readTree(json);
@@ -422,6 +434,7 @@ public final class LlmResponseParser {
         }
     }
 
+    // Chức năng: Tìm dữ liệu hoặc bằng chứng thỏa điều kiện.
     /** Index of the bracket closing the value that starts at 0, or -1 if it is never closed. */
     private static int findBalancedEnd(String s) {
         int depth = 0;
@@ -452,6 +465,7 @@ public final class LlmResponseParser {
         return -1;
     }
 
+    // Chức năng: Xử lý bước repairTruncated trong lớp LlmResponseParser.
     /**
      * Closes whatever a truncated response left open. The element the model was in the middle of
      * writing (half a request/body) is dropped rather than sent in a corrupted state.
@@ -480,6 +494,7 @@ public final class LlmResponseParser {
         return null;
     }
 
+    // Chức năng: Xử lý bước endsCleanly trong lớp LlmResponseParser.
     /** Not inside a string and the last token closes a value ({@code }} or {@code ]}). */
     private static boolean endsCleanly(String s) {
         if (endsInsideString(s)) {
@@ -489,6 +504,7 @@ public final class LlmResponseParser {
         return !t.isEmpty() && (t.endsWith("}") || t.endsWith("]"));
     }
 
+    // Chức năng: Xử lý bước lastArrayElementBoundary trong lớp LlmResponseParser.
     /** Index of the last ',' that separates elements of an array (outside strings), or -1. */
     private static int lastArrayElementBoundary(String s) {
         java.util.ArrayDeque<Character> stack = new java.util.ArrayDeque<>();
@@ -517,6 +533,7 @@ public final class LlmResponseParser {
         return last;
     }
 
+    // Chức năng: Xử lý bước endsInsideString trong lớp LlmResponseParser.
     private static boolean endsInsideString(String s) {
         boolean inString = false;
         char quote = 0;
@@ -536,6 +553,7 @@ public final class LlmResponseParser {
         return inString;
     }
 
+    // Chức năng: Điều khiển trạng thái hoạt động của thành phần.
     private static String closeOpenStructures(String s) {
         StringBuilder closers = new StringBuilder();
         boolean inString = false;
@@ -571,6 +589,7 @@ public final class LlmResponseParser {
         return trimmed + closers.reverse();
     }
 
+    // Chức năng: Xử lý bước unwrap trong lớp LlmResponseParser.
     private static JsonNode unwrap(JsonNode root) {
         JsonNode current = root;
         for (int depth = 0; depth < 3 && current.isObject() && current.size() == 1; depth++) {
@@ -590,6 +609,7 @@ public final class LlmResponseParser {
     // Field helpers (key aliases)
     // ------------------------------------------------------------------
 
+    // Chức năng: Xử lý bước firstNode trong lớp LlmResponseParser.
     private static JsonNode firstNode(JsonNode node, String... keys) {
         for (String key : keys) {
             JsonNode value = node.get(key);
@@ -600,6 +620,7 @@ public final class LlmResponseParser {
         return null;
     }
 
+    // Chức năng: Xử lý bước firstArray trong lớp LlmResponseParser.
     private static JsonNode firstArray(JsonNode node, String... keys) {
         if (node == null || !node.isObject()) {
             return null;
@@ -613,6 +634,7 @@ public final class LlmResponseParser {
         return null;
     }
 
+    // Chức năng: Xử lý bước firstText trong lớp LlmResponseParser.
     private static java.util.Optional<String> firstText(JsonNode node, String... keys) {
         for (String key : keys) {
             JsonNode value = node.get(key);
@@ -626,6 +648,7 @@ public final class LlmResponseParser {
         return java.util.Optional.empty();
     }
 
+    // Chức năng: Kiểm tra trạng thái RequestNode.
     private static boolean isRequestNode(JsonNode node) {
         return node != null
                 && node.isObject()
@@ -634,6 +657,7 @@ public final class LlmResponseParser {
                         || firstText(node, "method").orElse("").contains(" "));
     }
 
+    // Chức năng: Xử lý bước looksLikeRequests trong lớp LlmResponseParser.
     /** True when the array holds requests directly rather than sequences containing requests. */
     private static boolean looksLikeRequests(JsonNode array) {
         for (JsonNode item : array) {
@@ -651,6 +675,7 @@ public final class LlmResponseParser {
     // Value normalisation
     // ------------------------------------------------------------------
 
+    // Chức năng: Xử lý bước normalizeUrl trong lớp LlmResponseParser.
     /**
      * Normalises placeholders and resolves a relative URL against the scan target. Returns the
      * input unchanged when it is already absolute or no base URL is known.
@@ -686,6 +711,7 @@ public final class LlmResponseParser {
         }
     }
 
+    // Chức năng: Xử lý bước normalizePlaceholders trong lớp LlmResponseParser.
     private static String normalizePlaceholders(String input) {
         Matcher m = ALT_PLACEHOLDER.matcher(input);
         StringBuilder sb = new StringBuilder();
@@ -755,6 +781,7 @@ public final class LlmResponseParser {
         return extract;
     }
 
+    // Chức năng: Xử lý bước scalarText trong lớp LlmResponseParser.
     private static String scalarText(JsonNode node) {
         if (node == null || node.isNull()) {
             return "";
@@ -762,6 +789,7 @@ public final class LlmResponseParser {
         return node.isValueNode() ? node.asText() : node.toString();
     }
 
+    // Chức năng: Xử lý bước indexOfOrMax trong lớp LlmResponseParser.
     private int indexOfOrMax(String s, char c) {
         int i = s.indexOf(c);
         return i < 0 ? Integer.MAX_VALUE : i;

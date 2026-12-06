@@ -31,6 +31,7 @@ public final class LlmRequest {
     private final int timeoutSeconds;
     private final int maxOutputTokens;
 
+    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     private LlmRequest(Builder b) {
         this.endpoint = b.endpoint;
         this.apiKey = b.apiKey;
@@ -42,38 +43,47 @@ public final class LlmRequest {
         this.maxOutputTokens = b.maxOutputTokens;
     }
 
+    // Chức năng: Trả về giá trị Endpoint.
     public String getEndpoint() {
         return endpoint;
     }
 
+    // Chức năng: Trả về giá trị ApiKey.
     public String getApiKey() {
         return apiKey;
     }
 
+    // Chức năng: Trả về giá trị Model.
     public String getModel() {
         return model;
     }
 
+    // Chức năng: Trả về giá trị SystemPrompt.
     public String getSystemPrompt() {
         return systemPrompt;
     }
 
+    // Chức năng: Trả về giá trị UserPrompt.
     public String getUserPrompt() {
         return userPrompt;
     }
 
+    // Chức năng: Trả về giá trị Temperature.
     public double getTemperature() {
         return temperature;
     }
 
+    // Chức năng: Trả về giá trị TimeoutSeconds.
     public int getTimeoutSeconds() {
         return timeoutSeconds;
     }
 
+    // Chức năng: Trả về giá trị MaxOutputTokens.
     public int getMaxOutputTokens() {
         return maxOutputTokens;
     }
 
+    // Chức năng: Tạo đối tượng hoặc dữ liệu cho bước tiếp theo.
     public static Builder builder() {
         return new Builder();
     }
@@ -88,46 +98,55 @@ public final class LlmRequest {
         private int timeoutSeconds = 9000;
         private int maxOutputTokens = 16000;
 
+        // Chức năng: Cập nhật endpoint trong builder của LlmRequest.
         public Builder endpoint(String v) {
             this.endpoint = v;
             return this;
         }
 
+        // Chức năng: Cập nhật API key trong builder của LlmRequest.
         public Builder apiKey(String v) {
             this.apiKey = v;
             return this;
         }
 
+        // Chức năng: Cập nhật tên model trong builder của LlmRequest.
         public Builder model(String v) {
             this.model = v;
             return this;
         }
 
+        // Chức năng: Cập nhật system prompt trong builder của LlmRequest.
         public Builder systemPrompt(String v) {
             this.systemPrompt = v;
             return this;
         }
 
+        // Chức năng: Xử lý bước userPrompt trong lớp LlmRequest.
         public Builder userPrompt(String v) {
             this.userPrompt = v;
             return this;
         }
 
+        // Chức năng: Xử lý bước temperature trong lớp LlmRequest.
         public Builder temperature(double v) {
             this.temperature = v;
             return this;
         }
 
+        // Chức năng: Xử lý bước timeoutSeconds trong lớp LlmRequest.
         public Builder timeoutSeconds(int v) {
             this.timeoutSeconds = v;
             return this;
         }
 
+        // Chức năng: Xử lý bước maxOutputTokens trong lớp LlmRequest.
         public Builder maxOutputTokens(int v) {
             this.maxOutputTokens = v;
             return this;
         }
 
+        // Chức năng: Tạo đối tượng hoặc dữ liệu cho bước tiếp theo.
         public LlmRequest build() {
             return new LlmRequest(this);
         }

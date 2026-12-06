@@ -39,6 +39,7 @@ import org.zaproxy.addon.llmscan.parser.model.RequestSequence;
  */
 public final class ScenarioAliasIsolator {
 
+    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     private ScenarioAliasIsolator() {}
 
     /**
@@ -75,6 +76,7 @@ public final class ScenarioAliasIsolator {
         return renamed;
     }
 
+    // Chức năng: Xử lý bước replacePlaceholder trong lớp ScenarioAliasIsolator.
     private static void replacePlaceholder(HttpRequestSpec spec, String from, String to) {
         String token = "{{" + from + "}}";
         String replacement = "{{" + to + "}}";
@@ -86,6 +88,7 @@ public final class ScenarioAliasIsolator {
         spec.setHeaders(headers);
     }
 
+    // Chức năng: Xử lý bước replace trong lớp ScenarioAliasIsolator.
     private static String replace(String text, String token, String replacement) {
         return text == null ? null : text.replace(token, replacement);
     }

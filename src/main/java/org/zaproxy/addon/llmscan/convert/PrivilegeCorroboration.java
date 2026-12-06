@@ -50,8 +50,10 @@ public final class PrivilegeCorroboration {
         UNKNOWN
     }
 
+    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     private PrivilegeCorroboration() {}
 
+    // Chức năng: Kiểm tra trạng thái PrivilegeClaim.
     /** True when the claim, or a property the scenario injected, is about privileges. */
     public static boolean isPrivilegeClaim(String matching, Collection<String> injectedProperties) {
         if (matching != null && PRIVILEGE.matcher(matching).find()) {
@@ -61,6 +63,7 @@ public final class PrivilegeCorroboration {
                 && injectedProperties.stream().anyMatch(p -> PRIVILEGE.matcher(p).find());
     }
 
+    // Chức năng: Xử lý bước verdict trong lớp PrivilegeCorroboration.
     /** Verdict from the HTTP statuses the previously denied reads returned this time. */
     public static Verdict verdict(Collection<Integer> statuses) {
         if (statuses == null || statuses.isEmpty()) {

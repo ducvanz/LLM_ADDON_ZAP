@@ -28,6 +28,7 @@ import org.junit.jupiter.api.Test;
 
 class RequestCacheTest {
 
+    // Chức năng: Kiểm tra điều kiện shouldStoreAndRetrieveValues.
     @Test
     void shouldStoreAndRetrieveValues() {
         RequestCache cache = new RequestCache();
@@ -39,6 +40,7 @@ class RequestCacheTest {
         assertThat(cache.size()).isEqualTo(1);
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldOverwriteExistingKey.
     @Test
     void shouldOverwriteExistingKey() {
         RequestCache cache = new RequestCache();
@@ -50,6 +52,7 @@ class RequestCacheTest {
         assertThat(cache.size()).isEqualTo(1);
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldResolvePlaceholdersInString.
     @Test
     void shouldResolvePlaceholdersInString() {
         RequestCache cache = new RequestCache();
@@ -61,6 +64,7 @@ class RequestCacheTest {
         assertThat(cache.resolve("{{token}}-{{userId}}")).isEqualTo("abc123-42");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldLeaveUnresolvedPlaceholdersAsIs.
     @Test
     void shouldLeaveUnresolvedPlaceholdersAsIs() {
         RequestCache cache = new RequestCache();
@@ -69,6 +73,7 @@ class RequestCacheTest {
         assertThat(cache.resolve("{{token}}/{{unknown}}")).isEqualTo("abc123/{{unknown}}");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldHandleNullAndBlankInput.
     @Test
     void shouldHandleNullAndBlankInput() {
         RequestCache cache = new RequestCache();
@@ -78,6 +83,7 @@ class RequestCacheTest {
         assertThat(cache.resolve("  ")).isEqualTo("  ");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldExtractFromJsonObjectResponse.
     @Test
     void shouldExtractFromJsonObjectResponse() {
         RequestCache cache = new RequestCache();
@@ -91,6 +97,7 @@ class RequestCacheTest {
         assertThat(cache.size()).isEqualTo(3);
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldNotExtractNestedObjects.
     @Test
     void shouldNotExtractNestedObjects() {
         RequestCache cache = new RequestCache();
@@ -105,6 +112,7 @@ class RequestCacheTest {
         assertThat(cache.size()).isEqualTo(1);
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldHandleInvalidJsonGracefully.
     @Test
     void shouldHandleInvalidJsonGracefully() {
         RequestCache cache = new RequestCache();
@@ -116,6 +124,7 @@ class RequestCacheTest {
         assertThat(cache.size()).isZero();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldClearCache.
     @Test
     void shouldClearCache() {
         RequestCache cache = new RequestCache();
@@ -127,6 +136,7 @@ class RequestCacheTest {
         assertThat(cache.containsKey("token")).isFalse();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldReturnUnmodifiableEntries.
     @Test
     void shouldReturnUnmodifiableEntries() {
         RequestCache cache = new RequestCache();
@@ -139,6 +149,7 @@ class RequestCacheTest {
                 .isInstanceOf(UnsupportedOperationException.class);
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldSimulateFullWorkflowWithExtract.
     @Test
     void shouldSimulateFullWorkflowWithExtract() {
         RequestCache cache = new RequestCache();
@@ -165,6 +176,7 @@ class RequestCacheTest {
                 .isEqualTo("{\"auth\": \"secret-token-abc\", \"resourceId\": \"999\"}");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldExtractWithAliasMapping.
     @Test
     void shouldExtractWithAliasMapping() {
         RequestCache cache = new RequestCache();
@@ -179,6 +191,7 @@ class RequestCacheTest {
         assertThat(cache.containsKey("id")).isFalse();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldResolveAliasedPlaceholders.
     @Test
     void shouldResolveAliasedPlaceholders() {
         RequestCache cache = new RequestCache();
@@ -192,6 +205,7 @@ class RequestCacheTest {
         assertThat(resolved).isEqualTo("/api/users/secret-abc/data");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldOnlyExtractMappedFieldsWhenMappingProvided.
     @Test
     void shouldOnlyExtractMappedFieldsWhenMappingProvided() {
         RequestCache cache = new RequestCache();
@@ -206,6 +220,7 @@ class RequestCacheTest {
         assertThat(cache.size()).isEqualTo(1);
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldExtractNestedJsonPathFromResponse.
     @Test
     void shouldExtractNestedJsonPathFromResponse() {
         RequestCache cache = new RequestCache();
@@ -222,6 +237,7 @@ class RequestCacheTest {
         assertThat(cache.size()).isEqualTo(2);
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldHandleNullExtractMapping.
     @Test
     void shouldHandleNullExtractMapping() {
         RequestCache cache = new RequestCache();
@@ -232,6 +248,7 @@ class RequestCacheTest {
         assertThat(cache.get("token")).isEqualTo("xyz");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldUseAliasAsKeyAndResponseFieldAsValue.
     @Test
     void shouldUseAliasAsKeyAndResponseFieldAsValue() {
         RequestCache cache = new RequestCache();
@@ -245,6 +262,7 @@ class RequestCacheTest {
         assertThat(cache.size()).isEqualTo(1);
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldSimulateFullWorkflowWithExtractAliases.
     @Test
     void shouldSimulateFullWorkflowWithExtractAliases() {
         RequestCache cache = new RequestCache();
@@ -271,6 +289,7 @@ class RequestCacheTest {
                 .isEqualTo("{\"auth\": \"secret-token-abc\", \"resourceId\": \"999\"}");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldResolvePlaceholdersInUrlAndHeadersBeforeSendingToZap.
     @Test
     void shouldResolvePlaceholdersInUrlAndHeadersBeforeSendingToZap() {
         RequestCache cache = new RequestCache();
@@ -331,6 +350,7 @@ class RequestCacheTest {
         assertThat(spec.getUnresolvedPlaceholders()).isEmpty();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldHandleMultipleSequentialRequestsWithCachePropagation.
     @Test
     void shouldHandleMultipleSequentialRequestsWithCachePropagation() {
         RequestCache cache = new RequestCache();
@@ -374,6 +394,7 @@ class RequestCacheTest {
         assertThat(cache.size()).isEqualTo(5);
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldResolveNestedJsonPathsInCache.
     @Test
     void shouldResolveNestedJsonPathsInCache() {
         RequestCache cache = new RequestCache();
@@ -402,6 +423,7 @@ class RequestCacheTest {
         assertThat(cache.get("auth_token")).isEqualTo("nested-token-xyz");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldSkipRequestWhenPlaceholdersUnresolved.
     @Test
     void shouldSkipRequestWhenPlaceholdersUnresolved() {
         RequestCache cache = new RequestCache();
@@ -423,6 +445,7 @@ class RequestCacheTest {
         assertThat(spec.getUrl()).isEqualTo("https://api.example.com/abc123/{{unknown_token}}");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldHandleEmptyPlaceholdersGracefully.
     @Test
     void shouldHandleEmptyPlaceholdersGracefully() {
         RequestCache cache = new RequestCache();
@@ -437,6 +460,7 @@ class RequestCacheTest {
         assertThat(resolved).isEqualTo("https://api.example.com/{{}}/abc123");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldExtractPlainTextTokenBody.
     @Test
     void shouldExtractPlainTextTokenBody() {
         RequestCache cache = new RequestCache();
@@ -446,6 +470,7 @@ class RequestCacheTest {
         assertThat(cache.get("user_token")).isEqualTo("eyJhbGciOi.abc.def");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldResolveCaseInsensitiveAndNestedGuesses.
     @Test
     void shouldResolveCaseInsensitiveAndNestedGuesses() {
         RequestCache cache = new RequestCache();
@@ -456,6 +481,7 @@ class RequestCacheTest {
         assertThat(cache.get("tok")).isEqualTo("t1");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldResolveArrayElementPaths.
     @Test
     void shouldResolveArrayElementPaths() {
         RequestCache cache = new RequestCache();
@@ -467,6 +493,7 @@ class RequestCacheTest {
         assertThat(cache.get("first_id")).isEqualTo("1");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldTryPathAlternativesInOrder.
     @Test
     void shouldTryPathAlternativesInOrder() {
         RequestCache cache = new RequestCache();
@@ -482,6 +509,7 @@ class RequestCacheTest {
     // placeholder to a value this one extracted (even under the same alias name).
     // ------------------------------------------------------------------
 
+    // Chức năng: Kiểm tra điều kiện shouldRemoveASeededValueSoAFailedRefreshLeavesItUnresolved.
     @Test
     void shouldRemoveASeededValueSoAFailedRefreshLeavesItUnresolved() {
         RequestCache cache = new RequestCache();
@@ -497,6 +525,7 @@ class RequestCacheTest {
         assertThat(cache.resolve("Bearer {{auth_token}}")).isEqualTo("Bearer {{auth_token}}");
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldDiscardAllValuesAndPendingAliasesWhenASequenceFinishes.
     @Test
     void shouldDiscardAllValuesAndPendingAliasesWhenASequenceFinishes() {
         RequestCache cache = new RequestCache();
@@ -513,6 +542,7 @@ class RequestCacheTest {
         assertThat(cache.size()).isZero();
     }
 
+    // Chức năng: Kiểm tra điều kiện shouldNotNotifyTheLiveMonitorObserverWhenASequenceFinishes.
     @Test
     void shouldNotNotifyTheLiveMonitorObserverWhenASequenceFinishes() {
         List<Map<String, String>> snapshots = new ArrayList<>();
@@ -528,6 +558,7 @@ class RequestCacheTest {
         assertThat(snapshots).hasSize(snapshotsBeforeClear);
     }
 
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test unresolvedSequence.
     private static org.zaproxy.addon.llmscan.parser.model.RequestSequence unresolvedSequence(
             String extractAlias) {
         org.zaproxy.addon.llmscan.parser.model.RequestSequence sequence =

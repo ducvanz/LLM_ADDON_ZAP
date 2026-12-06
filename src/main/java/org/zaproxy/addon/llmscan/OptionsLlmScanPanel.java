@@ -53,6 +53,7 @@ public class OptionsLlmScanPanel extends AbstractParamPanel {
     private final JPanel apisPanel = new JPanel();
     private final List<ApiRow> rows = new ArrayList<>();
 
+    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     public OptionsLlmScanPanel() {
         super();
         setName(Constant.messages.getString("llmscan.options.title"));
@@ -81,12 +82,14 @@ public class OptionsLlmScanPanel extends AbstractParamPanel {
         add(bottom, BorderLayout.SOUTH);
     }
 
+    // Chức năng: Thêm dữ liệu được chỉ định vào cấu trúc đang quản lý.
     private void addRow(LlmApiConfig config) {
         ApiRow row = new ApiRow(config, rows.size() + 1);
         rows.add(row);
         rebuildApisPanel();
     }
 
+    // Chức năng: Dựng lại panel danh sách cấu hình API LLM.
     private void rebuildApisPanel() {
         apisPanel.removeAll();
         int gridRow = 0;
@@ -117,6 +120,7 @@ public class OptionsLlmScanPanel extends AbstractParamPanel {
         apisPanel.repaint();
     }
 
+    // Chức năng: Nạp tham số đã lưu vào các trường trên panel cấu hình.
     @Override
     public void initParam(Object mainOptions) {
         LlmScanParam param = ((OptionsParam) mainOptions).getParamSet(LlmScanParam.class);
@@ -136,6 +140,7 @@ public class OptionsLlmScanPanel extends AbstractParamPanel {
         rebuildApisPanel();
     }
 
+    // Chức năng: Kiểm tra dữ liệu hoặc bằng chứng theo quy tắc.
     @Override
     public void validateParam(Object mainOptions) {
         List<LlmApiConfig> configs = collectFromUi();
@@ -146,6 +151,7 @@ public class OptionsLlmScanPanel extends AbstractParamPanel {
         }
     }
 
+    // Chức năng: Nạp hoặc lưu cấu hình, dữ liệu.
     @Override
     public void saveParam(Object mainOptions) {
         LlmScanParam param = ((OptionsParam) mainOptions).getParamSet(LlmScanParam.class);
@@ -153,6 +159,7 @@ public class OptionsLlmScanPanel extends AbstractParamPanel {
         param.setTimeoutSeconds((Integer) timeoutSpinner.getValue());
     }
 
+    // Chức năng: Chuẩn bị hoặc xử lý dữ liệu cho bước sau.
     private List<LlmApiConfig> collectFromUi() {
         List<LlmApiConfig> configs = new ArrayList<>();
         for (ApiRow row : rows) {
@@ -168,6 +175,7 @@ public class OptionsLlmScanPanel extends AbstractParamPanel {
         return configs;
     }
 
+    // Chức năng: Trả về giá trị HelpIndex.
     @Override
     public String getHelpIndex() {
         return "llmscan.options";
@@ -189,10 +197,12 @@ public class OptionsLlmScanPanel extends AbstractParamPanel {
             wireRemove();
         }
 
+        // Chức năng: Cập nhật giá trị Index.
         void setIndex(int index) {
             titleLabel.setText(Constant.messages.getString("llmscan.options.apis.entry", index));
         }
 
+        // Chức năng: Gắn hành động xóa cấu hình API vào nút tương ứng.
         void wireRemove() {
             // Gỡ listener cũ để tránh nhân đôi khi rebuild.
             for (var l : removeButton.getActionListeners()) {

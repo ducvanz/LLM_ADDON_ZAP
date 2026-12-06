@@ -34,8 +34,10 @@ import org.zaproxy.addon.llmscan.parser.model.HttpRequestSpec;
  */
 public final class CurlParser {
 
+    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     private CurlParser() {}
 
+    // Chức năng: Phân tích dữ liệu đầu vào thành cấu trúc dữ liệu.
     /** Returns the parsed request, or null when no URL could be found. */
     public static HttpRequestSpec parse(String curl) {
         if (curl == null || curl.isBlank()) {
@@ -98,6 +100,7 @@ public final class CurlParser {
         return spec;
     }
 
+    // Chức năng: Thêm dữ liệu được chỉ định vào cấu trúc đang quản lý.
     private static void addHeader(HttpRequestSpec spec, String header) {
         int colon = header.indexOf(':');
         if (colon <= 0) {
@@ -110,10 +113,12 @@ public final class CurlParser {
         }
     }
 
+    // Chức năng: Kiểm tra token đầu vào có hình dạng URL hay không.
     private static boolean looksLikeUrl(String token) {
         return token.startsWith("http://") || token.startsWith("https://") || token.startsWith("/");
     }
 
+    // Chức năng: Bỏ dấu caret escape trong lệnh curl trước khi phân tích.
     /**
      * Removes Windows CMD caret escaping from a command copied via "Copy as cURL (cmd)". In cmd a
      * {@code ^} escapes the next character ({@code ^"} is a literal quote, {@code ^^} a caret) and
@@ -147,6 +152,7 @@ public final class CurlParser {
         return sb.toString();
     }
 
+    // Chức năng: Tách lệnh curl thành các token để parser xử lý.
     /** Splits a shell-style command, honouring single/double quotes and backslash continuations. */
     static List<String> tokenize(String command) {
         List<String> tokens = new ArrayList<>();
