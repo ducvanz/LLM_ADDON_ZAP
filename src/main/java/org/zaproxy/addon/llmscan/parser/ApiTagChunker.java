@@ -33,6 +33,10 @@ import java.util.Map;
  */
 public final class ApiTagChunker {
     private static final ObjectMapper MAPPER = new ObjectMapper();
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
 
     /**
      * Combined input + reserved-output token budget a single LLM call must stay under, matching the
@@ -99,6 +103,34 @@ public final class ApiTagChunker {
 
     private static final int MAX_AUTH_MEMO_CHARS = MAX_BATCH_MEMO_CHARS * 8 / 10;
     private static final int MAX_BATCH_FACTS_CHARS = MAX_BATCH_MEMO_CHARS - MAX_AUTH_MEMO_CHARS;
+<<<<<<< HEAD
+=======
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+    // Max INPUT tokens for one generation call. Providers such as the Groq free tier enforce a
+    // combined input + reserved-output budget per minute (8000), so input must leave room for
+    // ScanOutputBudget.ATTACK_MAX_OUTPUT_TOKENS or the call fails with HTTP 413. 4800 input + 2500
+    // output + margin stays under 8000.
+    private static final int MAX_PROMPT_TOKENS = 4800;
+    private static final int RESERVED_PROMPT_TOKENS = 2600;
+    private static final int MAX_BATCH_CHARS = (MAX_PROMPT_TOKENS - RESERVED_PROMPT_TOKENS) * 4;
+<<<<<<< HEAD
+=======
+=======
+    private static final int MAX_PROMPT_TOKENS = 8000;
+    private static final int RESERVED_PROMPT_TOKENS = 2600;
+    private static final int MAX_BATCH_CHARS =
+            (MAX_PROMPT_TOKENS - RESERVED_PROMPT_TOKENS) * 4;
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+    private static final int MAX_AUTH_MEMO_CHARS = 2400;
+    private static final int MAX_BATCH_FACTS_CHARS = 900;
+    private static final int MAX_BATCH_MEMO_CHARS = MAX_AUTH_MEMO_CHARS + MAX_BATCH_FACTS_CHARS;
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
 
     private ApiTagChunker() {}
 
@@ -131,9 +163,31 @@ public final class ApiTagChunker {
             // chunks first so their live observations can inform the rest of the scan.
             Map<String, String> prioritized = new LinkedHashMap<>();
             chunks.entrySet().stream()
+<<<<<<< HEAD
                     .sorted(
                             (a, b) ->
                                     Integer.compare(priority(b.getValue()), priority(a.getValue())))
+=======
+<<<<<<< HEAD
+                    .sorted(
+                            (a, b) ->
+                                    Integer.compare(priority(b.getValue()), priority(a.getValue())))
+=======
+<<<<<<< HEAD
+                    .sorted(
+                            (a, b) ->
+                                    Integer.compare(priority(b.getValue()), priority(a.getValue())))
+=======
+<<<<<<< HEAD
+                    .sorted(
+                            (a, b) ->
+                                    Integer.compare(priority(b.getValue()), priority(a.getValue())))
+=======
+                    .sorted((a, b) -> Integer.compare(priority(b.getValue()), priority(a.getValue())))
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
                     .forEach(entry -> prioritized.put(entry.getKey(), entry.getValue()));
             return prioritized;
         } catch (IllegalArgumentException e) {
@@ -163,19 +217,51 @@ public final class ApiTagChunker {
             java.util.Set<String> tags = new java.util.LinkedHashSet<>();
             int currentChars = 2;
             int number = 1;
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
             // Never forced back up to an arbitrary floor: that previously overrode the budget
             // above whenever it computed something smaller, which is exactly how calls ended up
             // larger than TOTAL_TOKEN_CEILING despite the sizing math saying otherwise.
             int batchLimit = Math.max(MIN_BATCH_CHARS, MAX_BATCH_CHARS - MAX_AUTH_MEMO_CHARS);
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
             for (JsonNode operation : operations) {
                 // Response schemas can dominate prompt size; request fields and auth metadata are
                 // more useful for these attack prompts. Keep a compact copy for the LLM only.
                 JsonNode compact = operation.deepCopy();
                 if (compact.isObject()) {
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
                     ((com.fasterxml.jackson.databind.node.ObjectNode) compact)
                             .remove("responseBody");
                 }
                 String json = compact.toString();
+<<<<<<< HEAD
+=======
+=======
+<<<<<<< HEAD
+                    ((com.fasterxml.jackson.databind.node.ObjectNode) compact)
+                            .remove("responseBody");
+=======
+<<<<<<< HEAD
+                    ((com.fasterxml.jackson.databind.node.ObjectNode) compact)
+                            .remove("responseBody");
+=======
+                    ((com.fasterxml.jackson.databind.node.ObjectNode) compact).remove("responseBody");
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+                }
+                String json = compact.toString();
+                int batchLimit = Math.max(4000, MAX_BATCH_CHARS - MAX_AUTH_MEMO_CHARS);
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
                 if (current.size() > 0 && currentChars + json.length() + 1 > batchLimit) {
                     putBatch(batches, number++, current, tags);
                     current = MAPPER.createArrayNode();
@@ -227,6 +313,16 @@ public final class ApiTagChunker {
             java.util.Set<String> tags) {
         String label = String.join(",", tags.stream().limit(4).toList());
         if (tags.size() > 4) label += ",…";
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
         batches.put(
                 "batch-" + String.format(Locale.ROOT, "%03d", number) + " [" + label + "]",
                 operations.toString());
@@ -235,6 +331,21 @@ public final class ApiTagChunker {
     /**
      * Selects only observations that mention paths in this batch; never repeats full scan history.
      */
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+        batches.put("batch-" + String.format(Locale.ROOT, "%03d", number) + " [" + label + "]", operations.toString());
+    }
+
+    /** Selects only observations that mention paths in this batch; never repeats full scan history. */
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
     public static String memoForBatch(String memo, String batchJson) {
         if (memo == null || memo.isBlank()) return "No prior observations.";
         try {
@@ -245,12 +356,21 @@ public final class ApiTagChunker {
                 if (!path.isBlank()) paths.add(path);
             }
             String authMemo = extractAuthMemo(memo);
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
             if (authMemo.length() > MAX_AUTH_MEMO_CHARS) {
                 // Was unbounded: a large spec's AUTH ENDPOINTS block alone could already exceed
                 // the whole per-call token ceiling regardless of how tightly the batch itself is
                 // sized, defeating that budget entirely.
                 authMemo = authMemo.substring(0, MAX_AUTH_MEMO_CHARS);
             }
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
             StringBuilder selected = new StringBuilder(authMemo);
             String authState =
                     memo.contains("PRE-AUTHENTICATED SESSION")
@@ -259,8 +379,27 @@ public final class ApiTagChunker {
             selected.append("\n").append(authState);
             StringBuilder relevantFacts = new StringBuilder();
             for (String block : memo.split("\\n\\n")) {
+<<<<<<< HEAD
                 if (block.startsWith("AUTH ENDPOINTS (")
                         || block.startsWith("AUTH ENDPOINTS:")
+=======
+<<<<<<< HEAD
+                if (block.startsWith("AUTH ENDPOINTS (")
+                        || block.startsWith("AUTH ENDPOINTS:")
+=======
+<<<<<<< HEAD
+                if (block.startsWith("AUTH ENDPOINTS (")
+                        || block.startsWith("AUTH ENDPOINTS:")
+=======
+<<<<<<< HEAD
+                if (block.startsWith("AUTH ENDPOINTS (")
+                        || block.startsWith("AUTH ENDPOINTS:")
+=======
+                if (block.startsWith("AUTH ENDPOINTS (") || block.startsWith("AUTH ENDPOINTS:")
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
                         || block.contains("PRE-AUTHENTICATED SESSION")) {
                     continue;
                 }
@@ -282,6 +421,16 @@ public final class ApiTagChunker {
     }
 
     private static String extractAuthMemo(String memo) {
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
         String marker =
                 "AUTH ENDPOINTS (exact extracted method/path/schema; reusable across all tags):";
         int start = memo.indexOf(marker);
@@ -292,6 +441,27 @@ public final class ApiTagChunker {
         String auth = memo.substring(start, end < 0 ? memo.length() : end);
         if (start == 0 && !auth.startsWith(marker)) auth = "AUTH ENDPOINTS: " + auth;
         return auth.length() <= MAX_AUTH_MEMO_CHARS ? auth : auth.substring(0, MAX_AUTH_MEMO_CHARS);
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+        String marker = "AUTH ENDPOINTS (exact extracted method/path/schema; reusable across all tags):";
+        int start = memo.indexOf(marker);
+        if (start < 0 && memo.startsWith("[")) start = 0;
+        if (start < 0) return "AUTH FLOW: use only authentication established by live observations.";
+        int end = memo.indexOf("\n\n", start);
+        String auth = memo.substring(start, end < 0 ? memo.length() : end);
+        if (start == 0 && !auth.startsWith(marker)) auth = "AUTH ENDPOINTS: " + auth;
+        return auth.length() <= MAX_AUTH_MEMO_CHARS
+                ? auth
+                : auth.substring(0, MAX_AUTH_MEMO_CHARS);
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
     }
 
     /** Omits operations explicitly marked as security-protected until a token is available. */
@@ -312,6 +482,7 @@ public final class ApiTagChunker {
     }
 
     public static String describeAuthApis(String extractedApis) {
+<<<<<<< HEAD
         return describeAuthApis(extractedApis, false);
     }
 
@@ -322,10 +493,13 @@ public final class ApiTagChunker {
      * form without response schema is returned.
      */
     public static String describeAuthApis(String extractedApis, boolean documentedResponses) {
+=======
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
         try {
             JsonNode root = MAPPER.readTree(extractedApis);
             if (root == null || !root.isArray()) return "No parsed authentication endpoints.";
             ArrayNode auth = MAPPER.createArrayNode();
+<<<<<<< HEAD
             for (JsonNode api : root)
                 if (isAuth(api)) auth.add(compactAuthOperation(api, documentedResponses));
             if (auth.isEmpty())
@@ -340,17 +514,36 @@ public final class ApiTagChunker {
                     + (documentedResponses
                             ? " When a scenario logs in as its own user, the extract path MUST be the exact token field name from that login operation's responseBody above (or from a live login observation); never guess names such as token or access_token."
                             : "");
+=======
+            for (JsonNode api : root) if (isAuth(api)) auth.add(compactAuthOperation(api));
+            if (auth.isEmpty())
+                return "No login/register endpoint found in the OpenAPI operations.";
+            String operations = auth.toString();
+            if (operations.length() > 1800) {
+                operations = operations.substring(0, 1800) + "… [auth operations compacted]";
+            }
+            return operations
+                    + " | AUTH FLOW: register only through a clearly named register/signup operation, then login; extract a returned token and use Authorization: Bearer {{auth_token}}. Reuse a successful seeded session.";
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
         } catch (Exception e) {
             return "Authentication endpoints could not be parsed from the extracted operations.";
         }
     }
 
+<<<<<<< HEAD
     private static JsonNode compactAuthOperation(JsonNode operation, boolean keepResponseBody) {
+=======
+    private static JsonNode compactAuthOperation(JsonNode operation) {
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
         if (!operation.isObject()) return operation;
         com.fasterxml.jackson.databind.node.ObjectNode compact =
                 (com.fasterxml.jackson.databind.node.ObjectNode) operation.deepCopy();
         compact.remove("description");
+<<<<<<< HEAD
         if (!keepResponseBody) compact.remove("responseBody");
+=======
+        compact.remove("responseBody");
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
         compact.remove("parameters");
         return compact;
     }

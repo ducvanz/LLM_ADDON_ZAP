@@ -20,12 +20,59 @@
 package org.zaproxy.addon.llmscan.parser.model;
 
 import java.net.URI;
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+import java.util.LinkedHashMap;
+import java.util.Map;
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
 
 /**
  * Plain data holder for a single HTTP request as described by the LLM's JSON output.
@@ -35,14 +82,81 @@ import java.util.regex.Pattern;
  */
 public final class HttpRequestSpec {
 
+<<<<<<< HEAD
     private static final Pattern PLACEHOLDER =
             Pattern.compile("\\{\\{([a-zA-Z_][a-zA-Z0-9_.-]*)\\}\\}");
 
+=======
+<<<<<<< HEAD
+    private static final Pattern PLACEHOLDER =
+            Pattern.compile("\\{\\{([a-zA-Z_][a-zA-Z0-9_.-]*)\\}\\}");
+
+=======
+<<<<<<< HEAD
+    private static final Pattern PLACEHOLDER =
+            Pattern.compile("\\{\\{([a-zA-Z_][a-zA-Z0-9_.-]*)\\}\\}");
+
+=======
+<<<<<<< HEAD
+    private static final Pattern PLACEHOLDER =
+            Pattern.compile("\\{\\{([a-zA-Z_][a-zA-Z0-9_.-]*)\\}\\}");
+
+=======
+<<<<<<< HEAD
+    private static final Pattern PLACEHOLDER =
+            Pattern.compile("\\{\\{([a-zA-Z_][a-zA-Z0-9_.-]*)\\}\\}");
+
+=======
+<<<<<<< HEAD
+    private static final Pattern PLACEHOLDER =
+            Pattern.compile("\\{\\{([a-zA-Z_][a-zA-Z0-9_.-]*)\\}\\}");
+
+=======
+<<<<<<< HEAD
+    private static final Pattern PLACEHOLDER =
+            Pattern.compile("\\{\\{([a-zA-Z_][a-zA-Z0-9_.-]*)\\}\\}");
+
+=======
+<<<<<<< HEAD
+    private static final Pattern PLACEHOLDER =
+            Pattern.compile("\\{\\{([a-zA-Z_][a-zA-Z0-9_.-]*)\\}\\}");
+
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
     private String method = "GET";
     private String url;
     private Map<String, String> headers = new LinkedHashMap<>();
     private String body;
     private String note;
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
     private Map<String, String> extract = new LinkedHashMap<>();
 
     /**
@@ -57,6 +171,29 @@ public final class HttpRequestSpec {
 
     private Integer matchStatus;
     private Map<String, String> matchHeaders = new LinkedHashMap<>();
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
 
     public String getMethod() {
         return method;
@@ -98,6 +235,28 @@ public final class HttpRequestSpec {
         this.note = note;
     }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
     public Map<String, String> getExtract() {
         return extract;
     }
@@ -166,13 +325,81 @@ public final class HttpRequestSpec {
                 || (matchHeaders != null && !matchHeaders.isEmpty());
     }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
     /**
      * Basic sanity check performed before this spec is trusted / converted into a ZAP HttpMessage.
      * The LLM output is never trusted blindly - every request must pass this before it is allowed
      * anywhere near ZAP's History / Sites Tree.
+<<<<<<< HEAD
      *
      * <p>URLs containing {@code {{placeholder}}} are allowed to pass validation since placeholders
      * will be resolved later via {@link #resolvePlaceholders(Map)} before the request is sent.
+=======
+<<<<<<< HEAD
+     *
+     * <p>URLs containing {@code {{placeholder}}} are allowed to pass validation since placeholders
+     * will be resolved later via {@link #resolvePlaceholders(Map)} before the request is sent.
+=======
+<<<<<<< HEAD
+     *
+     * <p>URLs containing {@code {{placeholder}}} are allowed to pass validation since placeholders
+     * will be resolved later via {@link #resolvePlaceholders(Map)} before the request is sent.
+=======
+<<<<<<< HEAD
+     *
+     * <p>URLs containing {@code {{placeholder}}} are allowed to pass validation since placeholders
+     * will be resolved later via {@link #resolvePlaceholders(Map)} before the request is sent.
+=======
+<<<<<<< HEAD
+     *
+     * <p>URLs containing {@code {{placeholder}}} are allowed to pass validation since placeholders
+     * will be resolved later via {@link #resolvePlaceholders(Map)} before the request is sent.
+=======
+<<<<<<< HEAD
+     *
+     * <p>URLs containing {@code {{placeholder}}} are allowed to pass validation since placeholders
+     * will be resolved later via {@link #resolvePlaceholders(Map)} before the request is sent.
+=======
+<<<<<<< HEAD
+     *
+     * <p>URLs containing {@code {{placeholder}}} are allowed to pass validation since placeholders
+     * will be resolved later via {@link #resolvePlaceholders(Map)} before the request is sent.
+=======
+<<<<<<< HEAD
+     *
+     * <p>URLs containing {@code {{placeholder}}} are allowed to pass validation since placeholders
+     * will be resolved later via {@link #resolvePlaceholders(Map)} before the request is sent.
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
      */
     public boolean isValid() {
         if (url == null || url.isBlank()) {
@@ -182,6 +409,28 @@ public final class HttpRequestSpec {
                 || !method.matches("GET|POST|PUT|DELETE|PATCH|HEAD|OPTIONS|TRACE|CONNECT")) {
             return false;
         }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
 
         // If URL contains placeholders ({{key}}), skip strict URI validation
         // because URI.create() fails on curly braces. Placeholders will be resolved before sending.
@@ -193,6 +442,29 @@ public final class HttpRequestSpec {
                     || lowerUrl.startsWith("{{");
         }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
         try {
             URI uri = URI.create(url);
             return uri.getScheme() != null
@@ -204,14 +476,71 @@ public final class HttpRequestSpec {
         }
     }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
     private static boolean containsPlaceholder(String input) {
         return input != null && PLACEHOLDER.matcher(input).find();
     }
 
     /**
      * Resolves all {@code {{key}}} placeholders (double curly braces) in this request's URL,
+<<<<<<< HEAD
      * headers, body, and matching description using the provided values map. This method mutates
      * the request in-place.
+=======
+<<<<<<< HEAD
+     * headers, body, and matching description using the provided values map. This method mutates
+     * the request in-place.
+=======
+<<<<<<< HEAD
+     * headers, body, and matching description using the provided values map. This method mutates
+     * the request in-place.
+=======
+<<<<<<< HEAD
+     * headers, body, and matching description using the provided values map. This method mutates
+     * the request in-place.
+=======
+<<<<<<< HEAD
+     * headers, body, and matching description using the provided values map. This method mutates
+     * the request in-place.
+=======
+<<<<<<< HEAD
+     * headers, body, and matching description using the provided values map. This method mutates
+     * the request in-place.
+=======
+<<<<<<< HEAD
+     * headers, body, and matching description using the provided values map. This method mutates
+     * the request in-place.
+=======
+     * headers, and body using the provided values map. This method mutates the request in-place:
+     * the URL, header values, and body are replaced with their resolved versions.
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
      *
      * @param values a map of key -> resolved value (typically from {@link
      *     org.zaproxy.addon.llmscan.convert.RequestCache})
@@ -229,9 +558,48 @@ public final class HttpRequestSpec {
         for (Map.Entry<String, String> e : headers.entrySet()) {
             e.setValue(resolveString(e.getValue(), values));
         }
+<<<<<<< HEAD
         if (matching != null) {
             matching = resolveString(matching, values);
         }
+=======
+<<<<<<< HEAD
+        if (matching != null) {
+            matching = resolveString(matching, values);
+        }
+=======
+<<<<<<< HEAD
+        if (matching != null) {
+            matching = resolveString(matching, values);
+        }
+=======
+<<<<<<< HEAD
+        if (matching != null) {
+            matching = resolveString(matching, values);
+        }
+=======
+<<<<<<< HEAD
+        if (matching != null) {
+            matching = resolveString(matching, values);
+        }
+=======
+<<<<<<< HEAD
+        if (matching != null) {
+            matching = resolveString(matching, values);
+        }
+=======
+<<<<<<< HEAD
+        if (matching != null) {
+            matching = resolveString(matching, values);
+        }
+=======
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
     }
 
     private static String resolveString(String input, Map<String, String> values) {
@@ -269,6 +637,25 @@ public final class HttpRequestSpec {
         return unresolved;
     }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
     /**
      * Returns unresolved placeholders in the verification description, independently of request
      * data.
@@ -277,6 +664,26 @@ public final class HttpRequestSpec {
         return findUnresolved(matching);
     }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
     private static List<String> findUnresolved(String input) {
         List<String> result = new ArrayList<>();
         if (input == null) {
@@ -289,6 +696,29 @@ public final class HttpRequestSpec {
         return result;
     }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
     @Override
     public String toString() {
         return method + " " + url;

@@ -23,7 +23,14 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.net.URI;
 import java.util.ArrayList;
+<<<<<<< HEAD
 import java.util.Collection;
+=======
+<<<<<<< HEAD
+import java.util.Collection;
+=======
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -33,7 +40,14 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.regex.Pattern;
+<<<<<<< HEAD
 import org.zaproxy.addon.llmscan.parser.PropertyCategory;
+=======
+<<<<<<< HEAD
+import org.zaproxy.addon.llmscan.parser.PropertyCategory;
+=======
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
 
 /**
  * What the scan has learned about the live API from ordinary (non-attack) requests, as opposed to
@@ -46,11 +60,24 @@ public final class ScanKnowledge {
     private static final ObjectMapper MAPPER = new ObjectMapper();
     private static final Pattern TEMPLATE_VAR = Pattern.compile("\\{[^/}]+\\}");
 
+<<<<<<< HEAD
     private final Set<String> usedRunIds = new LinkedHashSet<>();
+=======
+<<<<<<< HEAD
+    private final Set<String> usedRunIds = new LinkedHashSet<>();
+=======
+    private final String runId =
+            Integer.toString(ThreadLocalRandom.current().nextInt(100_000, 999_999));
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
     private final Set<String> knownGoodWrites = new LinkedHashSet<>();
     private final List<EchoCheck.Step> baselineSteps = new ArrayList<>();
     private JsonNode apis;
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
     /** Registration/login requests the live API accepted, as reusable templates (kind+url key). */
     private final Map<String, String> workingAccountSteps = new LinkedHashMap<>();
 
@@ -88,6 +115,14 @@ public final class ScanKnowledge {
             id = Integer.toString(ThreadLocalRandom.current().nextInt(100_000, 999_999));
         } while (!usedRunIds.add(id));
         return id;
+<<<<<<< HEAD
+=======
+=======
+    /** Value of the {@code run_id} cache alias: unique per scan, for ids and names. */
+    public String getRunId() {
+        return runId;
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
     }
 
     public void setSpec(String extractedApisJson) {
@@ -96,6 +131,16 @@ public final class ScanKnowledge {
         } catch (Exception e) {
             apis = null;
         }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
         addDeclaredRequestProperties();
     }
 
@@ -115,6 +160,10 @@ public final class ScanKnowledge {
                     knownGoodWrites.add(lower);
                 }
             }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
             // additionalProperties:true (Pydantic extra="allow" and equivalents) is a structural
             // mass-assignment signal that holds regardless of which properties a response happens
             // to echo, so it is worth naming explicitly instead of relying on scenarios to stumble
@@ -129,6 +178,17 @@ public final class ScanKnowledge {
                 }
             }
         }
+<<<<<<< HEAD
+=======
+=======
+        }
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
     }
 
     /** Lower-case property names that ordinary successful writes sent. */
@@ -154,6 +214,10 @@ public final class ScanKnowledge {
         }
     }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
     /**
      * Records the outcome of one registration or login request of any scenario so later scenarios
      * (and the LLM, through {@link #describe()}) reuse the shape that worked and avoid the shapes
@@ -308,6 +372,14 @@ public final class ScanKnowledge {
                             + " values):\n");
             failedAccountSteps.forEach(v -> sb.append("    ").append(v).append('\n'));
         }
+<<<<<<< HEAD
+=======
+=======
+    /** Prompt text with the facts above; empty when nothing was learned. */
+    public String describe() {
+        StringBuilder sb = new StringBuilder();
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
         List<String> ghosts = declaredButNeverReturned();
         if (!ghosts.isEmpty()) {
             sb.append(

@@ -21,14 +21,28 @@ package org.zaproxy.addon.llmscan.parser;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+<<<<<<< HEAD
 import java.nio.charset.StandardCharsets;
+=======
+<<<<<<< HEAD
+import java.nio.charset.StandardCharsets;
+=======
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+<<<<<<< HEAD
 import java.util.UUID;
+=======
+<<<<<<< HEAD
+import java.util.UUID;
+=======
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.zaproxy.addon.llmscan.parser.model.HttpRequestSpec;
@@ -52,18 +66,45 @@ public final class MassAssignmentPlanner {
     private static final Pattern ENUM = Pattern.compile("enum:([^\\]]+)");
     private static final Pattern PRIVILEGED_ENUM =
             Pattern.compile("(?i)admin|super|root|owner|approved|active|enabled|elevated|true");
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
 
     /** Per-scenario unique token resolved at run time (see ScanKnowledge.newRunId). */
     private static final String UNIQUE = "{{run_id}}";
 
     private static final Pattern CREATES_USER =
             Pattern.compile("(?i)(register|signup|sign-up|sign_up|users?|accounts?|members?)");
+<<<<<<< HEAD
+=======
+=======
+    private static final Pattern CREATES_USER =
+            Pattern.compile("(?i)(register|signup|sign-up|sign_up|users?|accounts?|members?)");
+    private static final Pattern PRIVILEGE =
+            Pattern.compile("(?i).*(admin|role|permission|privilege|superuser|staff|scope).*");
+    private static final Pattern FLAG =
+            Pattern.compile(
+                    "(is|has|can)([_-][A-Za-z0-9_]+|[A-Z][A-Za-z0-9]*)"
+                            + "|(?i:.*(verified|approved|active|enabled|banned|premium|vip|trusted).*)");
+    private static final Pattern MONEY =
+            Pattern.compile(
+                    "(?i).*(balance|credit|price|amount|discount|limit|quota|fee|points|salary"
+                            + "|cost).*");
+    private static final Pattern OWNERSHIP =
+            Pattern.compile("(?i).*(owner|tenant|org|account|plan|tier|level|group).*");
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
     private static final Pattern IGNORED =
             Pattern.compile(
                     "(?i)(message|msg|status|error|errors|data|success|code|detail|details|token"
                             + "|auth_token|access_token|password|secret|help|vulnerable|users?"
                             + "|username|email|name|title)");
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
     private static final int MAX_CANDIDATES_PER_WRITE = 6;
     private static final int OPEN_ENDED_TASKS_PER_PASS = 3;
     private static final int MAX_READERS_PER_PROBE = 8;
@@ -77,6 +118,13 @@ public final class MassAssignmentPlanner {
     private static final Pattern MARKER_EXCLUDE =
             Pattern.compile("(?i)id|.*password.*|.*token.*|email|.*secret.*");
 
+<<<<<<< HEAD
+=======
+=======
+    private static final ObjectMapper MAPPER = new ObjectMapper();
+
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
     private MassAssignmentPlanner() {}
 
     /** A property worth injecting, with the value to send. */
@@ -92,6 +140,13 @@ public final class MassAssignmentPlanner {
             String suffix,
             boolean authenticated,
             int max) {
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
         return plan(extractedApisJson, baseUrl, suffix, authenticated, max, true);
     }
 
@@ -103,6 +158,14 @@ public final class MassAssignmentPlanner {
             boolean authenticated,
             int max,
             boolean fillArrays) {
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
         JsonNode apis;
         try {
             apis = MAPPER.readTree(extractedApisJson);
@@ -137,8 +200,22 @@ public final class MassAssignmentPlanner {
                             login,
                             base,
                             suffix + counter,
+<<<<<<< HEAD
                             authenticated,
                             fillArrays);
+=======
+<<<<<<< HEAD
+                            authenticated,
+                            fillArrays);
+=======
+<<<<<<< HEAD
+                            authenticated,
+                            fillArrays);
+=======
+                            authenticated);
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
             if (sequence != null) {
                 counter++;
                 sequences.add(sequence);
@@ -161,6 +238,10 @@ public final class MassAssignmentPlanner {
         // resource (e.g. POST and PUT /users) would otherwise rescan every operation each time.
         Map<String, Map<String, Candidate>> outputsByResource = new LinkedHashMap<>();
         Map<String, java.util.ArrayDeque<Task>> queuesByResource = new LinkedHashMap<>();
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
         // A resource whose write schema structurally accepts arbitrary extra fields
         // (additionalProperties:true - e.g. Pydantic's extra="allow") is visited first, so it is
         // never skipped just because many other resources happen to come before it in a large spec
@@ -176,10 +257,21 @@ public final class MassAssignmentPlanner {
             if (isOpenEnded(write)) {
                 openEndedResources.add(resource);
             }
+<<<<<<< HEAD
+=======
+=======
+        for (JsonNode write : writes) {
+            String resource = resourceKey(path(write));
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
             Map<String, Candidate> outputs =
                     outputsByResource.computeIfAbsent(resource, r -> privilegedOutputs(apis, r));
             java.util.ArrayDeque<Task> queue =
                     queuesByResource.computeIfAbsent(resource, r -> new java.util.ArrayDeque<>());
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
             // A write whose OWN schema lets the client set "id" gets an id-collision probe first:
             // reusing an existing record's id on a second, independent write is the strongest,
             // most dataset-independent proof of a missing ownership/uniqueness check there is -
@@ -189,11 +281,20 @@ public final class MassAssignmentPlanner {
             if (!createsUser(write) && declaresClientId(write) && firstMarkerField(write) != null) {
                 queue.add(new Task(write, new Candidate(ID_COLLISION, null, -1)));
             }
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
             for (Candidate candidate : candidatesFor(write, outputs)) {
                 queue.add(new Task(write, candidate));
             }
         }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
         // Every ordinary resource is visited once per pass; an open-ended one gets up to
         // OPEN_ENDED_TASKS_PER_PASS, since it is already structurally the most likely to be
         // vulnerable. Within a visit the task whose category has been used the least so far wins,
@@ -214,6 +315,18 @@ public final class MassAssignmentPlanner {
                     if (next == null) {
                         break;
                     }
+<<<<<<< HEAD
+=======
+=======
+        List<Task> ordered = new ArrayList<>();
+        boolean progress = true;
+        while (progress) {
+            progress = false;
+            for (java.util.ArrayDeque<Task> queue : queuesByResource.values()) {
+                Task next = queue.poll();
+                if (next != null) {
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
                     ordered.add(next);
                     progress = true;
                 }
@@ -222,6 +335,10 @@ public final class MassAssignmentPlanner {
         return ordered;
     }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
     /** Removes and returns the task whose priority tier has been dispatched the fewest times. */
     private static Task pollLeastUsed(
             java.util.ArrayDeque<Task> queue, Map<Integer, Integer> used) {
@@ -238,6 +355,11 @@ public final class MassAssignmentPlanner {
         return next;
     }
 
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
     // ------------------------------------------------------------------
 
     private static RequestSequence build(
@@ -247,19 +369,48 @@ public final class MassAssignmentPlanner {
             JsonNode login,
             String base,
             String suffix,
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
             boolean authenticated,
             boolean fillArrays) {
         if (ID_COLLISION.equals(candidate.name())) {
             return buildIdCollision(apis, write, base, suffix, authenticated, fillArrays);
         }
+<<<<<<< HEAD
+=======
+=======
+<<<<<<< HEAD
+            boolean authenticated,
+            boolean fillArrays) {
+=======
+            boolean authenticated) {
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
         boolean createsUser = createsUser(write) && login != null;
         boolean needsToken = write.has("auth") && write.get("auth").size() > 0;
         if (needsToken && !authenticated) {
             return null;
         }
+<<<<<<< HEAD
         // Names must not repeat across scans: unique constraints (account names, flow names, ...)
         // otherwise reject every later scan of the same app (HTTP 400 "already exists").
         Map<String, Object> body = ProbePlanner.sampleBody(write, suffix + UNIQUE, fillArrays);
+=======
+<<<<<<< HEAD
+        // Names must not repeat across scans: unique constraints (account names, flow names, ...)
+        // otherwise reject every later scan of the same app (HTTP 400 "already exists").
+        Map<String, Object> body = ProbePlanner.sampleBody(write, suffix + UNIQUE, fillArrays);
+=======
+<<<<<<< HEAD
+        Map<String, Object> body = ProbePlanner.sampleBody(write, suffix, fillArrays);
+=======
+        Map<String, Object> body = ProbePlanner.sampleBody(write, suffix);
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
         body.put(candidate.name(), candidate.value());
         String writeUrl = resolve(base, path(write), body, createsUser, authenticated);
         if (writeUrl == null) {
@@ -295,6 +446,10 @@ public final class MassAssignmentPlanner {
         return sequence;
     }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
     /** Whether the write's own schema declares a client-settable, top-level {@code id} field. */
     private static boolean declaresClientId(JsonNode write) {
         for (JsonNode field : write.path("requestBody").path("fields")) {
@@ -407,6 +562,11 @@ public final class MassAssignmentPlanner {
         return sequence;
     }
 
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
     /** GET operations that return {@code property} and whose path parameters can be filled. */
     private static List<HttpRequestSpec> readers(
             JsonNode apis,
@@ -433,6 +593,10 @@ public final class MassAssignmentPlanner {
                 continue;
             }
             String url = resolve(base, path(reader), body, createsUser, authenticated);
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
             // Several candidate readers, not just the first couple: one with the fewest path
             // params is usually the best bet (a plain list/detail endpoint), but there is no way to
             // tell in advance that e.g. an admin-only or per-user-scoped listing will reject the
@@ -440,6 +604,12 @@ public final class MassAssignmentPlanner {
             // would not - trying a few more costs little and EchoCheck already scans every read
             // step, so it still finds the one that actually answers 200 for this session.
             if (url != null && readers.size() < MAX_READERS_PER_PROBE) {
+<<<<<<< HEAD
+=======
+=======
+            if (url != null && readers.size() < 2) {
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
                 readers.add(
                         ProbePlanner.request(
                                 "GET", url, null, readerNeedsToken, null, "read-back"));
@@ -510,6 +680,10 @@ public final class MassAssignmentPlanner {
         for (JsonNode field : write.path("requestBody").path("fields")) {
             documented.add(lastSegment(field.path("path").asText()).toLowerCase(Locale.ROOT));
         }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
         Map<Integer, java.util.ArrayDeque<Candidate>> byCategory = new java.util.TreeMap<>();
         outputs.values().stream()
                 .filter(c -> !documented.contains(c.name().toLowerCase(Locale.ROOT)))
@@ -538,6 +712,16 @@ public final class MassAssignmentPlanner {
             }
         }
         return chosen;
+<<<<<<< HEAD
+=======
+=======
+        return outputs.values().stream()
+                .filter(c -> !documented.contains(c.name().toLowerCase(Locale.ROOT)))
+                .sorted(Comparator.comparingInt(Candidate::priority))
+                .limit(4)
+                .toList();
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
     }
 
     /**
@@ -596,7 +780,19 @@ public final class MassAssignmentPlanner {
     }
 
     static int priority(String name, String type) {
+<<<<<<< HEAD
         return PropertyCategory.of(name, type).priority();
+=======
+<<<<<<< HEAD
+        return PropertyCategory.of(name, type).priority();
+=======
+        if (PRIVILEGE.matcher(name).matches()) return 0;
+        if (type.startsWith("boolean") || FLAG.matcher(name).matches()) return 1;
+        if (MONEY.matcher(name).matches()) return 2;
+        if (OWNERSHIP.matcher(name).matches()) return 3;
+        return 9;
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
     }
 
     private static Object value(String name, String type) {
@@ -612,6 +808,10 @@ public final class MassAssignmentPlanner {
             }
             return values[values.length - 1].strip();
         }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
         PropertyCategory category = PropertyCategory.of(name, type);
         if (type.startsWith("[") || type.startsWith("array")) {
             return List.of(); // a scalar where a list is declared is rejected before it is stored
@@ -624,10 +824,20 @@ public final class MassAssignmentPlanner {
             return "2030-01-01T00:00:00Z";
         }
         if (type.startsWith("boolean") || category == PropertyCategory.STATE) {
+<<<<<<< HEAD
+=======
+=======
+        if (type.startsWith("boolean") || FLAG.matcher(name).matches()) {
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
             return true;
         }
         if (type.startsWith("integer")
                 || type.startsWith("number")
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
                 || category == PropertyCategory.FINANCIAL) {
             return 987654;
         }
@@ -649,6 +859,19 @@ public final class MassAssignmentPlanner {
         return write.path("requestBody").path("additionalProperties").asBoolean(false);
     }
 
+<<<<<<< HEAD
+=======
+=======
+                || MONEY.matcher(name).matches()) {
+            return 987654;
+        }
+        return PRIVILEGE.matcher(name).matches()
+                ? "admin"
+                : "llmscan-" + name.toLowerCase(Locale.ROOT);
+    }
+
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
     private static boolean isWrite(JsonNode api) {
         String method = method(api);
         return "POST".equals(method) || "PUT".equals(method) || "PATCH".equals(method);
@@ -660,10 +883,20 @@ public final class MassAssignmentPlanner {
             return false;
         }
         String path = path(api).toLowerCase(Locale.ROOT);
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
         // multipart uploads carry files, not named properties: a JSON probe is rejected outright
         return !(ProbePlanner.isAuthPath(path)
                 || path.contains("password")
                 || api.path("requestBody").path("mediaType").asText("").contains("multipart"));
+<<<<<<< HEAD
+=======
+=======
+        return !(ProbePlanner.isAuthPath(path) || path.contains("password"));
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
     }
 
     private static boolean createsUser(JsonNode api) {
@@ -671,6 +904,10 @@ public final class MassAssignmentPlanner {
                 && CREATES_USER.matcher(path(api)).find()
                 && !PARAM.matcher(path(api)).find()
                 && hasField(api, "pass")
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
                 && hasExactIdentityField(api)
                 && !path(api)
                         .toLowerCase(Locale.ROOT)
@@ -692,6 +929,14 @@ public final class MassAssignmentPlanner {
         return false;
     }
 
+<<<<<<< HEAD
+=======
+=======
+                && !ProbePlanner.isAuthPath(path(api));
+    }
+
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
     private static boolean hasField(JsonNode api, String part) {
         for (JsonNode field : api.path("requestBody").path("fields")) {
             if (field.path("path").asText().toLowerCase(Locale.ROOT).contains(part)) {

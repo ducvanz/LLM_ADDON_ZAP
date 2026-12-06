@@ -24,7 +24,14 @@ import static org.assertj.core.api.Assertions.assertThat;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.zaproxy.addon.llmscan.PromptTemplates;
+<<<<<<< HEAD
 import org.zaproxy.addon.llmscan.llm.ScanOutputBudget;
+=======
+<<<<<<< HEAD
+import org.zaproxy.addon.llmscan.llm.ScanOutputBudget;
+=======
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
 
 class ApiTagChunkerTest {
     @Test
@@ -119,6 +126,16 @@ class ApiTagChunkerTest {
         String auth =
                 marker
                         + "{\"path\":\"/auth/login\",\"requestBody\":{\"fields\":[...large exact schema...]}}";
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
         String memo =
                 PromptTemplates.updateMemo(
                         auth, "round=1, tag=users, scenarios=2, liveResults={secret}");
@@ -126,6 +143,19 @@ class ApiTagChunkerTest {
                 .startsWith(auth)
                 .contains("round=1, tag=users, scenarios=2")
                 .doesNotContain("secret");
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+        String memo = PromptTemplates.updateMemo(auth, "round=1, tag=users, scenarios=2, liveResults={secret}");
+        assertThat(memo).startsWith(auth).contains("round=1, tag=users, scenarios=2").doesNotContain("secret");
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
     }
 
     @Test
@@ -137,6 +167,10 @@ class ApiTagChunkerTest {
         Map<String, String> batches = ApiTagChunker.batch(apis);
 
         assertThat(batches.values().iterator().next()).contains("/auth/login");
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
         // The whole point: batch JSON + the fixed system/user prompt text + the reserved output
         // must stay under the provider's combined token ceiling (see ApiTagChunker's
         // TOTAL_TOKEN_CEILING), not just under some arbitrary, hand-picked batch size.
@@ -195,6 +229,22 @@ class ApiTagChunkerTest {
             assertThat(estimatedTokens + ScanOutputBudget.ATTACK_MAX_OUTPUT_TOKENS)
                     .isLessThan(8000);
         }
+<<<<<<< HEAD
+=======
+=======
+<<<<<<< HEAD
+        assertThat(batches.values())
+                .allSatisfy(batch -> assertThat(batch.length()).isLessThanOrEqualTo(21600));
+=======
+<<<<<<< HEAD
+        assertThat(batches.values())
+                .allSatisfy(batch -> assertThat(batch.length()).isLessThanOrEqualTo(21600));
+=======
+        assertThat(batches.values()).allSatisfy(batch -> assertThat(batch.length()).isLessThanOrEqualTo(21600));
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
     }
 
     @Test
@@ -216,6 +266,7 @@ class ApiTagChunkerTest {
                                 batches.values().iterator().next(), true))
                 .contains("/private/b");
     }
+<<<<<<< HEAD
 
     @Test
     void authMemoKeepsLoginResponseSchemaOnlyForBola() throws Exception {
@@ -232,4 +283,6 @@ class ApiTagChunkerTest {
         assertThat(massAssignment).doesNotContain("responseBody").doesNotContain("never guess");
         assertThat(bola).contains("responseBody", "auth_token", "never guess");
     }
+=======
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
 }

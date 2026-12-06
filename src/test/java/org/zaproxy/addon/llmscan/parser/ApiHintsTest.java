@@ -46,6 +46,7 @@ class ApiHintsTest {
         assertThat(ApiHints.build("not json")).isEmpty();
         assertThat(ApiHints.build("{}")).isEmpty();
     }
+<<<<<<< HEAD
 
     @Test
     void tokenFieldWordingChangesOnlyWhenRequested() {
@@ -57,4 +58,6 @@ class ApiHintsTest {
                 .contains("<token field>")
                 .doesNotContain("response shape is not documented");
     }
+=======
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
 }

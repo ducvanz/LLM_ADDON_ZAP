@@ -100,6 +100,7 @@ public final class LlmVerifier {
             String responseBody,
             int timeoutSeconds)
             throws LlmException {
+<<<<<<< HEAD
         return verify(
                 llmClient,
                 PromptTemplates.VERIFY_SYSTEM_PROMPT,
@@ -122,6 +123,8 @@ public final class LlmVerifier {
             String responseBody,
             int timeoutSeconds)
             throws LlmException {
+=======
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
         if (matching == null || matching.isBlank()) {
             return new VerifyResult(false, "");
         }
@@ -132,7 +135,11 @@ public final class LlmVerifier {
                 LlmRequest.builder()
                         // endpoint/model/key sẽ bị RotatingLlmClient thay bằng API xoay vòng;
                         // để trống ở đây nếu caller chưa set.
+<<<<<<< HEAD
                         .systemPrompt(systemPrompt)
+=======
+                        .systemPrompt(PromptTemplates.VERIFY_SYSTEM_PROMPT)
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
                         .userPrompt(userPrompt)
                         .timeoutSeconds(timeoutSeconds)
                         .temperature(0.0)

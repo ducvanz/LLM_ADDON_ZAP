@@ -19,8 +19,46 @@
  */
 package org.zaproxy.addon.llmscan.llm;
 
+<<<<<<< HEAD
 import java.util.List;
 
+=======
+<<<<<<< HEAD
+import java.util.List;
+
+=======
+<<<<<<< HEAD
+import java.util.List;
+
+=======
+<<<<<<< HEAD
+import java.util.List;
+
+=======
+<<<<<<< HEAD
+import java.util.List;
+
+=======
+<<<<<<< HEAD
+import java.util.List;
+
+=======
+<<<<<<< HEAD
+import java.util.List;
+
+=======
+<<<<<<< HEAD
+import java.util.List;
+
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
 /**
  * Single place to add support for a genuinely different wire protocol (e.g. the native Anthropic
  * Messages API) without touching any other class in this add-on. Every consumer only ever holds an
@@ -33,6 +71,28 @@ public final class LlmClientFactory {
     public static LlmClient create() {
         return new OpenAiCompatibleClient();
     }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
 
     /**
      * Tạo client xoay vòng qua N API configs (version mới). Nếu danh sách rỗng/null thì fallback về
@@ -53,4 +113,27 @@ public final class LlmClientFactory {
         }
         return new RotatingLlmClient(usable);
     }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
 }

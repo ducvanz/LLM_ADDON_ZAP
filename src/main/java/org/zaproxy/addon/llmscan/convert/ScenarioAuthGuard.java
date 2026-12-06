@@ -126,6 +126,7 @@ public final class ScenarioAuthGuard {
     }
 
     /**
+<<<<<<< HEAD
      * A POST that sends a password and is not a login: it creates an account, whatever its path.
      */
     static boolean isAccountCreation(HttpRequestSpec spec) {
@@ -137,6 +138,8 @@ public final class ScenarioAuthGuard {
     }
 
     /**
+=======
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
      * Credential-like aliases among those a scenario's cache already holds when it starts (the
      * seeded session, e.g. {@code auth_token}). They are removed when the scenario's own login
      * fails, so an explicit {@code {{auth_token}}} cannot stand in for the failed login either.
@@ -266,11 +269,14 @@ public final class ScenarioAuthGuard {
         return failure;
     }
 
+<<<<<<< HEAD
     /** True when this scenario logged in as its own user and that login succeeded. */
     public boolean hasOwnIdentity() {
         return ownLoginAttempted && !ownLoginFailed;
     }
 
+=======
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
     /** True once any of this scenario's own login steps failed. */
     public boolean verificationBlocked() {
         return ownLoginFailed;
@@ -316,6 +322,7 @@ public final class ScenarioAuthGuard {
      */
     public static String invalidIdentityFlow(
             RequestSequence sequence, Collection<String> definedAliases) {
+<<<<<<< HEAD
         return invalidIdentityFlow(sequence, definedAliases, false);
     }
 
@@ -328,6 +335,8 @@ public final class ScenarioAuthGuard {
             RequestSequence sequence,
             Collection<String> definedAliases,
             boolean accountCreationCounts) {
+=======
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
         if (sequence == null) {
             return null;
         }
@@ -340,8 +349,12 @@ public final class ScenarioAuthGuard {
                 if (problem != null) {
                     return problem;
                 }
+<<<<<<< HEAD
             } else if (isRegistrationStep(spec)
                     || (accountCreationCounts && isAccountCreation(spec))) {
+=======
+            } else if (isRegistrationStep(spec)) {
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
                 JsonNode body = parseObject(spec.getBody());
                 if (body != null) {
                     registrations.add(body);

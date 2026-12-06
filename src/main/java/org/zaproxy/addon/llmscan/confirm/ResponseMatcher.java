@@ -152,7 +152,15 @@ public final class ResponseMatcher {
                 }
             }
             return allMatched;
+<<<<<<< HEAD
         } catch (Exception | LinkageError e) {
+=======
+<<<<<<< HEAD
+        } catch (Exception | LinkageError e) {
+=======
+        } catch (Exception e) {
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
             LOGGER.debug("Could not evaluate match against response: {}", e.getMessage());
             return false;
         }

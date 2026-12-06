@@ -23,6 +23,16 @@ import org.zaproxy.addon.llmscan.parser.model.ImportResult;
 
 /** Keeps generated scenario count bounded by the completion token budget. */
 public final class ScanOutputBudget {
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
     /**
      * Output budget per attack call; allows (2500 - 500) / 1000 = 2 scenarios per call. Kept
      * conservative because some providers (e.g. Groq free tier, 8000 tokens/minute) count the
@@ -33,16 +43,65 @@ public final class ScanOutputBudget {
 
     /** Attack iterations per tag batch, shared by the API and the UI dialog. */
     public static final int ATTACK_ROUNDS = 4;
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+<<<<<<< HEAD
+    public static final int ATTACK_MAX_OUTPUT_TOKENS = 1500;
+=======
+    public static final int ATTACK_MAX_OUTPUT_TOKENS = 3000;
+<<<<<<< HEAD
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
 
     /**
      * Total LLM calls the whole scan may spend repairing failed baseline sequences. Repairs on
      * large specs used to burn the per-minute token quota before the attack rounds started.
      */
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
     public static final int BASELINE_REPAIR_CALLS = 2;
 
     /** Upper bound on spec-derived Mass Assignment probes (no LLM tokens, but real requests). */
     public static final int DETERMINISTIC_PROBES = 30;
 
+<<<<<<< HEAD
+=======
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+    public static final int BASELINE_REPAIR_CALLS = 2;
+
+    /** Upper bound on spec-derived Mass Assignment probes (no LLM tokens, but real requests). */
+    public static final int DETERMINISTIC_PROBES = 12;
+
+<<<<<<< HEAD
+=======
+=======
+<<<<<<< HEAD
+    public static final int BASELINE_REPAIR_CALLS = 2;
+
+=======
+    public static final int BASELINE_REPAIR_CALLS = 4;
+
+=======
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
     private static final int JSON_AND_PROMPT_TAIL_RESERVE = 500;
     private static final int ESTIMATED_TOKENS_PER_SCENARIO = 1000;
 

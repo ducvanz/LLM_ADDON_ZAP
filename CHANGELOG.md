@@ -6,16 +6,52 @@
   parse the returned JSON into HTTP request sequences, and feed them into ZAP's History /
   Sites Tree for scanning. Fully isolated from the official `llm` add-on (no shared code or
   dependency).
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
 - Vulnerability confirmation: the LLM declares a `match` map (plus optional `match_status` and
   `match_headers`) per request; after executing a sequence the add-on evaluates every criterion
   against the actual response body/status/headers and sets a confirmation flag. Report creation
   and ZAP rule mapping are not yet implemented.
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
 - Defaults file `llmscan.env` (endpoint, model, multiple API keys) loaded at ZAP start; searched in `$LLMSCAN_ENV_FILE`, the ZAP home, the working directory and `~/.ZAP`.
 - Deterministic Mass Assignment probes planned from the spec (privileged response fields missing from write bodies, e.g. an undocumented `admin` flag), run before the LLM rounds in both the dialog and the API.
 - "-" button on the scan dialog to hide it (non-modal) while the scan keeps running.
 
 ### Changed
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
 - `OpenApiExtractor` resolves `anyOf`/`oneOf` schemas (OpenAPI 3.1's way of writing `Optional[T]`, e.g. Pydantic/FastAPI) to their real, non-null branch instead of a generic "any" type; previously every optional boolean/array/object field in a spec silently fell back to "any", which made the deterministic planner fill it with a plain string and get many writes rejected (422) for reasons unrelated to the property actually under test.
 - New deterministic probe type: an id-collision check. For any write whose own schema lets the client set an "id"-like field, two independent writes claim the same id with a different value in some other declared field; if a later read shows the SECOND write's value, nothing enforced that the id was unique or owned by whoever sent the first write - a stronger, more general Mass Assignment signal than a single write's property merely being echoed, and the one that catches a write silently overwriting someone else's resource. Confirmed through a new `EchoCheck.findOverwrite`, corroborated by the same decoy check as every other finding.
 - `EchoCheck.find` also accepts the write's own 2xx response as evidence, not only a later GET: many APIs return the created/updated resource directly, and unlike a later read this cannot be defeated by a read that happens to be scoped to "my own records" (and so stops showing the record once its ownership field has been overwritten).
@@ -36,10 +72,39 @@
 - Response parsing no longer aborts the scan when Jackson cannot build a parse exception (`NoClassDefFoundError` after an add-on hot replace).
 
 - Prompts now require the final `matching` to describe evidence of the vulnerability and forbid "safe outcome" checks (404, ignored, rejected); the verifier answers `fail` for such checks. Prevents scenarios whose success would raise a false alert (and whose failure would hide a real one).
+<<<<<<< HEAD
+=======
+=======
+<<<<<<< HEAD
+- Prompts now require the final `matching` to describe evidence of the vulnerability and forbid "safe outcome" checks (404, ignored, rejected); the verifier answers `fail` for such checks. Prevents scenarios whose success would raise a false alert (and whose failure would hide a real one).
+=======
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
 - Mass Assignment confirmation ignores properties the spec documents in request bodies and only accepts a match inside a list when the record belongs to the written one; prompts no longer discourage testing `admin`.
 - Large OpenAPI scans now prioritize authentication operations in the first LLM batches and bound each endpoint batch to a conservative 5,400-token input budget, leaving room for system instructions, memo, and output within the requested 8,000-token limit.
 - Shared scan memo updates now retain only compact round/tag counters and confirmation state; live response bodies, headers, credentials, tokens, and verbose result details are excluded. Per-batch memo includes the compact reusable auth endpoints/schema and the verified session/cache placeholder guidance so protected endpoints can be exercised without repeating credentials.
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+<<<<<<< HEAD
+### Changed
+- Large OpenAPI scans now prioritize authentication operations in the first LLM batches and bound each endpoint batch to a conservative 5,400-token input budget, leaving room for system instructions, memo, and output within the requested 8,000-token limit.
+- Shared scan memo updates now retain only compact round/tag counters and confirmation state; live response bodies, headers, credentials, tokens, and verbose result details are excluded. Per-batch memo includes the compact reusable auth endpoints/schema and the verified session/cache placeholder guidance so protected endpoints can be exercised without repeating credentials.
+
+=======
+<<<<<<< HEAD
+### Changed
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
 - LLM response parser is now tolerant to format drift (needed for specs such as Toggle API):
   relative URLs are resolved against the scan target, alternative key names are accepted
   (`scenarios`/`steps`/`endpoint`/`payload`/`save`...), headers/extract may be arrays, `${x}`,
@@ -78,6 +143,10 @@
   no dataset-specific examples.
 
 ### Fixed
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
 - A scenario whose own registration/login failed kept sending the pre-authenticated user's
   credentials (the seeded `auth_token`, and the session headers from the user's login curl or
   typed auth headers were added to every request without its own), so it could be confirmed
@@ -103,6 +172,12 @@
   after it returns) are unaffected. Prompts (BOLA and Mass Assignment) now also explicitly tell
   the LLM that every sequence runs with its own cache and must create/extract everything it needs
   itself, never assuming or reusing another sequence's alias.
+<<<<<<< HEAD
+=======
+=======
+<<<<<<< HEAD
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
 - Deterministic over-posting probes no longer fail on APIs that reject sample array elements
   (e.g. `rentedBook: ["1"]` answered with 400, so no probe ever wrote anything): probes now send
   empty arrays first and retry once with one-element arrays when a write is answered 400/422.
@@ -111,6 +186,26 @@
 - Confirmed Mass Assignment/BOLA findings never produced a ZAP alert: ZAP rejected the alert
   reference (`llmscan-1`) because it must start with the plugin id. References are now `60000-1`
   and `60001-1`.
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+- Confirmed Mass Assignment/BOLA findings never produced a ZAP alert: ZAP rejected the alert
+  reference (`llmscan-1`) because it must start with the plugin id. References are now `60000-1`
+  and `60001-1`.
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+### Fixed
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
 - Preserve the request body when the LLM emits it as a JSON object (or array) instead of a string;
   previously the body was silently dropped (empty body), causing logins and other requests to fail
   and preventing values from being extracted into the request cache.
@@ -119,3 +214,26 @@
   vulnerability is clearly visible in the logs. Removed verbose dumps (whole spec / request cache)
   and fixed the LLM response size log that previously printed the entire response body.
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 6fa91b992d40bc0bf42e9951e3241a7efb6c5411
+>>>>>>> 308fe2053f604568e26e33dd4c25257da99999d8
+>>>>>>> 86b001cee26bf15f3b2cb92c5bc7895d4e57e5b0
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6

@@ -295,6 +295,7 @@ class ScenarioAuthGuardTest {
                                 List.of("auth_token")))
                 .isNull();
     }
+<<<<<<< HEAD
 
     @Test
     void accountCreationOnAnyPathCountsAsRegistrationOnlyWhenRequested() {
@@ -323,4 +324,6 @@ class ScenarioAuthGuardTest {
         guard.recordLogin(200, List.of("user_token"), Map.of());
         assertThat(guard.hasOwnIdentity()).isFalse();
     }
+=======
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
 }

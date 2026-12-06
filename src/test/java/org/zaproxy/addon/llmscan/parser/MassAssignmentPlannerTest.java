@@ -88,7 +88,15 @@ class MassAssignmentPlannerTest {
         assertThat(steps.get(0).toString()).isEqualTo("POST http://h:5002/users/v1/register");
         assertThat(steps.get(0).getBody())
                 .contains("\"admin\":true")
+<<<<<<< HEAD
                 .contains("\"username\":\"llmscan_10000{{run_id}}\"");
+=======
+<<<<<<< HEAD
+                .contains("\"username\":\"llmscan_10000{{run_id}}\"");
+=======
+                .contains("\"username\":\"llmscan_10000\"");
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
         assertThat(steps.get(1).toString()).isEqualTo("POST http://h:5002/users/v1/login");
         assertThat(steps.get(1).getExtract()).containsKey(MassAssignmentPlanner.PROBE_TOKEN_ALIAS);
         assertThat(steps.get(2).toString()).isEqualTo("GET http://h:5002/users/v1/_debug");
@@ -207,6 +215,10 @@ class MassAssignmentPlannerTest {
         assertThat(MassAssignmentPlanner.resourceKey("/document-store/store"))
                 .isEqualTo("document-store");
     }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
 
     @Test
     void shouldSpreadProbesOverCategoriesInsteadOfOnlyPrivilegeFlags() {
@@ -382,4 +394,9 @@ class MassAssignmentPlannerTest {
         assertThat(plan).hasSize(1);
         assertThat(plan.get(0).getRequests().get(0).getBody()).contains("\"user_id\"");
     }
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
 }

@@ -35,11 +35,20 @@ class EchoCheckTest {
         return new Step(method, url, body, status, "");
     }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
     private static Step writeWithResponse(
             String method, String url, String body, int status, String responseBody) {
         return new Step(method, url, body, status, responseBody);
     }
 
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
     private static Step read(String url, int status, String body) {
         return new Step("GET", url, null, status, body);
     }
@@ -112,6 +121,16 @@ class EchoCheckTest {
     }
 
     @Test
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
     void shouldNotConfirmFromAnotherRecordInAListThatAlreadyHoldsTheValue() {
         List<Step> steps =
                 List.of(
@@ -148,6 +167,17 @@ class EchoCheckTest {
     }
 
     @Test
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
     void shouldFindPropertyInsideListResponseAndCaseInsensitively() {
         List<Step> steps =
                 List.of(
@@ -160,6 +190,13 @@ class EchoCheckTest {
 
         assertThat(EchoCheck.find(steps, KNOWN).orElseThrow().property()).isEqualTo("Role");
     }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
 
     @Test
     void shouldTreatIntegerAndFloatEchoAsEqual() {
@@ -181,6 +218,10 @@ class EchoCheckTest {
         assertThat(finding).isPresent();
         assertThat(finding.get().property()).isEqualTo("balance");
     }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
 
     @Test
     void shouldExposeEchoDetectionForGenericCorroboration() {
@@ -289,4 +330,11 @@ class EchoCheckTest {
 
         assertThat(EchoCheck.findOverwrite(steps)).isEmpty();
     }
+<<<<<<< HEAD
+=======
+=======
+=======
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
 }

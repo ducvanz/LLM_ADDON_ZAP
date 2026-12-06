@@ -22,7 +22,10 @@ package org.zaproxy.addon.llmscan;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.jupiter.api.Test;
+<<<<<<< HEAD
 import org.zaproxy.addon.llmscan.PromptTemplates.VulnerabilityType;
+=======
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
 
 class PromptTemplatesTest {
 
@@ -89,6 +92,7 @@ class PromptTemplatesTest {
         assertThat(PromptTemplates.updateMemo(null, null)).isEmpty();
         assertThat(PromptTemplates.updateMemo("", "")).isEmpty();
     }
+<<<<<<< HEAD
 
     @Test
     void verifierAndPromptRulesAreBolaOnly() {
@@ -116,4 +120,6 @@ class PromptTemplatesTest {
         assertThat(PromptTemplates.getVerifySystemPrompt(VulnerabilityType.MASS_ASSIGNMENT))
                 .doesNotContain("still succeeds");
     }
+=======
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
 }

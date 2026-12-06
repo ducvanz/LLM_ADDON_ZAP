@@ -25,7 +25,26 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Consumer;
+<<<<<<< HEAD
 import org.zaproxy.addon.llmscan.ScanControl;
+=======
+<<<<<<< HEAD
+import org.zaproxy.addon.llmscan.ScanControl;
+=======
+<<<<<<< HEAD
+import org.zaproxy.addon.llmscan.ScanControl;
+=======
+<<<<<<< HEAD
+import org.zaproxy.addon.llmscan.ScanControl;
+=======
+<<<<<<< HEAD
+import org.zaproxy.addon.llmscan.ScanControl;
+=======
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
 import org.zaproxy.addon.llmscan.confirm.ScanKnowledge;
 import org.zaproxy.addon.llmscan.parser.ProbePlanner;
 import org.zaproxy.addon.llmscan.parser.model.RequestSequence;
@@ -39,7 +58,22 @@ public final class BaselineProbe {
 
     private final List<String> observations = new ArrayList<>();
     private final Map<String, String> seeded = new LinkedHashMap<>();
+<<<<<<< HEAD
     private final Map<String, String> sessionHeaders = new LinkedHashMap<>();
+=======
+<<<<<<< HEAD
+    private final Map<String, String> sessionHeaders = new LinkedHashMap<>();
+=======
+<<<<<<< HEAD
+    private final Map<String, String> sessionHeaders = new LinkedHashMap<>();
+=======
+<<<<<<< HEAD
+    private final Map<String, String> sessionHeaders = new LinkedHashMap<>();
+=======
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
     private boolean usable;
     private final ScanKnowledge knowledge = new ScanKnowledge();
 
@@ -51,6 +85,19 @@ public final class BaselineProbe {
             String targetUrl,
             int timeoutSeconds,
             Consumer<Map<String, String>> cacheObserver) {
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
         return run(extractedApis, targetUrl, timeoutSeconds, cacheObserver, null);
     }
 
@@ -60,6 +107,20 @@ public final class BaselineProbe {
             int timeoutSeconds,
             Consumer<Map<String, String>> cacheObserver,
             ScanControl control) {
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
         BaselineProbe probe = new BaselineProbe();
         probe.knowledge.setSpec(extractedApis);
         String suffix = Long.toString(ThreadLocalRandom.current().nextLong(100000, 999999));
@@ -69,8 +130,16 @@ public final class BaselineProbe {
         }
         RequestSequence sequence = plan.getSequence();
         RequestCache cache = new RequestCache(cacheObserver);
+<<<<<<< HEAD
         // Lets the recorded recon registration/login be stored as a template with {{run_id}}.
         cache.put("run_id", suffix);
+=======
+<<<<<<< HEAD
+        // Lets the recorded recon registration/login be stored as a template with {{run_id}}.
+        cache.put("run_id", suffix);
+=======
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
         HistoryImporter.runSequence(
                 sequence,
                 cache,
@@ -80,8 +149,32 @@ public final class BaselineProbe {
                 timeoutSeconds,
                 probe.observations,
                 false,
+<<<<<<< HEAD
                 probe.knowledge,
                 control);
+=======
+<<<<<<< HEAD
+                probe.knowledge,
+                control);
+=======
+<<<<<<< HEAD
+                probe.knowledge,
+                control);
+=======
+<<<<<<< HEAD
+                probe.knowledge,
+                control);
+=======
+<<<<<<< HEAD
+                probe.knowledge,
+                control);
+=======
+                probe.knowledge);
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
 
         String token = cache.get(ProbePlanner.TOKEN_ALIAS);
         if (token != null && !token.isBlank()) {
@@ -92,6 +185,16 @@ public final class BaselineProbe {
         return probe;
     }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
     /**
      * Seeds a bearer token supplied by the user (APIs that use a static API key instead of a login
      * endpoint). Marks the scan as authenticated so protected operations are not filtered out, and
@@ -117,13 +220,40 @@ public final class BaselineProbe {
         }
     }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
     /** A probe ran (its observations replace the LLM-generated baseline). */
     public boolean isUsable() {
         return usable;
     }
 
     public boolean isAuthenticated() {
+<<<<<<< HEAD
         return seeded.containsKey(ProbePlanner.TOKEN_ALIAS) || !sessionHeaders.isEmpty();
+=======
+<<<<<<< HEAD
+        return seeded.containsKey(ProbePlanner.TOKEN_ALIAS) || !sessionHeaders.isEmpty();
+=======
+<<<<<<< HEAD
+        return seeded.containsKey(ProbePlanner.TOKEN_ALIAS) || !sessionHeaders.isEmpty();
+=======
+<<<<<<< HEAD
+        return seeded.containsKey(ProbePlanner.TOKEN_ALIAS) || !sessionHeaders.isEmpty();
+=======
+        return seeded.containsKey(ProbePlanner.TOKEN_ALIAS);
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
     }
 
     public List<String> getObservations() {
@@ -134,8 +264,25 @@ public final class BaselineProbe {
     public RequestCache newCache(Consumer<Map<String, String>> observer) {
         RequestCache cache = new RequestCache(observer);
         seeded.forEach(cache::put);
+<<<<<<< HEAD
         cache.put("run_id", knowledge.newRunId());
         cache.setSessionHeaders(sessionHeaders);
+=======
+<<<<<<< HEAD
+        cache.put("run_id", knowledge.newRunId());
+        cache.setSessionHeaders(sessionHeaders);
+=======
+        cache.put("run_id", knowledge.getRunId());
+<<<<<<< HEAD
+        cache.setSessionHeaders(sessionHeaders);
+=======
+<<<<<<< HEAD
+        cache.setSessionHeaders(sessionHeaders);
+=======
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
         return cache;
     }
 
@@ -151,12 +298,25 @@ public final class BaselineProbe {
     /** Text appended to the observations so the LLM knows what is already in the cache. */
     public String describeSeededCache() {
         String runId =
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
                 "UNIQUE VALUE: {{run_id}} is a number unique to each scenario (a new one is"
                         + " drawn for every scenario), already in its cache and constant inside it;"
                         + " build ids, usernames, emails and names from it (for example"
                         + " \"name\": \"x{{run_id}}\", an id of {{run_id}}) so accounts and"
                         + " leftovers of other scenarios or runs cannot collide with or be mistaken"
                         + " for this scenario's.\n\n";
+<<<<<<< HEAD
+=======
+=======
+                "UNIQUE VALUE: {{run_id}} is a number unique to this scan, already in every"
+                        + " scenario's cache; build ids, usernames and names from it (for example"
+                        + " \"name\": \"x{{run_id}}\", an id of {{run_id}}) so leftovers from earlier"
+                        + " runs cannot be mistaken for results.\n\n";
+>>>>>>> de68eeaf1abf852b57ce66e3690abf206dbb9be3
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
         if (!isAuthenticated()) {
             return runId;
         }

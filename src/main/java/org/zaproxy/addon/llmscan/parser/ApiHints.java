@@ -39,6 +39,7 @@ public final class ApiHints {
 
     /** Returns hint text to append to a prompt, or an empty string when nothing applies. */
     public static String build(String extractedApisJson) {
+<<<<<<< HEAD
         return build(extractedApisJson, false);
     }
 
@@ -48,6 +49,8 @@ public final class ApiHints {
      * guessing it.
      */
     public static String build(String extractedApisJson, boolean documentedTokenField) {
+=======
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
         JsonNode apis;
         try {
             apis = new ObjectMapper().readTree(extractedApisJson);
@@ -58,7 +61,11 @@ public final class ApiHints {
             return "";
         }
         StringBuilder sb = new StringBuilder();
+<<<<<<< HEAD
         String authLine = authHint(apis, documentedTokenField);
+=======
+        String authLine = authHint(apis);
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
         if (authLine != null) {
             sb.append(authLine);
         }
@@ -95,7 +102,11 @@ public final class ApiHints {
         return sb.toString();
     }
 
+<<<<<<< HEAD
     private static String authHint(JsonNode apis, boolean documentedTokenField) {
+=======
+    private static String authHint(JsonNode apis) {
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
         for (JsonNode api : apis) {
             String path = api.path("path").asText();
             if ("POST".equals(api.path("method").asText()) && AUTH_PATH.matcher(path).find()) {
@@ -109,6 +120,7 @@ public final class ApiHints {
                         + ". If a PRE-AUTHENTICATED SESSION is described below, use its {{auth_token}}"
                         + " and skip this. Otherwise register/create a test user first when a"
                         + " create-user endpoint exists, then call this endpoint with the same credentials, and store the token"
+<<<<<<< HEAD
                         + (documentedTokenField
                                 ? " with \"extract\": {\"user_token\": \"<token field>\"}, where <token field> is the"
                                         + " exact name in the login operation's documented responseBody (AUTH ENDPOINTS"
@@ -119,6 +131,11 @@ public final class ApiHints {
                                         + " not documented; the engine matches the name case-insensitively and"
                                         + " accepts a plain-text body). ")
                         + "Send it as \"Authorization\": \"Bearer"
+=======
+                        + " with e.g. \"extract\": {\"user_token\": \"token\"} (the response shape is"
+                        + " not documented; the engine matches the name case-insensitively and"
+                        + " accepts a plain-text body). Send it as \"Authorization\": \"Bearer"
+>>>>>>> 14f7d94e5cfb62213e687e4e4317c07f21a62df6
                         + " {{user_token}}\" on every endpoint that lists Bearer auth. A 401 on a"
                         + " protected endpoint means the token step is missing, not that the"
                         + " endpoint is broken.";
