@@ -36,7 +36,19 @@ class ProbePlannerTest {
     }
 
     @Test
+<<<<<<< HEAD
     void shouldRegisterThenLoginWithoutSamplingUnrelatedOperations() throws Exception {
+=======
+<<<<<<< HEAD
+    void shouldRegisterThenLoginWithoutSamplingUnrelatedOperations() throws Exception {
+=======
+<<<<<<< HEAD
+    void shouldRegisterThenLoginWithoutSamplingUnrelatedOperations() throws Exception {
+=======
+    void shouldRegisterThenLoginThenReadWithBearer() throws Exception {
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
         ProbePlanner.Plan plan = ProbePlanner.plan(toggle(), "http://localhost:5000/", "123456");
 
         List<HttpRequestSpec> steps = plan.getSequence().getRequests();
@@ -52,16 +64,56 @@ class ProbePlannerTest {
                 .doesNotContain("firstName");
         assertThat(steps.get(1).getExtract().get("auth_token")).startsWith("token|");
         assertThat(plan.getCredentials()).containsEntry("test_username", "llmscan_123456");
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
         assertThat(steps).hasSize(2);
     }
 
     @Test
     void doesNotBlindlyProbeCollectionsBeforeTheLlmHasAnAuthenticatedSession() throws Exception {
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+        assertThat(steps.get(2).getHeaders())
+                .containsEntry("Authorization", "Bearer {{auth_token}}");
+    }
+
+    @Test
+    void shouldReadCollectionsThenDetailsUsingFirstId() throws Exception {
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
         ProbePlanner.Plan plan = ProbePlanner.plan(toggle(), "http://h", "1");
 
         List<String> urls =
                 plan.getSequence().getRequests().stream().map(HttpRequestSpec::toString).toList();
+<<<<<<< HEAD
         assertThat(urls).containsExactly("POST http://h/api/User", "POST http://h/api/User/auth");
+=======
+<<<<<<< HEAD
+        assertThat(urls).containsExactly("POST http://h/api/User", "POST http://h/api/User/auth");
+=======
+        assertThat(urls)
+<<<<<<< HEAD
+                .containsExactly(
+                        "POST http://h/api/User", "POST http://h/api/User/auth");
+=======
+                .contains(
+                        "GET http://h/api/Service",
+                        "GET http://h/api/Service/{{first_service_id}}");
+        assertThat(urls.indexOf("GET http://h/api/Service"))
+                .isLessThan(urls.indexOf("GET http://h/api/Service/{{first_service_id}}"));
+        assertThat(urls).noneMatch(u -> u.startsWith("DELETE") || u.startsWith("PUT"));
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
     }
 
     @Test
@@ -69,6 +121,7 @@ class ProbePlannerTest {
         assertThat(ProbePlanner.plan("[{\"method\":\"GET\",\"path\":\"/x\"}]", "http://h", "1"))
                 .isNull();
     }
+<<<<<<< HEAD
 
     @Test
     void shouldLeaveArraysEmptyWhenAskedAndFillThemOtherwise() throws Exception {
@@ -84,4 +137,6 @@ class ProbePlannerTest {
         assertThat((java.util.List<?>) ProbePlanner.sampleBody(api, "1", true).get("items"))
                 .hasSize(1);
     }
+=======
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
 }

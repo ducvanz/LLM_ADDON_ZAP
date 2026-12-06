@@ -125,7 +125,19 @@ class RotatingLlmClientRetryTest {
     }
 
     @Test
+<<<<<<< HEAD
     void shouldPauseFiveToTenSecondsBetweenCalls() throws Exception {
+=======
+<<<<<<< HEAD
+    void shouldPauseFiveToTenSecondsBetweenCalls() throws Exception {
+=======
+<<<<<<< HEAD
+    void shouldPauseFiveToTenSecondsBetweenCalls() throws Exception {
+=======
+    void shouldPauseOneToTwoSecondsBetweenCalls() throws Exception {
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
         RotatingLlmClient client = new RotatingLlmClient(List.of(config("a")), req -> "ok");
         List<Long> sleeps = new ArrayList<>();
         client.setSleeper(sleeps::add);
@@ -134,6 +146,18 @@ class RotatingLlmClientRetryTest {
         client.complete(request());
 
         assertThat(sleeps).hasSize(1);
+<<<<<<< HEAD
         assertThat(sleeps.get(0)).isBetween(5000L, 10_000L);
+=======
+<<<<<<< HEAD
+        assertThat(sleeps.get(0)).isBetween(5000L, 10_000L);
+=======
+<<<<<<< HEAD
+        assertThat(sleeps.get(0)).isBetween(5000L, 10_000L);
+=======
+        assertThat(sleeps.get(0)).isBetween(1L, 2000L);
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
     }
 }

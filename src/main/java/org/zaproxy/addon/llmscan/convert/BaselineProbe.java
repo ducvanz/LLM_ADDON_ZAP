@@ -25,7 +25,18 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Consumer;
+<<<<<<< HEAD
 import org.zaproxy.addon.llmscan.ScanControl;
+=======
+<<<<<<< HEAD
+import org.zaproxy.addon.llmscan.ScanControl;
+=======
+<<<<<<< HEAD
+import org.zaproxy.addon.llmscan.ScanControl;
+=======
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
 import org.zaproxy.addon.llmscan.confirm.ScanKnowledge;
 import org.zaproxy.addon.llmscan.parser.ProbePlanner;
 import org.zaproxy.addon.llmscan.parser.model.RequestSequence;
@@ -39,7 +50,14 @@ public final class BaselineProbe {
 
     private final List<String> observations = new ArrayList<>();
     private final Map<String, String> seeded = new LinkedHashMap<>();
+<<<<<<< HEAD
     private final Map<String, String> sessionHeaders = new LinkedHashMap<>();
+=======
+<<<<<<< HEAD
+    private final Map<String, String> sessionHeaders = new LinkedHashMap<>();
+=======
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
     private boolean usable;
     private final ScanKnowledge knowledge = new ScanKnowledge();
 
@@ -51,6 +69,13 @@ public final class BaselineProbe {
             String targetUrl,
             int timeoutSeconds,
             Consumer<Map<String, String>> cacheObserver) {
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
         return run(extractedApis, targetUrl, timeoutSeconds, cacheObserver, null);
     }
 
@@ -60,6 +85,14 @@ public final class BaselineProbe {
             int timeoutSeconds,
             Consumer<Map<String, String>> cacheObserver,
             ScanControl control) {
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
         BaselineProbe probe = new BaselineProbe();
         probe.knowledge.setSpec(extractedApis);
         String suffix = Long.toString(ThreadLocalRandom.current().nextLong(100000, 999999));
@@ -78,8 +111,22 @@ public final class BaselineProbe {
                 timeoutSeconds,
                 probe.observations,
                 false,
+<<<<<<< HEAD
                 probe.knowledge,
                 control);
+=======
+<<<<<<< HEAD
+                probe.knowledge,
+                control);
+=======
+<<<<<<< HEAD
+                probe.knowledge,
+                control);
+=======
+                probe.knowledge);
+>>>>>>> 1deafddf50fd90a46b877d1348704306b5201f40
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
 
         String token = cache.get(ProbePlanner.TOKEN_ALIAS);
         if (token != null && !token.isBlank()) {
@@ -90,6 +137,10 @@ public final class BaselineProbe {
         return probe;
     }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
     /**
      * Seeds a bearer token supplied by the user (APIs that use a static API key instead of a login
      * endpoint). Marks the scan as authenticated so protected operations are not filtered out, and
@@ -115,13 +166,26 @@ public final class BaselineProbe {
         }
     }
 
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
     /** A probe ran (its observations replace the LLM-generated baseline). */
     public boolean isUsable() {
         return usable;
     }
 
     public boolean isAuthenticated() {
+<<<<<<< HEAD
         return seeded.containsKey(ProbePlanner.TOKEN_ALIAS) || !sessionHeaders.isEmpty();
+=======
+<<<<<<< HEAD
+        return seeded.containsKey(ProbePlanner.TOKEN_ALIAS) || !sessionHeaders.isEmpty();
+=======
+        return seeded.containsKey(ProbePlanner.TOKEN_ALIAS);
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
     }
 
     public List<String> getObservations() {
@@ -133,7 +197,14 @@ public final class BaselineProbe {
         RequestCache cache = new RequestCache(observer);
         seeded.forEach(cache::put);
         cache.put("run_id", knowledge.getRunId());
+<<<<<<< HEAD
         cache.setSessionHeaders(sessionHeaders);
+=======
+<<<<<<< HEAD
+        cache.setSessionHeaders(sessionHeaders);
+=======
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
         return cache;
     }
 

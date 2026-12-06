@@ -21,7 +21,14 @@ package org.zaproxy.addon.llmscan.confirm;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+<<<<<<< HEAD
 import java.util.HashSet;
+=======
+<<<<<<< HEAD
+import java.util.HashSet;
+=======
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
 import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
@@ -79,15 +86,31 @@ public final class EchoCheck {
                 if (write.url() != null && write.url().contains(text)) {
                     continue;
                 }
+<<<<<<< HEAD
                 Set<String> identity = identityValues(body, name);
+=======
+<<<<<<< HEAD
+                Set<String> identity = identityValues(body, name);
+=======
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
                 for (int j = i + 1; j < steps.size(); j++) {
                     Step read = steps.get(j);
                     if (!"GET".equals(read.method()) || read.status() != 200) {
                         continue;
                     }
                     JsonNode response = parse(read.responseBody());
+<<<<<<< HEAD
                     if (response != null
                             && containsProperty(response, name, text, identity, false, 0)) {
+=======
+<<<<<<< HEAD
+                    if (response != null
+                            && containsProperty(response, name, text, identity, false, 0)) {
+=======
+                    if (response != null && containsProperty(response, name, text, 0)) {
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
                         return Optional.of(new Finding(i, j, name, text, write, read));
                     }
                 }
@@ -117,6 +140,10 @@ public final class EchoCheck {
         return !value.asText().isBlank();
     }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
     /** Other string values the write sent: they identify the record that was just written. */
     private static Set<String> identityValues(JsonNode body, String injected) {
         Set<String> values = new HashSet<>();
@@ -143,6 +170,12 @@ public final class EchoCheck {
             Set<String> identity,
             boolean inArray,
             int depth) {
+<<<<<<< HEAD
+=======
+=======
+    private static boolean containsProperty(JsonNode node, String name, String text, int depth) {
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
         if (node == null || depth > 3) {
             return false;
         }
@@ -153,17 +186,39 @@ public final class EchoCheck {
                 JsonNode child = node.get(field);
                 if (field.equalsIgnoreCase(name)
                         && child.isValueNode()
+<<<<<<< HEAD
                         && sameValue(child.asText(), text)
+=======
+<<<<<<< HEAD
+                        && child.asText().equals(text)
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
                         && (!inArray || identity.isEmpty() || sharesIdentity(node, identity))) {
                     return true;
                 }
                 if (containsProperty(child, name, text, identity, inArray, depth + 1)) {
+<<<<<<< HEAD
+=======
+=======
+                        && child.asText().equals(text)) {
+                    return true;
+                }
+                if (containsProperty(child, name, text, depth + 1)) {
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
                     return true;
                 }
             }
         } else if (node.isArray()) {
             for (JsonNode item : node) {
+<<<<<<< HEAD
                 if (containsProperty(item, name, text, identity, true, depth + 1)) {
+=======
+<<<<<<< HEAD
+                if (containsProperty(item, name, text, identity, true, depth + 1)) {
+=======
+                if (containsProperty(item, name, text, depth + 1)) {
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
                     return true;
                 }
             }
@@ -171,6 +226,10 @@ public final class EchoCheck {
         return false;
     }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
     private static boolean sharesIdentity(JsonNode record, Set<String> identity) {
         for (JsonNode value : record) {
             if (value.isValueNode() && identity.contains(value.asText())) {
@@ -180,6 +239,7 @@ public final class EchoCheck {
         return false;
     }
 
+<<<<<<< HEAD
     /** Equal as text, or numerically (a server may echo the integer 5 back as 5.0). */
     private static boolean sameValue(String read, String sent) {
         if (read.equals(sent)) {
@@ -192,6 +252,10 @@ public final class EchoCheck {
         }
     }
 
+=======
+=======
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
     private static JsonNode parse(String json) {
         if (json == null || json.isBlank()) {
             return null;

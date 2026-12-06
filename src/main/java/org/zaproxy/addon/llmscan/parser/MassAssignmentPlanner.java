@@ -87,6 +87,7 @@ public final class MassAssignmentPlanner {
             String suffix,
             boolean authenticated,
             int max) {
+<<<<<<< HEAD
         return plan(extractedApisJson, baseUrl, suffix, authenticated, max, true);
     }
 
@@ -98,6 +99,8 @@ public final class MassAssignmentPlanner {
             boolean authenticated,
             int max,
             boolean fillArrays) {
+=======
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
         JsonNode apis;
         try {
             apis = MAPPER.readTree(extractedApisJson);
@@ -132,8 +135,12 @@ public final class MassAssignmentPlanner {
                             login,
                             base,
                             suffix + counter,
+<<<<<<< HEAD
                             authenticated,
                             fillArrays);
+=======
+                            authenticated);
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
             if (sequence != null) {
                 counter++;
                 sequences.add(sequence);
@@ -191,14 +198,22 @@ public final class MassAssignmentPlanner {
             JsonNode login,
             String base,
             String suffix,
+<<<<<<< HEAD
             boolean authenticated,
             boolean fillArrays) {
+=======
+            boolean authenticated) {
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
         boolean createsUser = createsUser(write) && login != null;
         boolean needsToken = write.has("auth") && write.get("auth").size() > 0;
         if (needsToken && !authenticated) {
             return null;
         }
+<<<<<<< HEAD
         Map<String, Object> body = ProbePlanner.sampleBody(write, suffix, fillArrays);
+=======
+        Map<String, Object> body = ProbePlanner.sampleBody(write, suffix);
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
         body.put(candidate.name(), candidate.value());
         String writeUrl = resolve(base, path(write), body, createsUser, authenticated);
         if (writeUrl == null) {

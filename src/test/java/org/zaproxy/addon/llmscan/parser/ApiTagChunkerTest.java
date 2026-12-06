@@ -118,6 +118,10 @@ class ApiTagChunkerTest {
         String auth =
                 marker
                         + "{\"path\":\"/auth/login\",\"requestBody\":{\"fields\":[...large exact schema...]}}";
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
         String memo =
                 PromptTemplates.updateMemo(
                         auth, "round=1, tag=users, scenarios=2, liveResults={secret}");
@@ -125,6 +129,13 @@ class ApiTagChunkerTest {
                 .startsWith(auth)
                 .contains("round=1, tag=users, scenarios=2")
                 .doesNotContain("secret");
+<<<<<<< HEAD
+=======
+=======
+        String memo = PromptTemplates.updateMemo(auth, "round=1, tag=users, scenarios=2, liveResults={secret}");
+        assertThat(memo).startsWith(auth).contains("round=1, tag=users, scenarios=2").doesNotContain("secret");
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
     }
 
     @Test
@@ -136,8 +147,17 @@ class ApiTagChunkerTest {
         Map<String, String> batches = ApiTagChunker.batch(apis);
 
         assertThat(batches.values().iterator().next()).contains("/auth/login");
+<<<<<<< HEAD
         assertThat(batches.values())
                 .allSatisfy(batch -> assertThat(batch.length()).isLessThanOrEqualTo(21600));
+=======
+<<<<<<< HEAD
+        assertThat(batches.values())
+                .allSatisfy(batch -> assertThat(batch.length()).isLessThanOrEqualTo(21600));
+=======
+        assertThat(batches.values()).allSatisfy(batch -> assertThat(batch.length()).isLessThanOrEqualTo(21600));
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
     }
 
     @Test

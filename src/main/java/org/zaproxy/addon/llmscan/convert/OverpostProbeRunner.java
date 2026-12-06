@@ -61,14 +61,18 @@ public final class OverpostProbeRunner {
             BiConsumer<String, Map<String, String>> cacheObserver,
             Consumer<String> log) {
         String suffix = Integer.toString(ThreadLocalRandom.current().nextInt(100_000, 999_999));
+<<<<<<< HEAD
         // Empty sample arrays first (valid for any element type); if the API rejects the write with
         // a 400/422, the same probe is retried with one-element arrays (some APIs require them).
+=======
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
         List<RequestSequence> probes =
                 MassAssignmentPlanner.plan(
                         extractedApis,
                         targetUrl,
                         suffix,
                         probe.isAuthenticated(),
+<<<<<<< HEAD
                         ScanOutputBudget.DETERMINISTIC_PROBES,
                         false);
         Map<String, RequestSequence> filledVariants = new java.util.HashMap<>();
@@ -80,6 +84,9 @@ public final class OverpostProbeRunner {
                         ScanOutputBudget.DETERMINISTIC_PROBES,
                         true)
                 .forEach(variant -> filledVariants.put(variant.getName(), variant));
+=======
+                        ScanOutputBudget.DETERMINISTIC_PROBES);
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
         if (probes.isEmpty()) {
             return new Outcome(0, List.of(), "");
         }
@@ -94,6 +101,7 @@ public final class OverpostProbeRunner {
                 break;
             }
             executed.add(sequence);
+<<<<<<< HEAD
             List<String> observations = new ArrayList<>();
             requests +=
                     runOne(
@@ -126,6 +134,21 @@ public final class OverpostProbeRunner {
                                 control,
                                 cacheObserver);
             }
+=======
+            requests +=
+                    HistoryImporter.runSequence(
+                            sequence,
+                            probe.newCache(
+                                    entries -> cacheObserver.accept(sequence.getName(), entries)),
+                            confirmations,
+                            VulnerabilityType.MASS_ASSIGNMENT,
+                            client,
+                            timeoutSeconds,
+                            new ArrayList<>(),
+                            false,
+                            probe.knowledge(),
+                            control);
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
         }
         long confirmed =
                 confirmations.subList(before, confirmations.size()).stream()
@@ -142,6 +165,7 @@ public final class OverpostProbeRunner {
                                 "|", executed.stream().map(RequestSequence::getName).toList());
         return new Outcome(requests, executed, facts);
     }
+<<<<<<< HEAD
 
     private static int runOne(
             RequestSequence sequence,
@@ -178,4 +202,6 @@ public final class OverpostProbeRunner {
         return java.util.Objects.equals(
                 a.getRequests().get(0).getBody(), b.getRequests().get(0).getBody());
     }
+=======
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
 }

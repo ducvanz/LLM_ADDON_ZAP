@@ -33,6 +33,10 @@ import java.util.Map;
  */
 public final class ApiTagChunker {
     private static final ObjectMapper MAPPER = new ObjectMapper();
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
     // Max INPUT tokens for one generation call. Providers such as the Groq free tier enforce a
     // combined input + reserved-output budget per minute (8000), so input must leave room for
     // ScanOutputBudget.ATTACK_MAX_OUTPUT_TOKENS or the call fails with HTTP 413. 4800 input + 2500
@@ -40,6 +44,15 @@ public final class ApiTagChunker {
     private static final int MAX_PROMPT_TOKENS = 4800;
     private static final int RESERVED_PROMPT_TOKENS = 2600;
     private static final int MAX_BATCH_CHARS = (MAX_PROMPT_TOKENS - RESERVED_PROMPT_TOKENS) * 4;
+<<<<<<< HEAD
+=======
+=======
+    private static final int MAX_PROMPT_TOKENS = 8000;
+    private static final int RESERVED_PROMPT_TOKENS = 2600;
+    private static final int MAX_BATCH_CHARS =
+            (MAX_PROMPT_TOKENS - RESERVED_PROMPT_TOKENS) * 4;
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
     private static final int MAX_AUTH_MEMO_CHARS = 2400;
     private static final int MAX_BATCH_FACTS_CHARS = 900;
     private static final int MAX_BATCH_MEMO_CHARS = MAX_AUTH_MEMO_CHARS + MAX_BATCH_FACTS_CHARS;
@@ -75,9 +88,19 @@ public final class ApiTagChunker {
             // chunks first so their live observations can inform the rest of the scan.
             Map<String, String> prioritized = new LinkedHashMap<>();
             chunks.entrySet().stream()
+<<<<<<< HEAD
                     .sorted(
                             (a, b) ->
                                     Integer.compare(priority(b.getValue()), priority(a.getValue())))
+=======
+<<<<<<< HEAD
+                    .sorted(
+                            (a, b) ->
+                                    Integer.compare(priority(b.getValue()), priority(a.getValue())))
+=======
+                    .sorted((a, b) -> Integer.compare(priority(b.getValue()), priority(a.getValue())))
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
                     .forEach(entry -> prioritized.put(entry.getKey(), entry.getValue()));
             return prioritized;
         } catch (IllegalArgumentException e) {
@@ -112,8 +135,17 @@ public final class ApiTagChunker {
                 // more useful for these attack prompts. Keep a compact copy for the LLM only.
                 JsonNode compact = operation.deepCopy();
                 if (compact.isObject()) {
+<<<<<<< HEAD
                     ((com.fasterxml.jackson.databind.node.ObjectNode) compact)
                             .remove("responseBody");
+=======
+<<<<<<< HEAD
+                    ((com.fasterxml.jackson.databind.node.ObjectNode) compact)
+                            .remove("responseBody");
+=======
+                    ((com.fasterxml.jackson.databind.node.ObjectNode) compact).remove("responseBody");
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
                 }
                 String json = compact.toString();
                 int batchLimit = Math.max(4000, MAX_BATCH_CHARS - MAX_AUTH_MEMO_CHARS);
@@ -168,6 +200,10 @@ public final class ApiTagChunker {
             java.util.Set<String> tags) {
         String label = String.join(",", tags.stream().limit(4).toList());
         if (tags.size() > 4) label += ",…";
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
         batches.put(
                 "batch-" + String.format(Locale.ROOT, "%03d", number) + " [" + label + "]",
                 operations.toString());
@@ -176,6 +212,15 @@ public final class ApiTagChunker {
     /**
      * Selects only observations that mention paths in this batch; never repeats full scan history.
      */
+<<<<<<< HEAD
+=======
+=======
+        batches.put("batch-" + String.format(Locale.ROOT, "%03d", number) + " [" + label + "]", operations.toString());
+    }
+
+    /** Selects only observations that mention paths in this batch; never repeats full scan history. */
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
     public static String memoForBatch(String memo, String batchJson) {
         if (memo == null || memo.isBlank()) return "No prior observations.";
         try {
@@ -194,8 +239,17 @@ public final class ApiTagChunker {
             selected.append("\n").append(authState);
             StringBuilder relevantFacts = new StringBuilder();
             for (String block : memo.split("\\n\\n")) {
+<<<<<<< HEAD
                 if (block.startsWith("AUTH ENDPOINTS (")
                         || block.startsWith("AUTH ENDPOINTS:")
+=======
+<<<<<<< HEAD
+                if (block.startsWith("AUTH ENDPOINTS (")
+                        || block.startsWith("AUTH ENDPOINTS:")
+=======
+                if (block.startsWith("AUTH ENDPOINTS (") || block.startsWith("AUTH ENDPOINTS:")
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
                         || block.contains("PRE-AUTHENTICATED SESSION")) {
                     continue;
                 }
@@ -217,6 +271,10 @@ public final class ApiTagChunker {
     }
 
     private static String extractAuthMemo(String memo) {
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
         String marker =
                 "AUTH ENDPOINTS (exact extracted method/path/schema; reusable across all tags):";
         int start = memo.indexOf(marker);
@@ -227,6 +285,21 @@ public final class ApiTagChunker {
         String auth = memo.substring(start, end < 0 ? memo.length() : end);
         if (start == 0 && !auth.startsWith(marker)) auth = "AUTH ENDPOINTS: " + auth;
         return auth.length() <= MAX_AUTH_MEMO_CHARS ? auth : auth.substring(0, MAX_AUTH_MEMO_CHARS);
+<<<<<<< HEAD
+=======
+=======
+        String marker = "AUTH ENDPOINTS (exact extracted method/path/schema; reusable across all tags):";
+        int start = memo.indexOf(marker);
+        if (start < 0 && memo.startsWith("[")) start = 0;
+        if (start < 0) return "AUTH FLOW: use only authentication established by live observations.";
+        int end = memo.indexOf("\n\n", start);
+        String auth = memo.substring(start, end < 0 ? memo.length() : end);
+        if (start == 0 && !auth.startsWith(marker)) auth = "AUTH ENDPOINTS: " + auth;
+        return auth.length() <= MAX_AUTH_MEMO_CHARS
+                ? auth
+                : auth.substring(0, MAX_AUTH_MEMO_CHARS);
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
     }
 
     /** Omits operations explicitly marked as security-protected until a token is available. */

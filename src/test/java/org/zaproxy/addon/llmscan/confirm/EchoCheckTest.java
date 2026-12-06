@@ -107,6 +107,10 @@ class EchoCheckTest {
     }
 
     @Test
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
     void shouldNotConfirmFromAnotherRecordInAListThatAlreadyHoldsTheValue() {
         List<Step> steps =
                 List.of(
@@ -143,6 +147,11 @@ class EchoCheckTest {
     }
 
     @Test
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 05a7c9794622b8b51819685823b98a0c581ad629
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
     void shouldFindPropertyInsideListResponseAndCaseInsensitively() {
         List<Step> steps =
                 List.of(
@@ -155,6 +164,7 @@ class EchoCheckTest {
 
         assertThat(EchoCheck.find(steps, KNOWN).orElseThrow().property()).isEqualTo("Role");
     }
+<<<<<<< HEAD
 
     @Test
     void shouldTreatIntegerAndFloatEchoAsEqual() {
@@ -176,4 +186,6 @@ class EchoCheckTest {
         assertThat(finding).isPresent();
         assertThat(finding.get().property()).isEqualTo("balance");
     }
+=======
+>>>>>>> bf437587d7e06afddab210cbbe4ea5577cef0441
 }
