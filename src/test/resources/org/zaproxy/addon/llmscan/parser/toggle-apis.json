@@ -1,0 +1,379 @@
+[
+ {
+  "method": "GET",
+  "path": "/api/Service"
+ },
+ {
+  "method": "POST",
+  "path": "/api/Service",
+  "requestBody": {
+   "fields": [
+    {
+     "path": "version",
+     "type": "integer(int32)"
+    },
+    {
+     "path": "name",
+     "type": "string"
+    }
+   ]
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/Service/{id}",
+  "params": [
+   {
+    "name": "id",
+    "in": "path",
+    "required": true,
+    "type": "integer(int32)"
+   }
+  ],
+  "responseBody": [
+   {
+    "status": "200",
+    "fields": [
+     {
+      "path": "id",
+      "type": "integer(int32)"
+     },
+     {
+      "path": "version",
+      "type": "integer(int32)"
+     },
+     {
+      "path": "name",
+      "type": "string"
+     },
+     {
+      "path": "comment",
+      "type": "string"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "method": "PUT",
+  "path": "/api/Service/{id}",
+  "params": [
+   {
+    "name": "id",
+    "in": "path",
+    "required": true,
+    "type": "integer(int32)"
+   }
+  ],
+  "requestBody": {
+   "fields": [
+    {
+     "path": "version",
+     "type": "integer(int32)"
+    },
+    {
+     "path": "name",
+     "type": "string"
+    }
+   ]
+  }
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/Service/{id}",
+  "params": [
+   {
+    "name": "id",
+    "in": "path",
+    "required": true,
+    "type": "integer(int32)"
+   }
+  ]
+ },
+ {
+  "method": "GET",
+  "path": "/api/Service/toggles/{id}",
+  "params": [
+   {
+    "name": "id",
+    "in": "path",
+    "required": true,
+    "type": "integer(int32)"
+   }
+  ],
+  "responseBody": [
+   {
+    "status": "200",
+    "fields": [
+     {
+      "path": "id",
+      "type": "integer(int32)"
+     },
+     {
+      "path": "name",
+      "type": "string"
+     },
+     {
+      "path": "state",
+      "type": "boolean"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "method": "GET",
+  "path": "/api/Toggle"
+ },
+ {
+  "method": "POST",
+  "path": "/api/Toggle",
+  "requestBody": {
+   "fields": [
+    {
+     "path": "id",
+     "type": "integer(int32)"
+    },
+    {
+     "path": "name",
+     "type": "string"
+    },
+    {
+     "path": "state",
+     "type": "boolean"
+    },
+    {
+     "path": "value",
+     "type": "integer(int32)"
+    },
+    {
+     "path": "servicesList",
+     "type": "[integer]"
+    }
+   ]
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/Toggle/{id}",
+  "params": [
+   {
+    "name": "id",
+    "in": "path",
+    "required": true,
+    "type": "integer(int32)"
+   }
+  ],
+  "responseBody": [
+   {
+    "status": "200",
+    "fields": [
+     {
+      "path": "id",
+      "type": "integer(int32)"
+     },
+     {
+      "path": "name",
+      "type": "string"
+     },
+     {
+      "path": "state",
+      "type": "boolean"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "method": "PUT",
+  "path": "/api/Toggle/{id}",
+  "params": [
+   {
+    "name": "id",
+    "in": "path",
+    "required": true,
+    "type": "integer(int32)"
+   }
+  ],
+  "requestBody": {
+   "fields": [
+    {
+     "path": "id",
+     "type": "integer(int32)"
+    },
+    {
+     "path": "name",
+     "type": "string"
+    },
+    {
+     "path": "state",
+     "type": "boolean"
+    }
+   ],
+   "mediaType": "application/json-patch+json"
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/User"
+ },
+ {
+  "method": "POST",
+  "path": "/api/User",
+  "requestBody": {
+   "fields": [
+    {
+     "path": "id",
+     "type": "integer(int32)"
+    },
+    {
+     "path": "firstName",
+     "type": "string"
+    },
+    {
+     "path": "lastName",
+     "type": "string"
+    },
+    {
+     "path": "username",
+     "type": "string"
+    },
+    {
+     "path": "password",
+     "type": "string"
+    },
+    {
+     "path": "token",
+     "type": "string"
+    }
+   ]
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/User/{id}",
+  "params": [
+   {
+    "name": "id",
+    "in": "path",
+    "required": true,
+    "type": "integer(int32)"
+   }
+  ],
+  "responseBody": [
+   {
+    "status": "200",
+    "fields": [
+     {
+      "path": "id",
+      "type": "integer(int32)"
+     },
+     {
+      "path": "firstName",
+      "type": "string"
+     },
+     {
+      "path": "lastName",
+      "type": "string"
+     },
+     {
+      "path": "username",
+      "type": "string"
+     },
+     {
+      "path": "password",
+      "type": "string"
+     },
+     {
+      "path": "token",
+      "type": "string"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "method": "PUT",
+  "path": "/api/User/{id}",
+  "params": [
+   {
+    "name": "id",
+    "in": "path",
+    "required": true,
+    "type": "integer(int32)"
+   }
+  ],
+  "requestBody": {
+   "fields": [
+    {
+     "path": "id",
+     "type": "integer(int32)"
+    },
+    {
+     "path": "firstName",
+     "type": "string"
+    },
+    {
+     "path": "lastName",
+     "type": "string"
+    },
+    {
+     "path": "username",
+     "type": "string"
+    },
+    {
+     "path": "password",
+     "type": "string"
+    },
+    {
+     "path": "token",
+     "type": "string"
+    }
+   ]
+  }
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/User/{id}",
+  "params": [
+   {
+    "name": "id",
+    "in": "path",
+    "required": true,
+    "type": "integer(int32)"
+   }
+  ]
+ },
+ {
+  "method": "POST",
+  "path": "/api/User/auth",
+  "requestBody": {
+   "fields": [
+    {
+     "path": "id",
+     "type": "integer(int32)"
+    },
+    {
+     "path": "firstName",
+     "type": "string"
+    },
+    {
+     "path": "lastName",
+     "type": "string"
+    },
+    {
+     "path": "username",
+     "type": "string"
+    },
+    {
+     "path": "password",
+     "type": "string"
+    },
+    {
+     "path": "token",
+     "type": "string"
+    }
+   ]
+  }
+ }
+]
