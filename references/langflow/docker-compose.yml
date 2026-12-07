@@ -1,0 +1,35 @@
+# Langflow CVE-2024-7297 (mass assignment: is_superuser via PATCH /api/v1/users/{id})
+# vulnerable 1.0.12 on :7860, fixed 1.0.13 on :7861. Run one at a time if RAM is tight.
+services:
+  langflow-vuln:
+    image: langflowai/langflow:1.0.12
+    container_name: langflow-vuln
+    user: "0:0"  # lab only: named volumes are root-owned
+    ports: ["7860:7860"]
+    environment:
+      LANGFLOW_AUTO_LOGIN: "false"
+      LANGFLOW_SUPERUSER: admin
+      LANGFLOW_SUPERUSER_PASSWORD: Admin123!
+      LANGFLOW_SECRET_KEY: llmscan-test-secret-key-0123456789
+      LANGFLOW_NEW_USER_IS_ACTIVE: "true"
+      LANGFLOW_DATABASE_URL: sqlite:////app/data/langflow.db
+      LANGFLOW_CONFIG_DIR: /app/data
+    volumes: ["langflow-vuln-data:/app/data"]
+  langflow-fixed:
+    image: langflowai/langflow:1.0.13
+    container_name: langflow-fixed
+    user: "0:0"  # lab only: named volumes are root-owned
+    profiles: ["fixed"]
+    ports: ["7861:7860"]
+    environment:
+      LANGFLOW_AUTO_LOGIN: "false"
+      LANGFLOW_SUPERUSER: admin
+      LANGFLOW_SUPERUSER_PASSWORD: Admin123!
+      LANGFLOW_SECRET_KEY: llmscan-test-secret-key-0123456789
+      LANGFLOW_NEW_USER_IS_ACTIVE: "true"
+      LANGFLOW_DATABASE_URL: sqlite:////app/data/langflow.db
+      LANGFLOW_CONFIG_DIR: /app/data
+    volumes: ["langflow-fixed-data:/app/data"]
+volumes:
+  langflow-vuln-data: {}
+  langflow-fixed-data: {}

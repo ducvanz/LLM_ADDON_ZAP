@@ -1,0 +1,18 @@
+services:
+  library_vulnerable:
+    build:
+      context: ./library_vulnerable
+      dockerfile: Dockerfile
+    container_name: library_vulnerable
+    ports:
+      - "18083:8080"
+    restart: unless-stopped
+
+  library_fixed:
+    build:
+      context: ./library_fixed
+      dockerfile: Dockerfile
+    container_name: library_fixed
+    ports:
+      - "18082:8080"
+    restart: unless-stopped

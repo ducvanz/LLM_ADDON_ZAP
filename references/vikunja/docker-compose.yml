@@ -1,0 +1,31 @@
+# Vikunja: GHSA-569v-q83c-3j3g (<=2.3.0), GHSA-w39f-h553-h2mx (<2.6.0), GHSA-fjrf-gjmg-9v6g (<=2.7.0)
+# vulnerable 2.3.0 on :3456, fixed 2.7.1 on :3457 (sqlite, open registration)
+services:
+  vikunja-vuln:
+    image: vikunja/vikunja:2.3.0
+    container_name: vikunja-vuln
+    user: "0:0"  # lab only: named volumes are root-owned
+    ports: ["3456:3456"]
+    environment:
+      VIKUNJA_SERVICE_PUBLICURL: http://localhost:3456/
+      VIKUNJA_SERVICE_JWTSECRET: llmscan-test-jwt-secret-0123456789
+      VIKUNJA_SERVICE_ENABLEREGISTRATION: "true"
+      VIKUNJA_DATABASE_TYPE: sqlite
+      VIKUNJA_DATABASE_PATH: /db/vikunja.db
+    volumes: ["vikunja-vuln-db:/db"]
+  vikunja-fixed:
+    image: vikunja/vikunja:2.7.1
+    container_name: vikunja-fixed
+    user: "0:0"  # lab only: named volumes are root-owned
+    profiles: ["fixed"]
+    ports: ["3457:3456"]
+    environment:
+      VIKUNJA_SERVICE_PUBLICURL: http://localhost:3457/
+      VIKUNJA_SERVICE_JWTSECRET: llmscan-test-jwt-secret-0123456789
+      VIKUNJA_SERVICE_ENABLEREGISTRATION: "true"
+      VIKUNJA_DATABASE_TYPE: sqlite
+      VIKUNJA_DATABASE_PATH: /db/vikunja.db
+    volumes: ["vikunja-fixed-db:/db"]
+volumes:
+  vikunja-vuln-db: {}
+  vikunja-fixed-db: {}
