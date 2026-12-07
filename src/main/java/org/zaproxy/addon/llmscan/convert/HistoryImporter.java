@@ -88,7 +88,8 @@ public final class HistoryImporter {
         return importSequenceWithCache(sequence, new RequestCache());
     }
 
-    // Chức năng: Chạy sequence với cache dùng chung để request sau tái sử dụng dữ liệu đã trích xuất.
+    // Chức năng: Chạy sequence với cache dùng chung để request sau tái sử dụng dữ liệu đã trích
+    // xuất.
     /**
      * Imports a request sequence using the provided cache. Each request is resolved against the
      * cache before sending, and the response is extracted into the cache afterwards. This allows
@@ -102,7 +103,8 @@ public final class HistoryImporter {
         return importSequenceWithCache(sequence, cache, null, null);
     }
 
-    // Chức năng: Chạy sequence với cache dùng chung để request sau tái sử dụng dữ liệu đã trích xuất.
+    // Chức năng: Chạy sequence với cache dùng chung để request sau tái sử dụng dữ liệu đã trích
+    // xuất.
     /**
      * Imports a request sequence using the provided cache and additionally evaluates every request
      * that declares a criterion, appending a {@link MatchReport} for each. A report whose {@link
@@ -118,7 +120,8 @@ public final class HistoryImporter {
         return importSequenceWithCache(sequence, cache, confirmations, null);
     }
 
-    // Chức năng: Chạy sequence với cache dùng chung để request sau tái sử dụng dữ liệu đã trích xuất.
+    // Chức năng: Chạy sequence với cache dùng chung để request sau tái sử dụng dữ liệu đã trích
+    // xuất.
     /**
      * Legacy overload (không có LLM verifier): request có chuỗi matching sẽ được báo là chưa xác
      * nhận được (cần verifier), request legacy vẫn match thủ công như cũ.
@@ -131,7 +134,8 @@ public final class HistoryImporter {
         return importSequenceWithCache(sequence, cache, confirmations, vulnType, null, 90);
     }
 
-    // Chức năng: Chạy sequence với cache dùng chung để request sau tái sử dụng dữ liệu đã trích xuất.
+    // Chức năng: Chạy sequence với cache dùng chung để request sau tái sử dụng dữ liệu đã trích
+    // xuất.
     /**
      * Imports a request sequence using the provided cache and a rotating LLM client for 2nd-step
      * verification.
@@ -159,7 +163,8 @@ public final class HistoryImporter {
                 sequence, cache, confirmations, vulnType, verifyClient, verifyTimeoutSeconds, null);
     }
 
-    // Chức năng: Chạy sequence với cache dùng chung để request sau tái sử dụng dữ liệu đã trích xuất.
+    // Chức năng: Chạy sequence với cache dùng chung để request sau tái sử dụng dữ liệu đã trích
+    // xuất.
     /** Imports a sequence and optionally records bounded, redacted live observations. */
     public static int importSequenceWithCache(
             RequestSequence sequence,
@@ -180,7 +185,8 @@ public final class HistoryImporter {
                 false);
     }
 
-    // Chức năng: Chạy sequence với cache dùng chung để request sau tái sử dụng dữ liệu đã trích xuất.
+    // Chức năng: Chạy sequence với cache dùng chung để request sau tái sử dụng dữ liệu đã trích
+    // xuất.
     /** Imports a sequence and stops at the first failed probe when requested. */
     public static int importSequenceWithCache(
             RequestSequence sequence,

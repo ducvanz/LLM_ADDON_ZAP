@@ -10,12 +10,7 @@ zapAddOn {
     zapVersion.set("2.17.0")
 
     manifest {
-        author.set("hehe")
-        // url.set("https://github.com/yourname/zap-llmscan-addon")
-
-        // Deliberately NOT depending on the "llm" add-on. This keeps provider choice,
-        // prompt handling, parsing and failure modes fully isolated in this project so
-        // it can be developed, tested and released independently.
+        author.set("DucVan")
         dependencies {
             addOns {
                 register("commonlib") {

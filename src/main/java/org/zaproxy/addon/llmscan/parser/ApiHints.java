@@ -6,26 +6,18 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
 
-/**
- * Derives deterministic, dataset-independent hints from the extracted API list so the LLM does not
- * have to guess them. Many specs (e.g. Toggle API) document neither the login response nor the id
- * returned by a create call, which made generated scenarios stall at the first 401/unresolved id.
- */
 public final class ApiHints {
 
     private static final Pattern AUTH_PATH =
             Pattern.compile("(?i)/(auth|authenticate|login|signin|sign-in|token|session)s?(/|$)");
 
-    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     private ApiHints() {}
 
-    // Chức năng: Tạo đối tượng hoặc dữ liệu cho bước tiếp theo.
     /** Returns hint text to append to a prompt, or an empty string when nothing applies. */
     public static String build(String extractedApisJson) {
         return build(extractedApisJson, false);
     }
 
-    // Chức năng: Tạo đối tượng hoặc dữ liệu cho bước tiếp theo.
     /**
      * Same as {@link #build(String)}; with {@code documentedTokenField} the login hint tells the
      * model to take the token field name from the documented/observed login response instead of
@@ -93,7 +85,6 @@ public final class ApiHints {
         return sb.toString();
     }
 
-    // Chức năng: Tạo gợi ý nhận diện thông tin xác thực từ operation.
     private static String authHint(JsonNode apis, boolean documentedTokenField) {
         for (JsonNode api : apis) {
             String path = api.path("path").asText();

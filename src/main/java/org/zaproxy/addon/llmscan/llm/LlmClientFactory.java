@@ -21,26 +21,14 @@ package org.zaproxy.addon.llmscan.llm;
 
 import java.util.List;
 
-/**
- * Single place to add support for a genuinely different wire protocol (e.g. the native Anthropic
- * Messages API) without touching any other class in this add-on. Every consumer only ever holds an
- * {@link LlmClient} reference.
- */
 public final class LlmClientFactory {
 
-    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     private LlmClientFactory() {}
 
-    // Chức năng: Tạo đối tượng hoặc dữ liệu cho bước tiếp theo.
     public static LlmClient create() {
         return new OpenAiCompatibleClient();
     }
 
-    // Chức năng: Tạo đối tượng hoặc dữ liệu cho bước tiếp theo.
-    /**
-     * Tạo client xoay vòng qua N API configs (version mới). Nếu danh sách rỗng/null thì fallback về
-     * single client.
-     */
     public static LlmClient createRotating(List<LlmApiConfig> configs) {
         if (configs == null) {
             return create();
@@ -51,7 +39,6 @@ public final class LlmClientFactory {
             return create();
         }
         if (usable.size() == 1) {
-            // Vẫn bọc 1 entry để log nhất quán, nhưng bản chất chỉ 1 API.
             return new RotatingLlmClient(usable);
         }
         return new RotatingLlmClient(usable);

@@ -1,22 +1,4 @@
-/*
- * Zed Attack Proxy (ZAP) and its related class files.
- *
- * ZAP is an HTTP/HTTPS proxy for assessing web application security.
- *
- * Copyright 2026 The ZAP Development Team
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
+
 package org.zaproxy.addon.llmscan.parser;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -32,16 +14,7 @@ import java.util.TreeSet;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-/**
- * Extracts a compact, LLM-friendly representation of API endpoints from an OpenAPI v2/v3 spec.
- *
- * <p>For each path/method combination this extractor produces a JSON object with {@code method},
- * {@code path} and optional {@code auth}, {@code params}, {@code requestBody} and {@code
- * responseBody} using compact type representations (e.g. {@code "string(email)"}, {@code
- * "string[enum:a,b]"}).
- *
- * <p>Java port of {@code extractAPI.py}.
- */
+
 public final class OpenApiExtractor {
 
     private static final Logger LOGGER = LogManager.getLogger(OpenApiExtractor.class);
@@ -75,7 +48,6 @@ public final class OpenApiExtractor {
 
     private final ObjectMapper mapper = new ObjectMapper();
 
-    // Chức năng: Trích xuất thông tin cần thiết từ dữ liệu nguồn.
     /**
      * Parses the given OpenAPI JSON string and returns a compact array of API summaries.
      *
@@ -89,7 +61,6 @@ public final class OpenApiExtractor {
         return mapper.writeValueAsString(apis);
     }
 
-    // Chức năng: Trích xuất thông tin cần thiết từ dữ liệu nguồn.
     /**
      * Parses the given OpenAPI JSON string and returns the compact API summaries as a {@link
      * JsonNode}.
@@ -103,18 +74,7 @@ public final class OpenApiExtractor {
         return extractApis(spec);
     }
 
-    // -----------------------------------------------------------------------
-    // Main extraction loop
-    // -----------------------------------------------------------------------
 
-    // Chức năng: Trích xuất thông tin cần thiết từ dữ liệu nguồn.
-    /**
-     * Iterates all paths/methods in the spec and returns an array of extracted API entries.
-     *
-     * @param spec parsed OpenAPI root node
-     * @return array of {@code {"method","path","auth?","params?","requestBody?","responseBody?"}}
-     *     objects
-     */
     public ArrayNode extractApis(JsonNode spec) {
         JsonNode paths = spec.path("paths");
         ArrayNode apis = mapper.createArrayNode();

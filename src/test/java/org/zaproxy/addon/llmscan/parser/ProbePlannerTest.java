@@ -57,7 +57,8 @@ class ProbePlannerTest {
         assertThat(steps).hasSize(2);
     }
 
-    // Chức năng: Kiểm tra hành vi được đặt tên bởi test doesNotBlindlyProbeCollectionsBeforeTheLlmHasAnAuthenticatedSession.
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test
+    // doesNotBlindlyProbeCollectionsBeforeTheLlmHasAnAuthenticatedSession.
     @Test
     void doesNotBlindlyProbeCollectionsBeforeTheLlmHasAnAuthenticatedSession() throws Exception {
         ProbePlanner.Plan plan = ProbePlanner.plan(toggle(), "http://h", "1");

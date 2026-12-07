@@ -3,7 +3,7 @@
     <version>0.0.1</version>
     <status>alpha</status>
     <description>Imports OpenAPI definitions using a fully custom LLM prompt and feeds the generated HTTP request sequences into ZAP for scanning. Fully isolated: ships its own </description>
-    <author>hehe</author>
+    <author>DucVan</author>
     <changes>&lt;h3>Added&lt;/h3>
 &lt;ul>
 &lt;li>

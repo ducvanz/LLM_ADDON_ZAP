@@ -51,7 +51,8 @@ class ApiTagChunkerTest {
         assertThat(ApiTagChunker.describeAuthApis(apis)).contains("/api/login", "/api/register");
     }
 
-    // Chức năng: Kiểm tra hành vi được đặt tên bởi test vampiBooksChunkGetsExactAuthOperationsFromMemo.
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test
+    // vampiBooksChunkGetsExactAuthOperationsFromMemo.
     @Test
     void vampiBooksChunkGetsExactAuthOperationsFromMemo() throws Exception {
         String spec =
@@ -112,7 +113,8 @@ class ApiTagChunkerTest {
                 .doesNotContain("/users/v1/_debug");
     }
 
-    // Chức năng: Kiểm tra hành vi được đặt tên bởi test untaggedOperationsHaveFallbackChunkAndMemoKeepsOnlyUsefulAuthFacts.
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test
+    // untaggedOperationsHaveFallbackChunkAndMemoKeepsOnlyUsefulAuthFacts.
     @Test
     void untaggedOperationsHaveFallbackChunkAndMemoKeepsOnlyUsefulAuthFacts() {
         assertThat(ApiTagChunker.chunk("[{\"method\":\"GET\",\"path\":\"/x\"}]"))
@@ -131,7 +133,8 @@ class ApiTagChunkerTest {
                 .doesNotContain("secret");
     }
 
-    // Chức năng: Kiểm tra hành vi được đặt tên bởi test authOperationsArePackedFirstAndBatchesStayWithinInputBudget.
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test
+    // authOperationsArePackedFirstAndBatchesStayWithinInputBudget.
     @Test
     void authOperationsArePackedFirstAndBatchesStayWithinInputBudget() {
         String apis =
@@ -162,7 +165,8 @@ class ApiTagChunkerTest {
                         });
     }
 
-    // Chức năng: Kiểm tra hành vi được đặt tên bởi test memoPlusBatchPlusFixedPromptTextStaysUnderTheProviderTokenCeilingEvenAtWorstCase.
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test
+    // memoPlusBatchPlusFixedPromptTextStaysUnderTheProviderTokenCeilingEvenAtWorstCase.
     @Test
     void memoPlusBatchPlusFixedPromptTextStaysUnderTheProviderTokenCeilingEvenAtWorstCase() {
         // A pathologically large memo and a spec with many sizeable operations: the kind of input
@@ -202,7 +206,8 @@ class ApiTagChunkerTest {
         }
     }
 
-    // Chức năng: Kiểm tra hành vi được đặt tên bởi test boundedBatchesPackUntaggedOperationsAndFilterProtectedOnesUntilAuthenticated.
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test
+    // boundedBatchesPackUntaggedOperationsAndFilterProtectedOnesUntilAuthenticated.
     @Test
     void boundedBatchesPackUntaggedOperationsAndFilterProtectedOnesUntilAuthenticated() {
         String apis =
@@ -223,7 +228,8 @@ class ApiTagChunkerTest {
                 .contains("/private/b");
     }
 
-    // Chức năng: Kiểm tra hành vi được đặt tên bởi test authMemoKeepsLoginResponseSchemaOnlyForBola.
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test
+    // authMemoKeepsLoginResponseSchemaOnlyForBola.
     @Test
     void authMemoKeepsLoginResponseSchemaOnlyForBola() throws Exception {
         String extracted =

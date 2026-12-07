@@ -33,7 +33,8 @@ class PromptTemplatesTest {
             "LIVE API FACTS (from real responses, not the spec):\n"
                     + "- Property categories already injected so far: privilege/role x1.";
 
-    // Chức năng: Kiểm tra điều kiện shouldCarryTheLiveApiFactsBlockForwardInsteadOfDroppingItLikeFreeFormText.
+    // Chức năng: Kiểm tra điều kiện
+    // shouldCarryTheLiveApiFactsBlockForwardInsteadOfDroppingItLikeFreeFormText.
     @Test
     void shouldCarryTheLiveApiFactsBlockForwardInsteadOfDroppingItLikeFreeFormText() {
         String memo = PromptTemplates.updateMemo("", "BASELINE LIVE OBSERVATIONS:\n" + LIVE_FACTS);
@@ -44,7 +45,8 @@ class PromptTemplatesTest {
         assertThat(memo).doesNotContain("BASELINE LIVE OBSERVATIONS");
     }
 
-    // Chức năng: Kiểm tra điều kiện shouldKeepTheLiveApiFactsBlockAcrossLaterRoundsEvenWithoutANewOne.
+    // Chức năng: Kiểm tra điều kiện
+    // shouldKeepTheLiveApiFactsBlockAcrossLaterRoundsEvenWithoutANewOne.
     @Test
     void shouldKeepTheLiveApiFactsBlockAcrossLaterRoundsEvenWithoutANewOne() {
         String memo = PromptTemplates.updateMemo("", "BASELINE LIVE OBSERVATIONS:\n" + LIVE_FACTS);
@@ -115,7 +117,8 @@ class PromptTemplatesTest {
         assertThat(PromptTemplates.BOLA_SYSTEM_PROMPT).contains("exact token field name");
     }
 
-    // Chức năng: Kiểm tra hành vi được đặt tên bởi test bolaVerifierRejectsChecksThatDescribeSecureBehaviour.
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test
+    // bolaVerifierRejectsChecksThatDescribeSecureBehaviour.
     @Test
     void bolaVerifierRejectsChecksThatDescribeSecureBehaviour() {
         assertThat(PromptTemplates.getVerifySystemPrompt(VulnerabilityType.BOLA))

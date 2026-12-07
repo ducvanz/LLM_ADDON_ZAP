@@ -1,22 +1,3 @@
-/*
- * Zed Attack Proxy (ZAP) and its related class files.
- *
- * ZAP is an HTTP/HTTPS proxy for assessing web application security.
- *
- * Copyright 2026 The ZAP Development Team
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package org.zaproxy.addon.llmscan.convert;
 
 import java.util.ArrayList;
@@ -31,15 +12,6 @@ import org.zaproxy.addon.llmscan.parser.model.RequestSequence;
 
 public final class BolaRoundFacts {
 
-    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
-    private BolaRoundFacts() {}
-
-    // Chức năng: Chọn các facts cần tập trung cho round BOLA hiện tại.
-    /**
-     * The object operations this attack call should target, one per scenario: untested ones in
-     * {@link BolaModel#rankedObjectOperations()} order, restricted to the batch's paths, cycling
-     * through the list once everything has been tried. Empty when the spec gives none.
-     */
     public static String focus(
             ScanKnowledge knowledge, Set<String> tested, String batchApis, int round, int count) {
         BolaModel model = knowledge == null ? null : knowledge.bolaModel();
@@ -73,7 +45,6 @@ public final class BolaRoundFacts {
         return sb.toString();
     }
 
-    // Chức năng: Tạo đối tượng hoặc dữ liệu cho bước tiếp theo.
     /**
      * @param tested accumulates "METHOD /path/{param}" across rounds (updated in place)
      */

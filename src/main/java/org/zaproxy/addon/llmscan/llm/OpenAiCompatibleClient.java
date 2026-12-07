@@ -31,15 +31,6 @@ import java.time.Duration;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-/**
- * Minimal client for any provider exposing an OpenAI-compatible "/chat/completions" endpoint
- * (OpenAI itself, Azure OpenAI, or self-hosted servers such as Ollama, LM Studio, vLLM,
- * text-generation-webui, etc).
- *
- * <p>Deliberately dependency-light: only {@code java.net.http} and Jackson are used, so this add-on
- * carries no vendor SDK and stays fully isolated from the official ZAP "llm" add-on. Swapping
- * providers is a configuration change (endpoint/model/key), not a code change.
- */
 public final class OpenAiCompatibleClient implements LlmClient {
 
     private static final Logger LOGGER = LogManager.getLogger(OpenAiCompatibleClient.class);
@@ -145,11 +136,6 @@ public final class OpenAiCompatibleClient implements LlmClient {
                     "try again in\\s+(?:(\\d+)h)?(?:(\\d+)m(?!s))?(?:([\\d.]+)s)?(?:([\\d.]+)ms)?",
                     java.util.regex.Pattern.CASE_INSENSITIVE);
 
-    // Chức năng: Phân tích dữ liệu đầu vào thành cấu trúc dữ liệu.
-    /**
-     * Reads the server's retry hint: the {@code Retry-After} header (seconds) or the provider
-     * message "Please try again in 4.9s / 1m30s / 850ms". Returns -1 when none is present.
-     */
     static long parseRetryAfterMillis(String headerValue, String body) {
         if (headerValue != null) {
             try {
@@ -176,7 +162,6 @@ public final class OpenAiCompatibleClient implements LlmClient {
         return -1;
     }
 
-    // Chức năng: Rút gọn nội dung để không vượt giới hạn đầu vào.
     private String truncate(String s) {
         return s == null ? "" : (s.length() > 500 ? s.substring(0, 500) + "..." : s);
     }

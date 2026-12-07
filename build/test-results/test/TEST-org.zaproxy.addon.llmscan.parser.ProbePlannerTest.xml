@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="org.zaproxy.addon.llmscan.parser.ProbePlannerTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-06T17:05:57.624Z" hostname="DESKTOP-2SNJ73R" time="0.028">
+<testsuite name="org.zaproxy.addon.llmscan.parser.ProbePlannerTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-07T15:26:19.373Z" hostname="DESKTOP-2SNJ73R" time="0.047">
   <properties/>
   <testcase name="shouldPreferPlainLoginOverTemplatedAuthCallback()" classname="org.zaproxy.addon.llmscan.parser.ProbePlannerTest" time="0.003"/>
-  <testcase name="shouldFillUuidAndSkipServerManagedFields()" classname="org.zaproxy.addon.llmscan.parser.ProbePlannerTest" time="0.003"/>
-  <testcase name="shouldSendFormBodyWhenSpecDeclaresFormLogin()" classname="org.zaproxy.addon.llmscan.parser.ProbePlannerTest" time="0.005"/>
-  <testcase name="shouldLeaveArraysEmptyWhenAskedAndFillThemOtherwise()" classname="org.zaproxy.addon.llmscan.parser.ProbePlannerTest" time="0.002"/>
-  <testcase name="shouldRegisterThenLoginWithoutSamplingUnrelatedOperations()" classname="org.zaproxy.addon.llmscan.parser.ProbePlannerTest" time="0.005"/>
-  <testcase name="doesNotBlindlyProbeCollectionsBeforeTheLlmHasAnAuthenticatedSession()" classname="org.zaproxy.addon.llmscan.parser.ProbePlannerTest" time="0.005"/>
-  <testcase name="shouldReturnNullWithoutLoginEndpoint()" classname="org.zaproxy.addon.llmscan.parser.ProbePlannerTest" time="0.002"/>
+  <testcase name="shouldFillUuidAndSkipServerManagedFields()" classname="org.zaproxy.addon.llmscan.parser.ProbePlannerTest" time="0.005"/>
+  <testcase name="shouldSendFormBodyWhenSpecDeclaresFormLogin()" classname="org.zaproxy.addon.llmscan.parser.ProbePlannerTest" time="0.009"/>
+  <testcase name="shouldLeaveArraysEmptyWhenAskedAndFillThemOtherwise()" classname="org.zaproxy.addon.llmscan.parser.ProbePlannerTest" time="0.004"/>
+  <testcase name="shouldRegisterThenLoginWithoutSamplingUnrelatedOperations()" classname="org.zaproxy.addon.llmscan.parser.ProbePlannerTest" time="0.009"/>
+  <testcase name="doesNotBlindlyProbeCollectionsBeforeTheLlmHasAnAuthenticatedSession()" classname="org.zaproxy.addon.llmscan.parser.ProbePlannerTest" time="0.008"/>
+  <testcase name="shouldReturnNullWithoutLoginEndpoint()" classname="org.zaproxy.addon.llmscan.parser.ProbePlannerTest" time="0.004"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

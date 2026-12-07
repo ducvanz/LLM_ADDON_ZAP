@@ -83,7 +83,8 @@ class BolaCreatedIdTest {
         assertEquals("77", cache.get("id"));
     }
 
-    // Chức năng: Kiểm tra hành vi được đặt tên bởi test nothingIsBoundWithoutACreateOrForOtherExtracts.
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test
+    // nothingIsBoundWithoutACreateOrForOtherExtracts.
     @Test
     void nothingIsBoundWithoutACreateOrForOtherExtracts() {
         RequestCache cache = new RequestCache();

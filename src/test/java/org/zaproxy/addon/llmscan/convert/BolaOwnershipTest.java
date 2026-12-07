@@ -64,7 +64,8 @@ class BolaOwnershipTest {
         assertThat(new BolaOwnership().denial(id("bob"))).contains("no earlier request");
     }
 
-    // Chức năng: Kiểm tra hành vi được đặt tên bởi test anApplicationWithoutCredentialsIsJudgedOnTheCreationAlone.
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test
+    // anApplicationWithoutCredentialsIsJudgedOnTheCreationAlone.
     @Test
     void anApplicationWithoutCredentialsIsJudgedOnTheCreationAlone() {
         BolaOwnership ownership = new BolaOwnership();

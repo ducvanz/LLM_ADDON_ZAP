@@ -155,7 +155,8 @@ class LlmResponseParserTest {
         assertThat(inject.getHeaders().get("Authorization")).isEqualTo("Bearer 1234567");
     }
 
-    // Chức năng: Kiểm tra điều kiện shouldParseRegisterAndLoginSequencesAndCacheTokenForLaterRequest.
+    // Chức năng: Kiểm tra điều kiện
+    // shouldParseRegisterAndLoginSequencesAndCacheTokenForLaterRequest.
     @Test
     void shouldParseRegisterAndLoginSequencesAndCacheTokenForLaterRequest() {
         String raw =

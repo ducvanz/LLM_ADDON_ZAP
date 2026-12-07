@@ -76,7 +76,8 @@ class BolaModelTest {
         assertEquals(Kind.NO_IDENTITY, model.classify("GET", "http://h/users/7/books").kind());
     }
 
-    // Chức năng: Kiểm tra hành vi được đặt tên bởi test urlOutsideTheSpecKeepsTheObjectLevelDefault.
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test
+    // urlOutsideTheSpecKeepsTheObjectLevelDefault.
     @Test
     void urlOutsideTheSpecKeepsTheObjectLevelDefault() throws Exception {
         BolaModel model = BolaModel.from(extract("openapi_vampi.json"));
@@ -94,7 +95,8 @@ class BolaModelTest {
         assertTrue(facts.contains("NO login"), facts);
     }
 
-    // Chức năng: Kiểm tra hành vi được đặt tên bởi test coverageListsOnlyObjectOperationsNotYetVerified.
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test
+    // coverageListsOnlyObjectOperationsNotYetVerified.
     @Test
     void coverageListsOnlyObjectOperationsNotYetVerified() throws Exception {
         BolaModel model = BolaModel.from(extract("openapi_vampi.json"));
@@ -111,7 +113,8 @@ class BolaModelTest {
         assertTrue(before.stream().noneMatch(o -> o.contains("login")), before.toString());
     }
 
-    // Chức năng: Kiểm tra hành vi được đặt tên bởi test coverageSkipsPublicCatalogueAndFunctionLevelOperations.
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test
+    // coverageSkipsPublicCatalogueAndFunctionLevelOperations.
     @Test
     void coverageSkipsPublicCatalogueAndFunctionLevelOperations() throws Exception {
         java.util.List<String> ops =

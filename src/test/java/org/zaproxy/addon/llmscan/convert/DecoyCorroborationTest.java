@@ -47,7 +47,8 @@ class DecoyCorroborationTest {
         assertThat(DecoyCorroboration.addDecoyField(null, "n", "v")).isNull();
     }
 
-    // Chức năng: Kiểm tra hành vi được đặt tên bởi test namesAndValuesShouldBeBuiltToNeverCollideWithARealSchema.
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test
+    // namesAndValuesShouldBeBuiltToNeverCollideWithARealSchema.
     @Test
     void namesAndValuesShouldBeBuiltToNeverCollideWithARealSchema() {
         assertThat(DecoyCorroboration.decoyName("123")).isEqualTo("llmscan_decoy_123");

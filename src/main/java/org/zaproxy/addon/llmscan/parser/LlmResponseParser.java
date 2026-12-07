@@ -1,22 +1,3 @@
-/*
- * Zed Attack Proxy (ZAP) and its related class files.
- *
- * ZAP is an HTTP/HTTPS proxy for assessing web application security.
- *
- * Copyright 2026 The ZAP Development Team
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package org.zaproxy.addon.llmscan.parser;
 
 import com.fasterxml.jackson.core.json.JsonReadFeature;
@@ -37,21 +18,7 @@ import org.zaproxy.addon.llmscan.parser.model.HttpRequestSpec;
 import org.zaproxy.addon.llmscan.parser.model.ImportResult;
 import org.zaproxy.addon.llmscan.parser.model.RequestSequence;
 
-/**
- * Parses the raw text returned by an LLM into structured {@link RequestSequence}s.
- *
- * <p>This class deliberately does NOT trust the LLM output blindly:
- *
- * <ul>
- *   <li>it tolerates markdown code fences and leading/trailing prose around the JSON,
- *   <li>it accepts three equivalent top-level shapes ({@code sequences}, a flat {@code requests}
- *       array, or a bare JSON array) so minor prompt-following drift doesn't break everything,
- *   <li>every individual request is validated ({@link HttpRequestSpec#isValid()}) before being
- *       accepted,
- *   <li>malformed entries are collected in {@link ImportResult#getRejected()} instead of aborting
- *       the whole import - one bad item never discards everything else.
- * </ul>
- */
+
 public final class LlmResponseParser {
 
     private static final Logger LOGGER = LogManager.getLogger(LlmResponseParser.class);
@@ -434,7 +401,6 @@ public final class LlmResponseParser {
         }
     }
 
-    // Chức năng: Tìm dữ liệu hoặc bằng chứng thỏa điều kiện.
     /** Index of the bracket closing the value that starts at 0, or -1 if it is never closed. */
     private static int findBalancedEnd(String s) {
         int depth = 0;

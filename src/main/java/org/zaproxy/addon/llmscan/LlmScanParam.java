@@ -1,3 +1,22 @@
+/*
+ * Zed Attack Proxy (ZAP) and its related class files.
+ *
+ * ZAP is an HTTP/HTTPS proxy for assessing web application security.
+ *
+ * Copyright 2026 The ZAP Development Team
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package org.zaproxy.addon.llmscan;
 
 import java.util.ArrayList;
@@ -21,7 +40,6 @@ public final class LlmScanParam extends AbstractParam {
     private final List<LlmApiConfig> apiConfigs = new ArrayList<>();
     private int timeoutSeconds = 90;
 
-    // Chức năng: Phân tích dữ liệu đầu vào thành cấu trúc dữ liệu.
     @Override
     protected void parse() {
         timeoutSeconds = getInt(TIMEOUT_KEY, timeoutSeconds);
@@ -42,14 +60,12 @@ public final class LlmScanParam extends AbstractParam {
                 apiConfigs.add(new LlmApiConfig(endpoint, model, apiKey));
             }
         }
-        // File llmscan.env (nếu có) là nguồn cấu hình ưu tiên mỗi lần mở ZAP.
         List<LlmApiConfig> fromEnv = LlmEnvFile.loadDefault();
         if (!fromEnv.isEmpty()) {
             apiConfigs.clear();
             apiConfigs.addAll(fromEnv);
             return;
         }
-        // Migrate từ bản cũ 1 API duy nhất nếu chưa có danh sách mới.
         if (apiConfigs.isEmpty()) {
             String endpoint = getString(ENDPOINT_KEY, "");
             String model = getString(MODEL_KEY, "");
@@ -60,14 +76,10 @@ public final class LlmScanParam extends AbstractParam {
         }
     }
 
-    // Chức năng: Kiểm tra trạng thái Configured.
-    /** Đã cấu hình khi có ít nhất 1 API complete (endpoint+model+key đều non-blank). */
     public boolean isConfigured() {
         return apiConfigs.stream().anyMatch(LlmApiConfig::isComplete);
     }
 
-    // Chức năng: Trả về giá trị ApiConfigs.
-    /** Danh sách API (bản copy để tránh mutate trực tiếp). */
     public List<LlmApiConfig> getApiConfigs() {
         List<LlmApiConfig> copy = new ArrayList<>();
         for (LlmApiConfig c : apiConfigs) {
@@ -76,8 +88,6 @@ public final class LlmScanParam extends AbstractParam {
         return copy;
     }
 
-    // Chức năng: Cập nhật giá trị ApiConfigs.
-    /** Ghi đè toàn bộ danh sách API và persist. */
     public void setApiConfigs(List<LlmApiConfig> configs) {
         apiConfigs.clear();
         if (configs != null) {
@@ -90,8 +100,6 @@ public final class LlmScanParam extends AbstractParam {
         persistApiConfigs();
     }
 
-    // Chức năng: Trả về giá trị UsableApiConfigs.
-    /** Chỉ các API complete (dùng được để xoay vòng). */
     public List<LlmApiConfig> getUsableApiConfigs() {
         List<LlmApiConfig> usable = new ArrayList<>();
         for (LlmApiConfig c : apiConfigs) {
@@ -102,7 +110,6 @@ public final class LlmScanParam extends AbstractParam {
         return usable;
     }
 
-    // Chức năng: Nạp hoặc lưu cấu hình, dữ liệu.
     private void persistApiConfigs() {
         getConfig().setProperty(APIS_COUNT_KEY, apiConfigs.size());
         for (int i = 0; i < apiConfigs.size(); i++) {
@@ -135,12 +142,10 @@ public final class LlmScanParam extends AbstractParam {
         persistApiConfigs();
     }
 
-    // Chức năng: Trả về giá trị Model.
     public String getModel() {
         return apiConfigs.isEmpty() ? "" : apiConfigs.get(0).getModel();
     }
 
-    // Chức năng: Cập nhật giá trị Model.
     public void setModel(String v) {
         ensureFirst();
         apiConfigs.get(0).setModel(v);
@@ -148,12 +153,10 @@ public final class LlmScanParam extends AbstractParam {
         persistApiConfigs();
     }
 
-    // Chức năng: Trả về giá trị ApiKey.
     public String getApiKey() {
         return apiConfigs.isEmpty() ? "" : apiConfigs.get(0).getApiKey();
     }
 
-    // Chức năng: Cập nhật giá trị ApiKey.
     public void setApiKey(String v) {
         ensureFirst();
         apiConfigs.get(0).setApiKey(v);
@@ -161,14 +164,12 @@ public final class LlmScanParam extends AbstractParam {
         persistApiConfigs();
     }
 
-    // Chức năng: Đảm bảo luôn có cấu hình API đầu tiên để chỉnh sửa.
     private void ensureFirst() {
         if (apiConfigs.isEmpty()) {
             apiConfigs.add(new LlmApiConfig());
         }
     }
 
-    // Chức năng: Trả về giá trị TimeoutSeconds.
     public int getTimeoutSeconds() {
         return timeoutSeconds;
     }

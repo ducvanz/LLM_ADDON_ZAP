@@ -47,7 +47,8 @@ class EchoCheckTest {
         return new Step("GET", url, null, status, body);
     }
 
-    // Chức năng: Kiểm tra điều kiện shouldConfirmClientChosenIdEvenWhenOtherInjectedFieldIsNotEchoed.
+    // Chức năng: Kiểm tra điều kiện
+    // shouldConfirmClientChosenIdEvenWhenOtherInjectedFieldIsNotEchoed.
     @Test
     void shouldConfirmClientChosenIdEvenWhenOtherInjectedFieldIsNotEchoed() {
         List<Step> steps =
@@ -118,7 +119,8 @@ class EchoCheckTest {
         assertThat(EchoCheck.find(notReturned, KNOWN)).isEmpty();
     }
 
-    // Chức năng: Kiểm tra điều kiện shouldNotConfirmFromAnotherRecordInAListThatAlreadyHoldsTheValue.
+    // Chức năng: Kiểm tra điều kiện
+    // shouldNotConfirmFromAnotherRecordInAListThatAlreadyHoldsTheValue.
     @Test
     void shouldNotConfirmFromAnotherRecordInAListThatAlreadyHoldsTheValue() {
         List<Step> steps =
@@ -231,7 +233,8 @@ class EchoCheckTest {
         assertThat(finding.get().writeIndex()).isEqualTo(finding.get().readIndex());
     }
 
-    // Chức năng: Kiểm tra điều kiện shouldDetectASecondWriteSilentlyOverwritingTheFirstByReusingItsId.
+    // Chức năng: Kiểm tra điều kiện
+    // shouldDetectASecondWriteSilentlyOverwritingTheFirstByReusingItsId.
     @Test
     void shouldDetectASecondWriteSilentlyOverwritingTheFirstByReusingItsId() {
         List<Step> steps =

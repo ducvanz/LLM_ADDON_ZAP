@@ -41,10 +41,6 @@ import org.parosproxy.paros.view.AbstractParamPanel;
 import org.zaproxy.addon.llmscan.llm.LlmApiConfig;
 import org.zaproxy.zap.view.LayoutHelper;
 
-/**
- * Options panel cho phép nhập số lượng API tùy ý. Mỗi API gồm endpoint + model + key. Khi chạy, các
- * cuộc gọi LLM được xoay vòng (round-robin) qua danh sách này để tránh limit.
- */
 public class OptionsLlmScanPanel extends AbstractParamPanel {
 
     private static final long serialVersionUID = 1L;
@@ -53,7 +49,6 @@ public class OptionsLlmScanPanel extends AbstractParamPanel {
     private final JPanel apisPanel = new JPanel();
     private final List<ApiRow> rows = new ArrayList<>();
 
-    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     public OptionsLlmScanPanel() {
         super();
         setName(Constant.messages.getString("llmscan.options.title"));
@@ -82,14 +77,12 @@ public class OptionsLlmScanPanel extends AbstractParamPanel {
         add(bottom, BorderLayout.SOUTH);
     }
 
-    // Chức năng: Thêm dữ liệu được chỉ định vào cấu trúc đang quản lý.
     private void addRow(LlmApiConfig config) {
         ApiRow row = new ApiRow(config, rows.size() + 1);
         rows.add(row);
         rebuildApisPanel();
     }
 
-    // Chức năng: Dựng lại panel danh sách cấu hình API LLM.
     private void rebuildApisPanel() {
         apisPanel.removeAll();
         int gridRow = 0;
@@ -120,7 +113,6 @@ public class OptionsLlmScanPanel extends AbstractParamPanel {
         apisPanel.repaint();
     }
 
-    // Chức năng: Nạp tham số đã lưu vào các trường trên panel cấu hình.
     @Override
     public void initParam(Object mainOptions) {
         LlmScanParam param = ((OptionsParam) mainOptions).getParamSet(LlmScanParam.class);
@@ -140,18 +132,16 @@ public class OptionsLlmScanPanel extends AbstractParamPanel {
         rebuildApisPanel();
     }
 
-    // Chức năng: Kiểm tra dữ liệu hoặc bằng chứng theo quy tắc.
     @Override
     public void validateParam(Object mainOptions) {
         List<LlmApiConfig> configs = collectFromUi();
         long usable = configs.stream().filter(LlmApiConfig::isComplete).count();
-        if (usable == 0) {
-            throw new IllegalArgumentException(
-                    Constant.messages.getString("llmscan.options.error.noApi"));
-        }
+        // if (usable == 0) {
+        //     throw new IllegalArgumentException(
+        //             Constant.messages.getString("llmscan.options.error.noApi"));
+        // }
     }
 
-    // Chức năng: Nạp hoặc lưu cấu hình, dữ liệu.
     @Override
     public void saveParam(Object mainOptions) {
         LlmScanParam param = ((OptionsParam) mainOptions).getParamSet(LlmScanParam.class);
@@ -159,14 +149,12 @@ public class OptionsLlmScanPanel extends AbstractParamPanel {
         param.setTimeoutSeconds((Integer) timeoutSpinner.getValue());
     }
 
-    // Chức năng: Chuẩn bị hoặc xử lý dữ liệu cho bước sau.
     private List<LlmApiConfig> collectFromUi() {
         List<LlmApiConfig> configs = new ArrayList<>();
         for (ApiRow row : rows) {
             String endpoint = row.endpointField.getText().trim();
             String model = row.modelField.getText().trim();
             String key = new String(row.apiKeyField.getPassword()).trim();
-            // Giữ lại row có bất kỳ dữ liệu nào; bỏ row hoàn toàn trống.
             if (endpoint.isEmpty() && model.isEmpty() && key.isEmpty()) {
                 continue;
             }
@@ -175,7 +163,6 @@ public class OptionsLlmScanPanel extends AbstractParamPanel {
         return configs;
     }
 
-    // Chức năng: Trả về giá trị HelpIndex.
     @Override
     public String getHelpIndex() {
         return "llmscan.options";
@@ -197,14 +184,11 @@ public class OptionsLlmScanPanel extends AbstractParamPanel {
             wireRemove();
         }
 
-        // Chức năng: Cập nhật giá trị Index.
         void setIndex(int index) {
             titleLabel.setText(Constant.messages.getString("llmscan.options.apis.entry", index));
         }
 
-        // Chức năng: Gắn hành động xóa cấu hình API vào nút tương ứng.
         void wireRemove() {
-            // Gỡ listener cũ để tránh nhân đôi khi rebuild.
             for (var l : removeButton.getActionListeners()) {
                 removeButton.removeActionListener(l);
             }

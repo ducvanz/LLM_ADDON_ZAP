@@ -106,7 +106,8 @@ class NewLogicVerificationTest {
         assertThat(LlmVerifier.parseVerdict(null)).isFalse();
     }
 
-    // Chức năng: Kiểm tra hành vi được đặt tên bởi test promptsMustDescribeMatchingStringAndSecondCall.
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test
+    // promptsMustDescribeMatchingStringAndSecondCall.
     @Test
     void promptsMustDescribeMatchingStringAndSecondCall() {
         String sys =

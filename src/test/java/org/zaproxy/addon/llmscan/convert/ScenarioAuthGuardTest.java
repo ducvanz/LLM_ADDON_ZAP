@@ -97,7 +97,8 @@ class ScenarioAuthGuardTest {
                 .isFalse();
     }
 
-    // Chức năng: Kiểm tra điều kiện shouldInjectThePreAuthenticatedSessionUntilTheScenarioLogsInItself.
+    // Chức năng: Kiểm tra điều kiện
+    // shouldInjectThePreAuthenticatedSessionUntilTheScenarioLogsInItself.
     @Test
     void shouldInjectThePreAuthenticatedSessionUntilTheScenarioLogsInItself() {
         ScenarioAuthGuard guard = new ScenarioAuthGuard(headerModeSession());
@@ -106,7 +107,8 @@ class ScenarioAuthGuardTest {
         assertThat(guard.verificationBlocked()).isFalse();
     }
 
-    // Chức năng: Kiểm tra điều kiện shouldStopInjectingTypedCredentialsAndBlockVerificationWhenOwnLoginFails.
+    // Chức năng: Kiểm tra điều kiện
+    // shouldStopInjectingTypedCredentialsAndBlockVerificationWhenOwnLoginFails.
     @Test
     void shouldStopInjectingTypedCredentialsAndBlockVerificationWhenOwnLoginFails() {
         ScenarioAuthGuard guard = new ScenarioAuthGuard(headerModeSession());
@@ -120,7 +122,8 @@ class ScenarioAuthGuardTest {
         assertThat(guard.blockReason()).contains("401");
     }
 
-    // Chức năng: Kiểm tra điều kiện shouldStopInjectingCurlSessionCookieButKeepNonCredentialHeadersWhenOwnLoginFails.
+    // Chức năng: Kiểm tra điều kiện
+    // shouldStopInjectingCurlSessionCookieButKeepNonCredentialHeadersWhenOwnLoginFails.
     @Test
     void shouldStopInjectingCurlSessionCookieButKeepNonCredentialHeadersWhenOwnLoginFails() {
         ScenarioAuthGuard guard = new ScenarioAuthGuard(loginCurlSession());
@@ -172,7 +175,8 @@ class ScenarioAuthGuardTest {
         assertThat(guard.headersToInject()).isEmpty();
     }
 
-    // Chức năng: Kiểm tra điều kiện shouldKeepVerificationBlockedIfALaterLoginSucceedsAfterAnEarlierOneFailed.
+    // Chức năng: Kiểm tra điều kiện
+    // shouldKeepVerificationBlockedIfALaterLoginSucceedsAfterAnEarlierOneFailed.
     @Test
     void shouldKeepVerificationBlockedIfALaterLoginSucceedsAfterAnEarlierOneFailed() {
         ScenarioAuthGuard guard = new ScenarioAuthGuard(headerModeSession());
@@ -315,7 +319,8 @@ class ScenarioAuthGuardTest {
                 .isNull();
     }
 
-    // Chức năng: Kiểm tra hành vi được đặt tên bởi test accountCreationOnAnyPathCountsAsRegistrationOnlyWhenRequested.
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test
+    // accountCreationOnAnyPathCountsAsRegistrationOnlyWhenRequested.
     @Test
     void accountCreationOnAnyPathCountsAsRegistrationOnlyWhenRequested() {
         String creds = "{\"userName\":\"a{{run_id}}\",\"password\":\"P{{run_id}}\"}";

@@ -7,16 +7,6 @@ import java.util.concurrent.atomic.AtomicIntegerArray;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-/**
- * LlmClient xoay vòng (round-robin) qua N API do người dùng nhập.
- *
- * <p>Mỗi lần {@link #complete(LlmRequest)} được gọi, client chọn API kế tiếp theo thứ tự vòng tròn
- * (0 -&gt; 1 -&gt; ... -&gt; N-1 -&gt; 0 ...) để luân phiên gọi, tránh rate-limit khi chỉ dồn vào 1
- * key. Endpoint/model/key trong {@link LlmRequest} truyền vào sẽ bị thay bằng credentials của API
- * được chọn; system/user prompt, temperature, timeout... được giữ nguyên.
- *
- * <p>Thread-safe nhờ {@link AtomicInteger}.
- */
 public final class RotatingLlmClient implements LlmClient {
 
     private static final Logger LOGGER = LogManager.getLogger(RotatingLlmClient.class);
@@ -29,12 +19,10 @@ public final class RotatingLlmClient implements LlmClient {
     private volatile int lastUsedIndex = -1;
     private final LlmClient delegate;
 
-    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     public RotatingLlmClient(List<LlmApiConfig> configs) {
         this(configs, new OpenAiCompatibleClient());
     }
 
-    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     public RotatingLlmClient(List<LlmApiConfig> configs, LlmClient delegate) {
         if (configs == null || configs.isEmpty()) {
             throw new IllegalArgumentException("RotatingLlmClient cần ít nhất 1 API config.");
@@ -57,26 +45,22 @@ public final class RotatingLlmClient implements LlmClient {
         this.delegate = delegate == null ? new OpenAiCompatibleClient() : delegate;
     }
 
-    // Chức năng: Xử lý bước peekNext trong lớp RotatingLlmClient.
     /** API sẽ được dùng cho lần gọi kế tiếp (không tiến con trỏ). */
     public LlmApiConfig peekNext() {
         int idx = Math.floorMod(cursor.get(), configs.size());
         return configs.get(idx).copy();
     }
 
-    // Chức năng: Xử lý bước size trong lớp RotatingLlmClient.
     /** Chỉ số vòng hiện tại (để log/debug). */
     public int size() {
         return configs.size();
     }
 
-    // Chức năng: Trả về giá trị TotalCalls.
     /** Tổng số lần đã gọi qua client xoay vòng (gồm cả lần 1 sinh kịch bản + các lần verify). */
     public int getTotalCalls() {
         return totalCalls.get();
     }
 
-    // Chức năng: Trả về giá trị CallStats.
     /** Per-entry attempt/result counts, suitable for scan summary logging. */
     public List<String> getCallStats() {
         List<String> stats = new ArrayList<>();
@@ -100,12 +84,10 @@ public final class RotatingLlmClient implements LlmClient {
         return stats;
     }
 
-    // Chức năng: Đếm dữ liệu theo tiêu chí countAttemptsFor.
     private int countAttemptsFor(int index) {
         return attempts.get(index);
     }
 
-    // Chức năng: Trả về giá trị LastUsedIndex.
     /** Index 0-based của API vừa dùng gần nhất, -1 nếu chưa gọi lần nào. */
     public int getLastUsedIndex() {
         return lastUsedIndex;
@@ -121,21 +103,18 @@ public final class RotatingLlmClient implements LlmClient {
     private final AtomicIntegerArray attempts;
     private volatile Sleeper sleeper = Thread::sleep;
 
-    /** Random pause of 1-2s between consecutive LLM calls to stay under provider rate limits. */
     private volatile long minGapMillis = 5_000;
 
     private volatile long maxGapMillis = 10_000;
 
     private volatile long lastCallStart;
 
-    // Chức năng: Cập nhật giá trị Pacing.
     /** Sets the pacing range; {@code 0, 0} disables it (used by tests). */
     void setPacing(long minMillis, long maxMillis) {
         this.minGapMillis = minMillis;
         this.maxGapMillis = Math.max(minMillis, maxMillis);
     }
 
-    // Chức năng: Xử lý bước pace trong lớp RotatingLlmClient.
     private void pace() {
         if (maxGapMillis <= 0 || lastCallStart == 0) {
             return;
@@ -161,12 +140,10 @@ public final class RotatingLlmClient implements LlmClient {
         void sleep(long millis) throws InterruptedException;
     }
 
-    // Chức năng: Cập nhật giá trị Sleeper.
     void setSleeper(Sleeper sleeper) {
         this.sleeper = sleeper;
     }
 
-    // Chức năng: Tạo phản hồi LLM giả lập cho request nhận được.
     @Override
     public String complete(LlmRequest request) throws LlmException {
         int maxAttempts = configs.size() * ATTEMPTS_PER_API;
@@ -203,7 +180,6 @@ public final class RotatingLlmClient implements LlmClient {
         throw last != null ? last : new LlmException("LLM call not attempted");
     }
 
-    // Chức năng: Xử lý bước pickApi trong lớp RotatingLlmClient.
     /** Next API in round-robin order, preferring one that is not currently rate limited. */
     private int pickApi() {
         long now = System.currentTimeMillis();

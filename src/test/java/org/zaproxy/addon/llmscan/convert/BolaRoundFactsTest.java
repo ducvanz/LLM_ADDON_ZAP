@@ -74,7 +74,8 @@ class BolaRoundFactsTest {
         assertTrue(!focus.contains("scenario 1: GET /books/v1/{book_title}"), focus);
     }
 
-    // Chức năng: Kiểm tra hành vi được đặt tên bởi test libraryTargetsTheUserObjectNotThePublicCatalogue.
+    // Chức năng: Kiểm tra hành vi được đặt tên bởi test
+    // libraryTargetsTheUserObjectNotThePublicCatalogue.
     @Test
     void libraryTargetsTheUserObjectNotThePublicCatalogue() throws Exception {
         String focus =

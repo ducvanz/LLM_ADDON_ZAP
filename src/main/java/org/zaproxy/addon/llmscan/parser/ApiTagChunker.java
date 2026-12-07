@@ -56,7 +56,6 @@ public final class ApiTagChunker {
     private static final int MAX_AUTH_MEMO_CHARS = MAX_BATCH_MEMO_CHARS * 8 / 10;
     private static final int MAX_BATCH_FACTS_CHARS = MAX_BATCH_MEMO_CHARS - MAX_AUTH_MEMO_CHARS;
 
-    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     private ApiTagChunker() {}
 
     public static Map<String, String> chunk(String extractedApis) {

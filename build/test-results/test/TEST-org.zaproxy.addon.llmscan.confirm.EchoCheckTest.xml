@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="org.zaproxy.addon.llmscan.confirm.EchoCheckTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-12-06T17:05:56.383Z" hostname="DESKTOP-2SNJ73R" time="0.075">
+<testsuite name="org.zaproxy.addon.llmscan.confirm.EchoCheckTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-12-07T15:26:17.538Z" hostname="DESKTOP-2SNJ73R" time="0.061">
   <properties/>
   <testcase name="shouldNotConfirmWhenRecordIsNotFoundOrPropertyIsNotReturned()" classname="org.zaproxy.addon.llmscan.confirm.EchoCheckTest" time="0.012"/>
-  <testcase name="shouldConfirmWhenTheWrittenRecordInAListHoldsTheValue()" classname="org.zaproxy.addon.llmscan.confirm.EchoCheckTest" time="0.005"/>
-  <testcase name="shouldNotReportAnOverwriteWhenTheSecondWriteFailed()" classname="org.zaproxy.addon.llmscan.confirm.EchoCheckTest" time="0.003"/>
-  <testcase name="shouldConfirmFromTheWritesOwnResponseWhenThereIsNoLaterRead()" classname="org.zaproxy.addon.llmscan.confirm.EchoCheckTest" time="0.009"/>
+  <testcase name="shouldConfirmWhenTheWrittenRecordInAListHoldsTheValue()" classname="org.zaproxy.addon.llmscan.confirm.EchoCheckTest" time="0.004"/>
+  <testcase name="shouldNotReportAnOverwriteWhenTheSecondWriteFailed()" classname="org.zaproxy.addon.llmscan.confirm.EchoCheckTest" time="0.002"/>
+  <testcase name="shouldConfirmFromTheWritesOwnResponseWhenThereIsNoLaterRead()" classname="org.zaproxy.addon.llmscan.confirm.EchoCheckTest" time="0.008"/>
   <testcase name="shouldFindPropertyInsideListResponseAndCaseInsensitively()" classname="org.zaproxy.addon.llmscan.confirm.EchoCheckTest" time="0.002"/>
   <testcase name="shouldNotReportAnOverwriteWhenTheSecondWriteUsesADifferentId()" classname="org.zaproxy.addon.llmscan.confirm.EchoCheckTest" time="0.002"/>
-  <testcase name="shouldIgnoreValueAlreadyInUrlAndTrivialDefaults()" classname="org.zaproxy.addon.llmscan.confirm.EchoCheckTest" time="0.003"/>
-  <testcase name="shouldNotConfirmFromAnotherRecordInAListThatAlreadyHoldsTheValue()" classname="org.zaproxy.addon.llmscan.confirm.EchoCheckTest" time="0.004"/>
+  <testcase name="shouldIgnoreValueAlreadyInUrlAndTrivialDefaults()" classname="org.zaproxy.addon.llmscan.confirm.EchoCheckTest" time="0.002"/>
+  <testcase name="shouldNotConfirmFromAnotherRecordInAListThatAlreadyHoldsTheValue()" classname="org.zaproxy.addon.llmscan.confirm.EchoCheckTest" time="0.002"/>
   <testcase name="shouldDetectASecondWriteSilentlyOverwritingTheFirstByReusingItsId()" classname="org.zaproxy.addon.llmscan.confirm.EchoCheckTest" time="0.004"/>
-  <testcase name="shouldTreatIntegerAndFloatEchoAsEqual()" classname="org.zaproxy.addon.llmscan.confirm.EchoCheckTest" time="0.007"/>
-  <testcase name="shouldExposeEchoDetectionForGenericCorroboration()" classname="org.zaproxy.addon.llmscan.confirm.EchoCheckTest" time="0.005"/>
-  <testcase name="shouldNotConfirmWhenWriteFailedEvenIfReadReturnsOldRecord()" classname="org.zaproxy.addon.llmscan.confirm.EchoCheckTest" time="0.003"/>
-  <testcase name="shouldConfirmClientChosenIdEvenWhenOtherInjectedFieldIsNotEchoed()" classname="org.zaproxy.addon.llmscan.confirm.EchoCheckTest" time="0.004"/>
+  <testcase name="shouldTreatIntegerAndFloatEchoAsEqual()" classname="org.zaproxy.addon.llmscan.confirm.EchoCheckTest" time="0.005"/>
+  <testcase name="shouldExposeEchoDetectionForGenericCorroboration()" classname="org.zaproxy.addon.llmscan.confirm.EchoCheckTest" time="0.003"/>
+  <testcase name="shouldNotConfirmWhenWriteFailedEvenIfReadReturnsOldRecord()" classname="org.zaproxy.addon.llmscan.confirm.EchoCheckTest" time="0.002"/>
+  <testcase name="shouldConfirmClientChosenIdEvenWhenOtherInjectedFieldIsNotEchoed()" classname="org.zaproxy.addon.llmscan.confirm.EchoCheckTest" time="0.003"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

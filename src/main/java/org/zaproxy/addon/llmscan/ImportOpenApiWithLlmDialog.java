@@ -54,11 +54,6 @@ import org.zaproxy.addon.llmscan.parser.model.ImportResult;
 import org.zaproxy.addon.llmscan.parser.model.RequestSequence;
 import org.zaproxy.zap.view.StandardFieldsDialog;
 
-/**
- * Import dialog: user picks an OpenAPI file, enters a target URL, and selects a vulnerability type.
- * The system and user prompts are hardcoded per vulnerability type - no custom prompt editing is
- * exposed.
- */
 public class ImportOpenApiWithLlmDialog extends StandardFieldsDialog {
 
     private static final long serialVersionUID = 1L;
@@ -67,17 +62,14 @@ public class ImportOpenApiWithLlmDialog extends StandardFieldsDialog {
     private static final String FIELD_TARGET_URL = "llmscan.dialog.targetUrl.label";
     private static final String FIELD_VULNERABILITY = "llmscan.dialog.vulnerability.label";
 
-    // Chức năng: Trả về lựa chọn xác thực không dùng thông tin đăng nhập.
     private static String authModeNone() {
         return Constant.messages.getString("llmscan.dialog.auth.mode.none");
     }
 
-    // Chức năng: Trả về lựa chọn xác thực bằng header.
     private static String authModeHeader() {
         return Constant.messages.getString("llmscan.dialog.auth.mode.header");
     }
 
-    // Chức năng: Trả về lựa chọn xác thực bằng login curl.
     private static String authModeLogin() {
         return Constant.messages.getString("llmscan.dialog.auth.mode.login");
     }
@@ -95,7 +87,6 @@ public class ImportOpenApiWithLlmDialog extends StandardFieldsDialog {
     private JTextArea authLoginCurlArea;
     private JTextArea authSampleArea;
 
-    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     public ImportOpenApiWithLlmDialog(LlmScanParam param) {
         super(
                 View.getSingleton().getMainFrame(),
@@ -106,7 +97,7 @@ public class ImportOpenApiWithLlmDialog extends StandardFieldsDialog {
         init();
     }
 
-    // Chức năng: Khởi tạo giao diện và thành phần tích hợp của addon.
+    // Chức năng: Thực hiện bước init trong lớp ImportOpenApiWithLlmDialog.
     private void init() {
         removeAllFields();
         addFileSelectField(FIELD_FILE, null, JFileChooser.FILES_ONLY, null);
@@ -162,7 +153,6 @@ public class ImportOpenApiWithLlmDialog extends StandardFieldsDialog {
         return panel;
     }
 
-    // Chức năng: Tạo thành phần giao diện ghép nhãn với vùng nhập liệu.
     private static javax.swing.JComponent labelled(JTextArea area, String labelKey) {
         area.setLineWrap(true);
         area.setWrapStyleWord(false);
@@ -276,7 +266,8 @@ public class ImportOpenApiWithLlmDialog extends StandardFieldsDialog {
         SwingWorker<ImportResult, Void> worker =
                 new SwingWorker<>() {
 
-                    // Chức năng: Chạy tác vụ scan nền để không khóa giao diện Swing.
+                    // Chức năng: Thực hiện bước doInBackground trong lớp
+                    // ImportOpenApiWithLlmDialog.
                     @Override
                     protected ImportResult doInBackground() throws Exception {
                         ImportResult combined = new ImportResult();
@@ -778,7 +769,7 @@ public class ImportOpenApiWithLlmDialog extends StandardFieldsDialog {
                         return combined;
                     }
 
-                    // Chức năng: Nhận kết quả tác vụ nền và cập nhật giao diện sau khi hoàn tất.
+                    // Chức năng: Thực hiện bước done trong lớp ImportOpenApiWithLlmDialog.
                     @Override
                     protected void done() {
                         try {
@@ -867,7 +858,7 @@ public class ImportOpenApiWithLlmDialog extends StandardFieldsDialog {
         worker.execute();
     }
 
-    // Chức năng: Thu nhỏ monitor theo yêu cầu người dùng.
+    // Chức năng: Thực hiện bước minimize trong lớp ImportOpenApiWithLlmDialog.
     /**
      * Hides the dialog and makes it non-modal so ZAP stays usable while the scan runs; the Import
      * menu item brings it back.
@@ -904,13 +895,13 @@ public class ImportOpenApiWithLlmDialog extends StandardFieldsDialog {
         pauseButton.setText(Constant.messages.getString("llmscan.dialog.pause"));
     }
 
-    // Chức năng: Kết thúc UI trạng thái scan và bật lại các điều khiển.
+    // Chức năng: Thực hiện bước finishScan trong lớp ImportOpenApiWithLlmDialog.
     private void finishScan() {
         scanActive = false;
         setScanControlsActive(false);
     }
 
-    // Chức năng: Ghi thông tin ra kênh log hoặc giao diện.
+    // Chức năng: Thực hiện bước output trong lớp ImportOpenApiWithLlmDialog.
     private static void output(String message) {
         try {
             if (View.getSingleton() != null && View.getSingleton().getOutputPanel() != null) {
@@ -921,7 +912,7 @@ public class ImportOpenApiWithLlmDialog extends StandardFieldsDialog {
         }
     }
 
-    // Chức năng: Đọc số lượt gọi LLM đã thực hiện.
+    // Chức năng: Thực hiện bước llmCallCount trong lớp ImportOpenApiWithLlmDialog.
     private static int llmCallCount(LlmClient client) {
         try {
             if (client instanceof org.zaproxy.addon.llmscan.llm.RotatingLlmClient rotating) {

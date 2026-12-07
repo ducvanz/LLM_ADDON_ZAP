@@ -77,7 +77,8 @@ class MassAssignmentPlannerTest {
             ]
             """;
 
-    // Chức năng: Kiểm tra điều kiện shouldInjectUndocumentedAdminFlagIntoSignUpAndReadItBackAsTheNewUser.
+    // Chức năng: Kiểm tra điều kiện
+    // shouldInjectUndocumentedAdminFlagIntoSignUpAndReadItBackAsTheNewUser.
     @Test
     void shouldInjectUndocumentedAdminFlagIntoSignUpAndReadItBackAsTheNewUser() {
         List<RequestSequence> plan =
@@ -174,7 +175,8 @@ class MassAssignmentPlannerTest {
         assertThat(MassAssignmentPlanner.priority("isVerified", "string")).isEqualTo(1);
     }
 
-    // Chức năng: Kiểm tra điều kiện shouldSpreadBudgetAcrossManyResourcesInsteadOfExhaustingItOnTheFirstOne.
+    // Chức năng: Kiểm tra điều kiện
+    // shouldSpreadBudgetAcrossManyResourcesInsteadOfExhaustingItOnTheFirstOne.
     @Test
     void shouldSpreadBudgetAcrossManyResourcesInsteadOfExhaustingItOnTheFirstOne() {
         // 30 independent resources, each with a GET (array response exposing "role") and a POST
@@ -338,7 +340,8 @@ class MassAssignmentPlannerTest {
         }
     }
 
-    // Chức năng: Kiểm tra điều kiện shouldGenerateAnIdCollisionProbeWhenTheWriteAcceptsAClientChosenId.
+    // Chức năng: Kiểm tra điều kiện
+    // shouldGenerateAnIdCollisionProbeWhenTheWriteAcceptsAClientChosenId.
     @Test
     void shouldGenerateAnIdCollisionProbeWhenTheWriteAcceptsAClientChosenId() {
         String apis =
@@ -367,7 +370,8 @@ class MassAssignmentPlannerTest {
                                 .replaceAll(".*\"id\":(\"[^\"]+\").*", "$1"));
     }
 
-    // Chức năng: Kiểm tra điều kiện shouldNotGenerateAnIdCollisionProbeWithoutAClientSettableIdOrAMarkerField.
+    // Chức năng: Kiểm tra điều kiện
+    // shouldNotGenerateAnIdCollisionProbeWithoutAClientSettableIdOrAMarkerField.
     @Test
     void shouldNotGenerateAnIdCollisionProbeWithoutAClientSettableIdOrAMarkerField() {
         String noId =
@@ -383,7 +387,8 @@ class MassAssignmentPlannerTest {
                 .noneMatch(s -> s.getName().startsWith("det-idcollision-"));
     }
 
-    // Chức năng: Kiểm tra điều kiện shouldPreferARecordOwnershipIdentityFieldOverAPlainForeignKeyReference.
+    // Chức năng: Kiểm tra điều kiện
+    // shouldPreferARecordOwnershipIdentityFieldOverAPlainForeignKeyReference.
     @Test
     void shouldPreferARecordOwnershipIdentityFieldOverAPlainForeignKeyReference() {
         // Both "user_id" (who performed this action) and "model_id" (which other resource this

@@ -19,16 +19,7 @@
  */
 package org.zaproxy.addon.llmscan.llm;
 
-/**
- * Minimal, provider-agnostic contract for talking to an LLM.
- *
- * <p>Implementations must only throw {@link LlmException} for transport/auth/protocol failures. A
- * "weird" or refusal-style answer from the model is still a successful call from this interface's
- * point of view - it is the caller's job (the parser) to decide whether the text received is
- * usable.
- */
 public interface LlmClient {
 
-    // Chức năng: Gửi yêu cầu tới LLM và trả về nội dung phản hồi dạng văn bản.
     String complete(LlmRequest request) throws LlmException;
 }
