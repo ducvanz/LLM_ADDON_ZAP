@@ -279,9 +279,7 @@ public class ImportOpenApiWithLlmDialog extends StandardFieldsDialog {
                         String extractedApis = extractor.extract(specContent);
                         java.util.Map<String, String> tagChunks =
                                 ApiTagChunker.batch(extractedApis);
-                        String authApiMemo =
-                                ApiTagChunker.describeAuthApis(
-                                        extractedApis, vulnType == VulnerabilityType.BOLA);
+                        String authApiMemo = ApiTagChunker.describeAuthApis(extractedApis, true);
                         output(
                                 "[llmscan] Full OpenAPI operations="
                                         + new com.fasterxml.jackson.databind.ObjectMapper()

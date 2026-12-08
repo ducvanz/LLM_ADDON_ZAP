@@ -1,3 +1,22 @@
+/*
+ * Zed Attack Proxy (ZAP) and its related class files.
+ *
+ * ZAP is an HTTP/HTTPS proxy for assessing web application security.
+ *
+ * Copyright 2026 The ZAP Development Team
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package org.zaproxy.addon.llmscan.convert;
 
 import java.nio.charset.StandardCharsets;
@@ -307,6 +326,15 @@ public final class HistoryImporter {
         int step = 0;
         for (HttpRequestSpec spec : sequence.getRequests()) {
             if (control != null && !control.awaitIfRunning()) break;
+            if (authGuard.verificationBlocked()) {
+                output(
+                        "[llmscan] Scenario "
+                                + sequence.getName()
+                                + " stopped before sending step "
+                                + (step + 1)
+                                + " because its own login did not establish credentials.");
+                break;
+            }
             step++;
             boolean loginStep = false;
             completeRegistrationBody(sequence, spec, knowledge, confirmations);
@@ -1254,6 +1282,16 @@ public final class HistoryImporter {
             Set<String> seededCredentials) {
         List<String> missing =
                 spec.getExtract().keySet().stream().filter(a -> !cache.containsKey(a)).toList();
+        Map<String, String> extractedCredentials = new LinkedHashMap<>();
+        spec.getExtract().keySet().stream()
+                .filter(a -> ScenarioAuthGuard.credentialAliases(List.of(a)).size() > 0)
+                .forEach(
+                        alias -> {
+                            String value = cache.get(alias);
+                            if (value != null && !value.isBlank()) {
+                                extractedCredentials.put(alias, value);
+                            }
+                        });
         Map<String, String> newCookies = new LinkedHashMap<>();
         cache.getCapturedCookies()
                 .forEach(
@@ -1262,7 +1300,7 @@ public final class HistoryImporter {
                                 newCookies.put(name, value);
                             }
                         });
-        String failure = authGuard.recordLogin(status, missing, newCookies);
+        String failure = authGuard.recordLogin(status, missing, newCookies, extractedCredentials);
         if (failure != null) {
             // The scenario no longer has a valid identity: an explicit {{auth_token}} (the seeded
             // session) must not stand in for the failed login either.
@@ -1475,8 +1513,8 @@ public final class HistoryImporter {
             HttpRequestSpec spec, int status, Map<String, String> headers, String responseBody) {
         String requestBody = redactJson(spec.getBody());
         String response = redactJson(responseBody);
-        if (requestBody.length() > 1200) requestBody = requestBody.substring(0, 1200) + "…";
-        if (response.length() > 3000) response = response.substring(0, 3000) + "…";
+        if (requestBody.length() > 6000) requestBody = requestBody.substring(0, 6000) + "…";
+        if (response.length() > 6000) response = response.substring(0, 6000) + "…";
         String contentType = headers.getOrDefault("content-type", "");
         Map<String, String> safeRequestHeaders = new LinkedHashMap<>();
         spec.getHeaders()

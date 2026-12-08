@@ -1,3 +1,22 @@
+/*
+ * Zed Attack Proxy (ZAP) and its related class files.
+ *
+ * ZAP is an HTTP/HTTPS proxy for assessing web application security.
+ *
+ * Copyright 2026 The ZAP Development Team
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package org.zaproxy.addon.llmscan.convert;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -15,7 +34,6 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.zaproxy.addon.llmscan.parser.model.HttpRequestSpec;
 import org.zaproxy.addon.llmscan.parser.model.RequestSequence;
-
 
 public final class ScenarioAuthGuard {
 
@@ -41,6 +59,7 @@ public final class ScenarioAuthGuard {
     private boolean ownLoginAttempted;
     private boolean ownLoginFailed;
     private String ownCookie;
+    private String ownBearerToken;
     private String ownId;
     private final List<String> sentBodies = new ArrayList<>();
     private final List<String> failures = new ArrayList<>();
@@ -142,6 +161,9 @@ public final class ScenarioAuthGuard {
         if (!ownLoginFailed && ownCookie != null) {
             headers.put("Cookie", ownCookie);
         }
+        if (!ownLoginFailed && ownBearerToken != null) {
+            headers.put("Authorization", "Bearer " + ownBearerToken);
+        }
         return headers;
     }
 
@@ -213,6 +235,14 @@ public final class ScenarioAuthGuard {
      */
     public String recordLogin(
             int status, Collection<String> missingAliases, Map<String, String> newCookies) {
+        return recordLogin(status, missingAliases, newCookies, Map.of());
+    }
+
+    public String recordLogin(
+            int status,
+            Collection<String> missingAliases,
+            Map<String, String> newCookies,
+            Map<String, String> extractedCredentials) {
         ownLoginAttempted = true;
         boolean ok2xx = status >= 200 && status < 300;
         boolean gotCookies = newCookies != null && !newCookies.isEmpty();
@@ -226,6 +256,17 @@ public final class ScenarioAuthGuard {
                             cookie.append(name).append('=').append(value);
                         });
                 ownCookie = cookie.toString();
+            }
+            if (extractedCredentials != null) {
+                extractedCredentials.forEach(
+                        (alias, value) -> {
+                            if (alias != null
+                                    && TOKEN_NAME.matcher(alias).matches()
+                                    && value != null
+                                    && !value.isBlank()) {
+                                ownBearerToken = value.trim();
+                            }
+                        });
             }
             return null;
         }

@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="org.zaproxy.addon.llmscan.parser.HttpRequestSpecTest" tests="21" skipped="0" failures="0" errors="0" timestamp="2026-12-07T15:26:18.529Z" hostname="DESKTOP-2SNJ73R" time="0.069">
+<testsuite name="org.zaproxy.addon.llmscan.parser.HttpRequestSpecTest" tests="21" skipped="0" failures="0" errors="0" timestamp="2026-12-08T10:03:41.174Z" hostname="DESKTOP-2SNJ73R" time="0.11">
   <properties/>
-  <testcase name="shouldDetectMatchCriteriaForBody()" classname="org.zaproxy.addon.llmscan.parser.HttpRequestSpecTest" time="0.002"/>
+  <testcase name="shouldDetectMatchCriteriaForBody()" classname="org.zaproxy.addon.llmscan.parser.HttpRequestSpecTest" time="0.003"/>
   <testcase name="shouldNotHaveMatchCriteriaByDefault()" classname="org.zaproxy.addon.llmscan.parser.HttpRequestSpecTest" time="0.004"/>
-  <testcase name="shouldResolveMixedPlaceholders()" classname="org.zaproxy.addon.llmscan.parser.HttpRequestSpecTest" time="0.003"/>
-  <testcase name="shouldValidateValidUrlWithoutPlaceholder()" classname="org.zaproxy.addon.llmscan.parser.HttpRequestSpecTest" time="0.002"/>
-  <testcase name="shouldHaveEmptyUnresolvedWhenAllResolved()" classname="org.zaproxy.addon.llmscan.parser.HttpRequestSpecTest" time="0.002"/>
-  <testcase name="shouldValidateUrlWithPlaceholderAtStart()" classname="org.zaproxy.addon.llmscan.parser.HttpRequestSpecTest" time="0.003"/>
-  <testcase name="shouldLeaveUnresolvedPlaceholders()" classname="org.zaproxy.addon.llmscan.parser.HttpRequestSpecTest" time="0.003"/>
-  <testcase name="shouldResolvePlaceholdersInUrl()" classname="org.zaproxy.addon.llmscan.parser.HttpRequestSpecTest" time="0.002"/>
-  <testcase name="shouldValidateUrlWithPlaceholder()" classname="org.zaproxy.addon.llmscan.parser.HttpRequestSpecTest" time="0.002"/>
-  <testcase name="shouldRejectUrlWithoutSchemeEvenWithPlaceholder()" classname="org.zaproxy.addon.llmscan.parser.HttpRequestSpecTest" time="0.002"/>
-  <testcase name="shouldHandleNullValues()" classname="org.zaproxy.addon.llmscan.parser.HttpRequestSpecTest" time="0.002"/>
+  <testcase name="shouldResolveMixedPlaceholders()" classname="org.zaproxy.addon.llmscan.parser.HttpRequestSpecTest" time="0.004"/>
+  <testcase name="shouldValidateValidUrlWithoutPlaceholder()" classname="org.zaproxy.addon.llmscan.parser.HttpRequestSpecTest" time="0.004"/>
+  <testcase name="shouldHaveEmptyUnresolvedWhenAllResolved()" classname="org.zaproxy.addon.llmscan.parser.HttpRequestSpecTest" time="0.005"/>
+  <testcase name="shouldValidateUrlWithPlaceholderAtStart()" classname="org.zaproxy.addon.llmscan.parser.HttpRequestSpecTest" time="0.004"/>
+  <testcase name="shouldLeaveUnresolvedPlaceholders()" classname="org.zaproxy.addon.llmscan.parser.HttpRequestSpecTest" time="0.004"/>
+  <testcase name="shouldResolvePlaceholdersInUrl()" classname="org.zaproxy.addon.llmscan.parser.HttpRequestSpecTest" time="0.006"/>
+  <testcase name="shouldValidateUrlWithPlaceholder()" classname="org.zaproxy.addon.llmscan.parser.HttpRequestSpecTest" time="0.004"/>
+  <testcase name="shouldRejectUrlWithoutSchemeEvenWithPlaceholder()" classname="org.zaproxy.addon.llmscan.parser.HttpRequestSpecTest" time="0.003"/>
+  <testcase name="shouldHandleNullValues()" classname="org.zaproxy.addon.llmscan.parser.HttpRequestSpecTest" time="0.003"/>
   <testcase name="shouldResolvePlaceholdersInHeaders()" classname="org.zaproxy.addon.llmscan.parser.HttpRequestSpecTest" time="0.003"/>
   <testcase name="shouldHandleEmptyValues()" classname="org.zaproxy.addon.llmscan.parser.HttpRequestSpecTest" time="0.003"/>
-  <testcase name="shouldReportUnresolvedPlaceholders()" classname="org.zaproxy.addon.llmscan.parser.HttpRequestSpecTest" time="0.004"/>
-  <testcase name="shouldValidateUrlWithMultiplePlaceholders()" classname="org.zaproxy.addon.llmscan.parser.HttpRequestSpecTest" time="0.002"/>
-  <testcase name="shouldRejectInvalidUrl()" classname="org.zaproxy.addon.llmscan.parser.HttpRequestSpecTest" time="0.003"/>
-  <testcase name="shouldRejectEmptyUrl()" classname="org.zaproxy.addon.llmscan.parser.HttpRequestSpecTest" time="0.003"/>
-  <testcase name="shouldRejectInvalidUrlEvenWithPlaceholder()" classname="org.zaproxy.addon.llmscan.parser.HttpRequestSpecTest" time="0.003"/>
-  <testcase name="shouldDetectMatchCriteriaForHeaders()" classname="org.zaproxy.addon.llmscan.parser.HttpRequestSpecTest" time="0.003"/>
-  <testcase name="shouldResolvePlaceholdersInBody()" classname="org.zaproxy.addon.llmscan.parser.HttpRequestSpecTest" time="0.003"/>
-  <testcase name="shouldDetectMatchCriteriaForStatus()" classname="org.zaproxy.addon.llmscan.parser.HttpRequestSpecTest" time="0.003"/>
+  <testcase name="shouldReportUnresolvedPlaceholders()" classname="org.zaproxy.addon.llmscan.parser.HttpRequestSpecTest" time="0.006"/>
+  <testcase name="shouldValidateUrlWithMultiplePlaceholders()" classname="org.zaproxy.addon.llmscan.parser.HttpRequestSpecTest" time="0.004"/>
+  <testcase name="shouldRejectInvalidUrl()" classname="org.zaproxy.addon.llmscan.parser.HttpRequestSpecTest" time="0.002"/>
+  <testcase name="shouldRejectEmptyUrl()" classname="org.zaproxy.addon.llmscan.parser.HttpRequestSpecTest" time="0.007"/>
+  <testcase name="shouldRejectInvalidUrlEvenWithPlaceholder()" classname="org.zaproxy.addon.llmscan.parser.HttpRequestSpecTest" time="0.004"/>
+  <testcase name="shouldDetectMatchCriteriaForHeaders()" classname="org.zaproxy.addon.llmscan.parser.HttpRequestSpecTest" time="0.004"/>
+  <testcase name="shouldResolvePlaceholdersInBody()" classname="org.zaproxy.addon.llmscan.parser.HttpRequestSpecTest" time="0.006"/>
+  <testcase name="shouldDetectMatchCriteriaForStatus()" classname="org.zaproxy.addon.llmscan.parser.HttpRequestSpecTest" time="0.002"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

@@ -31,6 +31,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.zaproxy.addon.llmscan.parser.TokenLocator;
 import org.zaproxy.addon.llmscan.parser.model.HttpRequestSpec;
 import org.zaproxy.addon.llmscan.parser.model.RequestSequence;
 
@@ -295,6 +296,24 @@ public final class RequestCache {
                     String cacheKey = entry.getKey();
                     String jsonPath = entry.getValue();
                     JsonNode resolved = resolveJsonPath(root, jsonPath);
+                    // Models sometimes use a plausible but incorrect token field name (for
+                    // example "token" instead of VAmPI's documented "auth_token"). When the
+                    // requested alias and path are both credential-like, recover only a token
+                    // field identified by its response key/JWT shape; never substitute an
+                    // unrelated response value.
+                    if ((resolved == null || resolved.isMissingNode() || !isScalar(resolved))
+                            && ScenarioAuthGuard.credentialAliases(List.of(cacheKey)).size() > 0
+                            && ScenarioAuthGuard.credentialAliases(List.of(jsonPath)).size() > 0) {
+                        String discoveredPath = TokenLocator.locate(responseBody);
+                        resolved = resolveJsonPath(root, discoveredPath);
+                        if (isScalar(resolved)) {
+                            LOGGER.info(
+                                    "Recovered credential alias '{}' from response token path '{}' (declared path '{}')",
+                                    cacheKey,
+                                    discoveredPath,
+                                    jsonPath);
+                        }
+                    }
                     if (resolved != null
                             && !resolved.isMissingNode()
                             && (resolved.isTextual()

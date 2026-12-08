@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="org.zaproxy.addon.llmscan.llm.RotatingLlmClientRetryTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-07T15:26:18.167Z" hostname="DESKTOP-2SNJ73R" time="0.039">
+<testsuite name="org.zaproxy.addon.llmscan.llm.RotatingLlmClientRetryTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-08T10:03:40.742Z" hostname="DESKTOP-2SNJ73R" time="0.045">
   <properties/>
-  <testcase name="shouldPauseFiveToTenSecondsBetweenCalls()" classname="org.zaproxy.addon.llmscan.llm.RotatingLlmClientRetryTest" time="0.009"/>
-  <testcase name="shouldFailOverToOtherApiOnRateLimit()" classname="org.zaproxy.addon.llmscan.llm.RotatingLlmClientRetryTest" time="0.012"/>
+  <testcase name="shouldPauseFiveToTenSecondsBetweenCalls()" classname="org.zaproxy.addon.llmscan.llm.RotatingLlmClientRetryTest" time="0.012"/>
+  <testcase name="shouldFailOverToOtherApiOnRateLimit()" classname="org.zaproxy.addon.llmscan.llm.RotatingLlmClientRetryTest" time="0.014"/>
   <testcase name="shouldWaitForServerHintWhenAllApisAreLimited()" classname="org.zaproxy.addon.llmscan.llm.RotatingLlmClientRetryTest" time="0.004"/>
-  <testcase name="shouldParseRetryHints()" classname="org.zaproxy.addon.llmscan.llm.RotatingLlmClientRetryTest" time="0.006"/>
+  <testcase name="shouldParseRetryHints()" classname="org.zaproxy.addon.llmscan.llm.RotatingLlmClientRetryTest" time="0.009"/>
   <testcase name="shouldNotRetryAuthErrorsAndShouldFailFastOnLongQuotaWaits()" classname="org.zaproxy.addon.llmscan.llm.RotatingLlmClientRetryTest" time="0.005"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>

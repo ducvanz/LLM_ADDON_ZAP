@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="org.zaproxy.addon.llmscan.parser.ApiHintsTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-07T15:26:18.215Z" hostname="DESKTOP-2SNJ73R" time="0.015">
+<testsuite name="org.zaproxy.addon.llmscan.parser.ApiHintsTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-08T10:03:40.798Z" hostname="DESKTOP-2SNJ73R" time="0.016">
   <properties/>
-  <testcase name="shouldDetectLoginEndpointAndEmptyCreateResponses()" classname="org.zaproxy.addon.llmscan.parser.ApiHintsTest" time="0.005"/>
-  <testcase name="tokenFieldWordingChangesOnlyWhenRequested()" classname="org.zaproxy.addon.llmscan.parser.ApiHintsTest" time="0.004"/>
-  <testcase name="shouldReturnEmptyForUnparseableInput()" classname="org.zaproxy.addon.llmscan.parser.ApiHintsTest" time="0.003"/>
+  <testcase name="shouldDetectLoginEndpointAndEmptyCreateResponses()" classname="org.zaproxy.addon.llmscan.parser.ApiHintsTest" time="0.004"/>
+  <testcase name="tokenFieldWordingChangesOnlyWhenRequested()" classname="org.zaproxy.addon.llmscan.parser.ApiHintsTest" time="0.006"/>
+  <testcase name="shouldReturnEmptyForUnparseableInput()" classname="org.zaproxy.addon.llmscan.parser.ApiHintsTest" time="0.005"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

@@ -1,29 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" tests="23" skipped="0" failures="0" errors="0" timestamp="2026-12-07T15:26:18.605Z" hostname="DESKTOP-2SNJ73R" time="0.158">
+<testsuite name="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" tests="23" skipped="0" failures="0" errors="0" timestamp="2026-12-08T10:03:41.293Z" hostname="DESKTOP-2SNJ73R" time="0.139">
   <properties/>
-  <testcase name="shouldTolerateCommentsTrailingCommasAndProse()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.006"/>
+  <testcase name="shouldTolerateCommentsTrailingCommasAndProse()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.007"/>
   <testcase name="shouldKeepBodyWhenBodyIsAJsonObject()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.007"/>
-  <testcase name="shouldParseRegisterAndLoginSequencesAndCacheTokenForLaterRequest()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.007"/>
+  <testcase name="shouldParseRegisterAndLoginSequencesAndCacheTokenForLaterRequest()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.009"/>
   <testcase name="shouldRejectRequestsWithoutAbsoluteUrl()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.005"/>
-  <testcase name="shouldAcceptAlternativeKeyNames()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.004"/>
+  <testcase name="shouldAcceptAlternativeKeyNames()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.006"/>
   <testcase name="shouldRecoverTruncatedJson()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.004"/>
-  <testcase name="shouldParseMatchStatusAndMatchHeaders()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.006"/>
-  <testcase name="shouldParseMatchField()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.009"/>
-  <testcase name="shouldAcceptBareArrayShape()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.005"/>
-  <testcase name="shouldCacheLoginTokenWhenLoginSucceeds()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.006"/>
-  <testcase name="shouldSkipThinkBlocksAndNormalizePlaceholders()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.008"/>
-  <testcase name="shouldIgnoreInvalidMatchStatus()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.005"/>
-  <testcase name="shouldResolveRelativeUrlAgainstBase()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.008"/>
-  <testcase name="shouldRejectUnsupportedScheme()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.006"/>
-  <testcase name="shouldHandleGarbageGracefully()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.006"/>
-  <testcase name="shouldParseStringMatchStatus()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.005"/>
-  <testcase name="shouldParseFencedJsonWithSequences()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.004"/>
-  <testcase name="shouldPopulateCacheFromExtractAndResolveSubsequentRequest()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.006"/>
-  <testcase name="shouldParseExtractField()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.004"/>
-  <testcase name="shouldNotDuplicateBasePath()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.004"/>
-  <testcase name="shouldParseSingleRequestObjectAndSplitMergedMethodUrl()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.005"/>
-  <testcase name="shouldDefaultMatchStatusAndHeadersWhenMissing()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.004"/>
-  <testcase name="shouldHandleMissingExtractField()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.005"/>
+  <testcase name="shouldParseMatchStatusAndMatchHeaders()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.005"/>
+  <testcase name="shouldParseMatchField()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.007"/>
+  <testcase name="shouldAcceptBareArrayShape()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.004"/>
+  <testcase name="shouldCacheLoginTokenWhenLoginSucceeds()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.007"/>
+  <testcase name="shouldSkipThinkBlocksAndNormalizePlaceholders()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.006"/>
+  <testcase name="shouldIgnoreInvalidMatchStatus()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.004"/>
+  <testcase name="shouldResolveRelativeUrlAgainstBase()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.004"/>
+  <testcase name="shouldRejectUnsupportedScheme()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.004"/>
+  <testcase name="shouldHandleGarbageGracefully()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.003"/>
+  <testcase name="shouldParseStringMatchStatus()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.006"/>
+  <testcase name="shouldParseFencedJsonWithSequences()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.003"/>
+  <testcase name="shouldPopulateCacheFromExtractAndResolveSubsequentRequest()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.004"/>
+  <testcase name="shouldParseExtractField()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.005"/>
+  <testcase name="shouldNotDuplicateBasePath()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.005"/>
+  <testcase name="shouldParseSingleRequestObjectAndSplitMergedMethodUrl()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.004"/>
+  <testcase name="shouldDefaultMatchStatusAndHeadersWhenMissing()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.003"/>
+  <testcase name="shouldHandleMissingExtractField()" classname="org.zaproxy.addon.llmscan.parser.LlmResponseParserTest" time="0.004"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

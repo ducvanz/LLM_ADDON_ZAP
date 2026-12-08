@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="org.zaproxy.addon.llmscan.NewLogicVerificationTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-07T15:25:47.631Z" hostname="DESKTOP-2SNJ73R" time="29.841">
+<testsuite name="org.zaproxy.addon.llmscan.NewLogicVerificationTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-08T10:03:16.662Z" hostname="DESKTOP-2SNJ73R" time="22.929">
   <properties/>
-  <testcase name="shouldRotateRoundRobin()" classname="org.zaproxy.addon.llmscan.NewLogicVerificationTest" time="29.571"/>
-  <testcase name="shouldParseNewMatchingObjectForm()" classname="org.zaproxy.addon.llmscan.NewLogicVerificationTest" time="0.249"/>
-  <testcase name="promptsMustDescribeMatchingStringAndSecondCall()" classname="org.zaproxy.addon.llmscan.NewLogicVerificationTest" time="0.01"/>
-  <testcase name="shouldParsePlainStringMatchingAndEmpty()" classname="org.zaproxy.addon.llmscan.NewLogicVerificationTest" time="0.003"/>
+  <testcase name="shouldRotateRoundRobin()" classname="org.zaproxy.addon.llmscan.NewLogicVerificationTest" time="22.621"/>
+  <testcase name="shouldParseNewMatchingObjectForm()" classname="org.zaproxy.addon.llmscan.NewLogicVerificationTest" time="0.281"/>
+  <testcase name="promptsMustDescribeMatchingStringAndSecondCall()" classname="org.zaproxy.addon.llmscan.NewLogicVerificationTest" time="0.013"/>
+  <testcase name="shouldParsePlainStringMatchingAndEmpty()" classname="org.zaproxy.addon.llmscan.NewLogicVerificationTest" time="0.004"/>
   <testcase name="shouldParseVerifierVerdictTrueOnly()" classname="org.zaproxy.addon.llmscan.NewLogicVerificationTest" time="0.005"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>

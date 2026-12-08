@@ -162,9 +162,7 @@ public class LlmScanApi extends ApiImplementor {
             OpenApiExtractor extractor = new OpenApiExtractor();
             String extractedApis = extractor.extract(specContent);
             java.util.Map<String, String> tagChunks = ApiTagChunker.batch(extractedApis);
-            String authApiMemo =
-                    ApiTagChunker.describeAuthApis(
-                            extractedApis, vulnType == VulnerabilityType.BOLA);
+            String authApiMemo = ApiTagChunker.describeAuthApis(extractedApis, true);
 
             java.util.List<org.zaproxy.addon.llmscan.llm.LlmApiConfig> apis =
                     extension.getParam().getUsableApiConfigs();
