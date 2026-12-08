@@ -4,11 +4,10 @@
 
 ## Thông tin khóa luận
 
-- **Tên đề tài/sản phẩm:** LLM Scan – add-on hỗ trợ quét API bằng LLM trên OWASP ZAP
+- **Tên đề tài/sản phẩm:** ỨNG DỤNG MÔ HÌNH NGÔN NGỮ LỚN NÂNG CAO KHẢ NĂNG PHÁT HIỆN CÁC LỖ HỔNG MASS ASSIGNMENT VÀ BOLA TRONG ZAP
 - **Tác giả:** Mai Đức Văn
 - **Mã sinh viên:** 23021746
 - **Nền tảng:** OWASP ZAP 2.17.0 trở lên theo cấu hình add-on hiện tại
-- **Trạng thái add-on:** Alpha
 
 ## 1. Chức năng chính
 
@@ -39,12 +38,14 @@ build/zapAddOn/bin/llmscan-alpha-0.0.1.zap
 ~~~
 
 Trong ZAP, chọn **File → Load Add-on File...**, chọn file .zap ở trên và làm theo hướng dẫn để cài đặt. Nếu ZAP yêu cầu dependency, cài các add-on được yêu cầu (hiện cấu hình khai báo commonlib và reports). Khởi động lại ZAP nếu được yêu cầu.
+<img width="1916" height="1029" alt="image" src="https://github.com/user-attachments/assets/ebc3dd20-627d-493c-9ff5-20a5c8675c8c" />
+
 
 Nếu file không có hoặc muốn lấy bản mới nhất từ mã nguồn, dùng Cách 2 để build lại.
 
 ### Cách 2 – Tải zap-extensions và build add-on
 
-Mã nguồn add-on nằm trong repo chính thức [zaproxy/zap-extensions trên GitHub](https://github.com/zaproxy/zap-extensions). Repo này chứa nhiều add-on của ZAP; thư mục của dự án là addOns/llmscan.
+Mã nguồn add-on hiện chỉ nằm trong repo này, không có trong repo chính thức [zaproxy/zap-extensions trên GitHub](https://github.com/zaproxy/zap-extensions).
 
 Yêu cầu build:
 
@@ -52,32 +53,29 @@ Yêu cầu build:
 - JDK 17
 - Kết nối mạng trong lần đầu Gradle tải các dependency
 
-Trên Windows, mở PowerShell hoặc Command Prompt tại thư mục làm việc, rồi chạy:
+LLMscan addon sử dụng nền tảng và cách xây dựng addon của ZAP, để build được cần tải [zaproxy/zap-extensions trên GitHub](https://github.com/zaproxy/zap-extensions). Sau đó tải thư mục hiện tại vào **zapAddOn\zap-extensions\addOns**.
+
+Trên Windows, mở PowerShell hoặc Command Prompt tại thư mục cha (zap-extension), rồi chạy:
 
 ~~~powershell
-git clone https://github.com/zaproxy/zap-extensions.git
-cd zap-extensions
-.\gradlew.bat :addOns:llmscan:build
+gradlew.bat :addOns:llmscan:build
 ~~~
 
-Nếu đã tải repo, chỉ cần mở terminal tại thư mục gốc zap-extensions và chạy lệnh Gradle cuối cùng. Không chạy lệnh từ bên trong addOns/llmscan, vì Gradle wrapper và cấu hình multi-project nằm ở thư mục gốc.
-
-Sau khi build thành công, lấy file .zap tại:
+Sau khi build thành công, zap-extensions sẽ tự tạo thư mục mới - **build* có chứa file sau khi build, lấy file .zap tại:
 
 ~~~text
 addOns/llmscan/build/zapAddOn/bin/llmscan-alpha-0.0.1.zap
 ~~~
 
-Mở ZAP và cài file này bằng **File → Load Add-on File...**. Cấu hình phiên bản trong llmscan.gradle.kts có thể thay đổi; nếu tên file khác, tìm file *.zap trong addOns/llmscan/build/zapAddOn/bin/.
-
 Tham khảo hướng dẫn build chính thức của ZAP: [Quick Start Guide to Building ZAP](https://www.zaproxy.org/docs/developer/quick-start-build/).
 
 ## 3. Cấu hình API LLM
+<img width="1919" height="1023" alt="image" src="https://github.com/user-attachments/assets/ef123ee8-6a3d-4af5-806a-42e3464866c3" />
 
 Sau khi cài add-on:
 
 1. Mở **Tools → Options → LLM Scan** trong ZAP.
-2. Thêm ít nhất một cấu hình LLM gồm:
+2. Thêm ít nhất một cấu hình LLM gồm (như hình minh hoạ):
    - **API endpoint:** endpoint chat completions tương thích OpenAI, thường kết thúc bằng /chat/completions.
    - **Model:** tên model mà endpoint hỗ trợ.
    - **API key:** key được dịch vụ LLM cấp.
@@ -85,9 +83,10 @@ Sau khi cài add-on:
 4. Đặt thời gian chờ request phù hợp với dịch vụ và model.
 5. Lưu cấu hình.
 
-Không ghi API key vào README hoặc commit key lên Git. Cấu hình endpoint/model/key cụ thể phụ thuộc nhà cung cấp LLM đang sử dụng.
 
 ## 4. Chạy một lượt quét
+
+<img width="1917" height="1030" alt="image" src="https://github.com/user-attachments/assets/c75d8ba2-9799-4df1-a3a6-a699308597e0" />
 
 1. Đảm bảo ZAP đã cài add-on và đã cấu hình ít nhất một LLM API hợp lệ.
 2. Trong ZAP, chọn **Import → Import OpenAPI with LLM Security Scan...**.
@@ -102,12 +101,6 @@ Không ghi API key vào README hoặc commit key lên Git. Cấu hình endpoint/
    - **None:** dùng khi endpoint có thể truy cập không cần xác thực.
 7. Bắt đầu scan. Theo dõi tiến trình trong Output/monitor; có thể dùng các nút điều khiển của dialog nếu cần tạm dừng hoặc dừng.
 8. Xem request/response trong **History** hoặc **Sites Tree** và xem các phát hiện đã được xác nhận trong tab **Alerts**.
-
-Nên thử trước với môi trường kiểm thử và dữ liệu có thể khôi phục. LLM Scan gửi request thực đến target; một số request có thể tạo hoặc sửa tài khoản và dữ liệu.
-
-## 5. Gọi qua ZAP API
-
-Add-on cũng đăng ký API action llmscan.importFile, cho phép automation/script gọi chức năng import và scan. Các tham số bắt buộc là đường dẫn file OpenAPI (file) và targetUrl; có thể truyền vulnerability, authHeaders, loginCurl và loginSample. Xem danh sách endpoint API của ZAP sau khi add-on được cài để lấy URL gọi và định dạng tham số chính xác.
 
 ## 6. Cấu trúc dự án
 
@@ -137,5 +130,4 @@ Mã sinh viên: **23021746**
 
 - [Mã nguồn zap-extensions](https://github.com/zaproxy/zap-extensions)
 - [Hướng dẫn build ZAP](https://www.zaproxy.org/docs/developer/quick-start-build/)
-- [Hướng dẫn cài add-on từ file .zap](https://github.com/zaproxy/zap-extensions#readme)
 
