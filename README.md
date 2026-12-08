@@ -4,7 +4,7 @@
 
 ## Thông tin khóa luận
 
-- **Tên đề tài/sản phẩm:** ỨNG DỤNG MÔ HÌNH NGÔN NGỮ LỚN NÂNG CAO KHẢ NĂNG PHÁT HIỆN CÁC LỖ HỔNG MASS ASSIGNMENT VÀ BOLA TRONG ZAP
+- **Tên đề tài:** ỨNG DỤNG MÔ HÌNH NGÔN NGỮ LỚN NÂNG CAO KHẢ NĂNG PHÁT HIỆN CÁC LỖ HỔNG MASS ASSIGNMENT VÀ BOLA TRONG ZAP
 - **Tác giả:** Mai Đức Văn
 - **Mã sinh viên:** 23021746
 - **Nền tảng:** OWASP ZAP 2.17.0 trở lên theo cấu hình add-on hiện tại
