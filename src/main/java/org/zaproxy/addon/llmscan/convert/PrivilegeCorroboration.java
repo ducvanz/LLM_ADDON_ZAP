@@ -63,7 +63,6 @@ public final class PrivilegeCorroboration {
                 && injectedProperties.stream().anyMatch(p -> PRIVILEGE.matcher(p).find());
     }
 
-    // Chức năng: Xử lý bước verdict trong lớp PrivilegeCorroboration.
     /** Verdict from the HTTP statuses the previously denied reads returned this time. */
     public static Verdict verdict(Collection<Integer> statuses) {
         if (statuses == null || statuses.isEmpty()) {

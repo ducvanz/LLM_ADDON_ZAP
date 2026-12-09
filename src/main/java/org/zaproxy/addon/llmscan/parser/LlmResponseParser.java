@@ -537,7 +537,6 @@ public final class LlmResponseParser {
         return inString;
     }
 
-    // Chức năng: Điều khiển trạng thái hoạt động của thành phần.
     private static String closeOpenStructures(String s) {
         StringBuilder closers = new StringBuilder();
         boolean inString = false;
@@ -573,7 +572,6 @@ public final class LlmResponseParser {
         return trimmed + closers.reverse();
     }
 
-    // Chức năng: Xử lý bước unwrap trong lớp LlmResponseParser.
     private static JsonNode unwrap(JsonNode root) {
         JsonNode current = root;
         for (int depth = 0; depth < 3 && current.isObject() && current.size() == 1; depth++) {

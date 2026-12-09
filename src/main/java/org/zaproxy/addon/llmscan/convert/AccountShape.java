@@ -62,7 +62,6 @@ public final class AccountShape {
         return names;
     }
 
-    // Chức năng: Bổ sung các field còn thiếu theo body đăng ký mà server đã chấp nhận.
     /**
      * @param body the scenario's request body (JSON object text)
      * @param acceptedTemplate the body of a registration the server accepted, or {@code null}

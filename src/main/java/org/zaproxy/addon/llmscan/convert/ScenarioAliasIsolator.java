@@ -30,14 +30,7 @@ public final class ScenarioAliasIsolator {
 
     private ScenarioAliasIsolator() {}
 
-    /**
-     * Renames, in place, every alias in {@code sharedAliases} that a step of the sequence extracts.
-     *
-     * @param sequence the scenario to rewrite
-     * @param sharedAliases aliases already present in the scenario's cache (the shared session)
-     * @param suffix unique suffix for the new alias names, e.g. the scan's run id
-     * @return old alias to new alias, empty when nothing was renamed
-     */
+
     public static Map<String, String> isolate(
             RequestSequence sequence, Set<String> sharedAliases, String suffix) {
         Map<String, String> renamed = new LinkedHashMap<>();

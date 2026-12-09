@@ -44,7 +44,6 @@ public final class BolaOwnership {
         return credentials.toString().equals("{}") ? "" : credentials.toString();
     }
 
-    // Chức năng: Kiểm tra response có bằng chứng từ chối truy cập hay không.
     /**
      * Why a response can never prove access to another user's object, or {@code null}: the step was
      * a login or registration, the status was not a success, or a write answered with no body (so
@@ -66,7 +65,6 @@ public final class BolaOwnership {
         return null;
     }
 
-    // Chức năng: Ghi nhận hoặc nạp dữ liệu cho các bước sau.
     /** Remembers the identity of a successful write that is neither a login nor a registration. */
     public void recordWrite(String identity) {
         writeIdentities.add(identity == null ? "" : identity);

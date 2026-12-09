@@ -71,7 +71,6 @@ public final class ProbePlanner {
         }
     }
 
-    // Chức năng: Khởi tạo lớp và thiết lập trạng thái ban đầu cho đối tượng.
     private ProbePlanner() {}
 
     // Chức năng: Lập kế hoạch cho bước xử lý tiếp theo.
@@ -126,7 +125,6 @@ public final class ProbePlanner {
 
     // ------------------------------------------------------------------
 
-    // Chức năng: Tìm dữ liệu hoặc bằng chứng thỏa điều kiện.
     /**
      * The login operation, or null. A password field alone is not evidence of a login operation:
      * large specs often have password updates/resets that appear earlier and cannot establish a
@@ -145,7 +143,6 @@ public final class ProbePlanner {
         return best < 3 ? null : login;
     }
 
-    // Chức năng: Xử lý bước loginRequest trong lớp ProbePlanner.
     /** Login request for the credentials in {@code registerBody}, storing the token in an alias. */
     static HttpRequestSpec loginRequest(
             JsonNode login,
@@ -170,7 +167,6 @@ public final class ProbePlanner {
         return formAware(login, loginBody, base, false, loginExtract);
     }
 
-    // Chức năng: Xử lý bước formAware trong lớp ProbePlanner.
     /**
      * POST request for {@code api} whose body is encoded the way the spec declares: JSON by
      * default, {@code application/x-www-form-urlencoded} when that is the only media type (e.g.
@@ -203,7 +199,6 @@ public final class ProbePlanner {
         return spec;
     }
 
-    // Chức năng: Xử lý bước accountBody trong lớp ProbePlanner.
     /**
      * Minimal body for creating an account: the credential/identity fields plus anything the spec
      * marks required. Optional extras (language, avatar, ...) are left out because their accepted
@@ -231,7 +226,6 @@ public final class ProbePlanner {
         return AUTH_PATH.matcher(path).find();
     }
 
-    // Chức năng: Tạo request LLM mẫu dùng trong test.
     static HttpRequestSpec request(
             String method,
             String url,
@@ -257,22 +251,18 @@ public final class ProbePlanner {
         return spec;
     }
 
-    // Chức năng: Kiểm tra trạng thái Post.
     private static boolean isPost(JsonNode api) {
         return "POST".equals(method(api));
     }
 
-    // Chức năng: Xử lý bước method trong lớp ProbePlanner.
     private static String method(JsonNode api) {
         return api.path("method").asText().toUpperCase(Locale.ROOT);
     }
 
-    // Chức năng: Xử lý bước path trong lớp ProbePlanner.
     private static String path(JsonNode api) {
         return api.path("path").asText();
     }
 
-    // Chức năng: Kiểm tra sự tồn tại PasswordField.
     private static boolean hasPasswordField(JsonNode api) {
         for (JsonNode f : api.path("requestBody").path("fields")) {
             if (f.path("path").asText().toLowerCase(Locale.ROOT).contains("pass")) {
@@ -282,7 +272,6 @@ public final class ProbePlanner {
         return false;
     }
 
-    // Chức năng: Chấm điểm operation để nhận diện endpoint đăng nhập phù hợp.
     private static int loginScore(JsonNode api) {
         if (!isPost(api) || !hasPasswordField(api)) return 0;
         String identity = identity(api);
@@ -301,7 +290,6 @@ public final class ProbePlanner {
         return 0;
     }
 
-    // Chức năng: Chấm điểm operation để nhận diện endpoint đăng ký phù hợp.
     private static int registerScore(JsonNode api) {
         if (!isPost(api) || !hasPasswordField(api)) return 0;
         String identity = identity(api);
@@ -312,7 +300,6 @@ public final class ProbePlanner {
         return 0;
     }
 
-    // Chức năng: Kiểm tra sự tồn tại IdentityField.
     static boolean hasIdentityField(JsonNode api) {
         for (JsonNode field : api.path("requestBody").path("fields")) {
             String name = field.path("path").asText("").toLowerCase(Locale.ROOT);

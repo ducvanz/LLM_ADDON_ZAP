@@ -1,22 +1,3 @@
-/*
- * Zed Attack Proxy (ZAP) and its related class files.
- *
- * ZAP is an HTTP/HTTPS proxy for assessing web application security.
- *
- * Copyright 2026 The ZAP Development Team
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package org.zaproxy.addon.llmscan.convert;
 
 import java.util.LinkedHashMap;
@@ -45,17 +26,14 @@ public record AuthConfig(
         LOGIN
     }
 
-    // Chức năng: Tạo AuthConfig không bật xác thực.
     public static AuthConfig none() {
         return new AuthConfig(Mode.NONE, Map.of(), "", "");
     }
 
-    // Chức năng: Tạo AuthConfig dùng header xác thực.
     public static AuthConfig header(Map<String, String> headers) {
         return new AuthConfig(Mode.HEADER, headers == null ? Map.of() : headers, "", "");
     }
 
-    // Chức năng: Tạo AuthConfig dùng login curl và response mẫu.
     public static AuthConfig login(String curl, String sampleResponse) {
         return new AuthConfig(
                 Mode.LOGIN,
@@ -64,7 +42,6 @@ public record AuthConfig(
                 sampleResponse == null ? "" : sampleResponse.trim());
     }
 
-    // Chức năng: Phân tích nội dung header người dùng nhập để tạo AuthConfig.
     /**
      * Builds a HEADER config from free text, one {@code Name: Value} per line. Blank lines and
      * lines without a colon are ignored.
@@ -74,7 +51,6 @@ public record AuthConfig(
         return headers.isEmpty() ? none() : header(headers);
     }
 
-    // Chức năng: Tạo đối tượng từ dữ liệu đầu vào.
     /** Chooses the mode from whatever the user supplied (login takes precedence over headers). */
     public static AuthConfig from(String headerText, String loginCurl, String sampleResponse) {
         if (loginCurl != null && !loginCurl.isBlank()) {
@@ -83,7 +59,6 @@ public record AuthConfig(
         return fromHeaderText(headerText);
     }
 
-    // Chức năng: Kiểm tra trạng thái Enabled.
     public boolean isEnabled() {
         return mode != Mode.NONE;
     }
